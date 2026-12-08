@@ -8,7 +8,7 @@ class HybridRetriever:
         self,
         dense_retriever=None,
         bm25_retriever=None,
-        candidate_k: int = 10,
+        candidate_k: int = 50,
         rrf_k: int = 60,
     ):
         if candidate_k <= 0:
