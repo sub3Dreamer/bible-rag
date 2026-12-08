@@ -58,8 +58,8 @@ class BibleRAG:
             context=context,
         )
 
-        # print("\n=== DEBUG: Generation ===")
-        # print(generation)
+        print("\n=== DEBUG: Generation ===")
+        print(generation)
 
         answer = generation["answer"]
         source_ids = generation["source_ids"]
@@ -68,11 +68,23 @@ class BibleRAG:
         # print(source_ids)
         # print("Source IDs Type:", type(source_ids))
 
+        valid_source_ids = self.validate_evidence(
+            generation,
+            chunks,
+        )
+
+        print("\n=== DEBUG: Evidence Validation ===")
+        print(f"LLM 선택 출처: {source_ids}")
+        print(f"검증 통과 출처: {sorted(valid_source_ids)}")
+
         # 6. 검색 결과 기반 출처 구성
         sources = []
         seen = set()
 
         for source_id in source_ids:
+            if source_id not in valid_source_ids:
+                continue
+
             if type(source_id) is not int:
                 continue
 
@@ -91,8 +103,9 @@ class BibleRAG:
                 "text": chunk["text"],
             })
 
-        if not sources:
+        if not sources or set(source_ids) != valid_source_ids:
             answer = "제공된 자료에서 답을 확인할 수 없습니다."
+            sources = []
 
         # 7. 구조화된 결과 반환
         return {
@@ -101,3 +114,43 @@ class BibleRAG:
             "sources": sources,
             "retrieved_chunks": chunks,
         }
+
+    @staticmethod
+    def normalize_text(text: str) -> str:
+        """공백 및 줄바꿈 차이를 제거한다."""
+        return "".join(text.split())
+
+
+    def validate_evidence(self, generation, chunks):
+        source_ids = set(generation["source_ids"])
+        evidence = generation["evidence"]
+
+        valid_source_ids = set()
+        invalid_source_ids = set()
+
+        for item in evidence:
+            source_id = item["source_id"]
+            quote = item["quote"]
+
+            if source_id not in source_ids:
+                invalid_source_ids.add(source_id)
+                continue
+
+            if not 1 <= source_id <= len(chunks):
+                invalid_source_ids.add(source_id)
+                continue
+
+            chunk = chunks[source_id - 1]
+
+            normalized_quote = self.normalize_text(quote)
+            normalized_text = self.normalize_text(chunk["text"])
+
+            if normalized_quote and normalized_quote in normalized_text:
+                valid_source_ids.add(source_id)
+            else:
+                invalid_source_ids.add(source_id)
+
+        if invalid_source_ids:
+            return set()
+
+        return valid_source_ids
