@@ -8,8 +8,8 @@ class HybridRetriever:
         self,
         dense_retriever=None,
         bm25_retriever=None,
-        candidate_k: int = 50,
-        rrf_k: int = 60,
+        candidate_k: int = 100,
+        rrf_k: int = 20,
     ):
         if candidate_k <= 0:
             raise ValueError("candidate_k must be > 0")
