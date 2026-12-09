@@ -29,7 +29,6 @@ data/chroma/
 data/chroma_local/
 
 # Bible source data
-data/raw/
 data/processed/
 
 # Downloaded local models
