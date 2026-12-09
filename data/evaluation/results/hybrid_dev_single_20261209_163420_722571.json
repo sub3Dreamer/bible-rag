@@ -1,0 +1,1374 @@
+{
+  "timestamp": "2026-12-09T16:34:20.722571+09:00",
+  "retriever": "hybrid",
+  "mode": "single",
+  "split": "dev",
+  "top_k": 5,
+  "dataset": "data\\evaluation\\questions.jsonl",
+  "dataset_sha256": "8edb0cc56463b84af283444d8ee8f2400ca49909e53b4e8914a2a168bbafe88a",
+  "evaluated_questions": 28,
+  "excluded_unanswerable_questions": 2,
+  "combinations": 1,
+  "total_searches": 28,
+  "total_evaluation_seconds": 1.6602093000001332,
+  "best_evaluation": {
+    "candidate_k": 100,
+    "rrf_k": 20,
+    "summary": {
+      "count": 28,
+      "hit": 0.7142857142857143,
+      "mrr": 0.5767857142857142,
+      "range_recall": 0.6785714285714286,
+      "verse_recall": 0.5754551820728291,
+      "avg_search_ms": 59.10948214282793,
+      "p50_search_ms": 58.09025000053225,
+      "p95_search_ms": 68.77516499880585
+    }
+  },
+  "evaluations": [
+    {
+      "candidate_k": 100,
+      "rrf_k": 20,
+      "top_k": 5,
+      "summary": {
+        "count": 28,
+        "hit": 0.7142857142857143,
+        "mrr": 0.5767857142857142,
+        "range_recall": 0.6785714285714286,
+        "verse_recall": 0.5754551820728291,
+        "avg_search_ms": 59.10948214282793,
+        "p50_search_ms": 58.09025000053225,
+        "p95_search_ms": 68.77516499880585
+      },
+      "categories": {
+        "direct_quote": {
+          "count": 7,
+          "hit": 1,
+          "mrr": 0.9285714285714286,
+          "range_recall": 1.0,
+          "verse_recall": 0.9761904761904762,
+          "avg_search_ms": 61.11271428588744,
+          "p50_search_ms": 60.80209999709041,
+          "p95_search_ms": 67.59703999923659
+        },
+        "multi_passage": {
+          "count": 3,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.5,
+          "verse_recall": 0.3431372549019608,
+          "avg_search_ms": 55.61423333347193,
+          "p50_search_ms": 55.64569999842206,
+          "p95_search_ms": 61.46698999873479
+        },
+        "narrative": {
+          "count": 3,
+          "hit": 0.6666666666666666,
+          "mrr": 0.4,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.34523809523809523,
+          "avg_search_ms": 53.15699999967668,
+          "p50_search_ms": 52.16400000063004,
+          "p95_search_ms": 56.84417999837024
+        },
+        "parable": {
+          "count": 3,
+          "hit": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "range_recall": 0.16666666666666666,
+          "verse_recall": 0.07692307692307693,
+          "avg_search_ms": 63.31946666614385,
+          "p50_search_ms": 61.06060000092839,
+          "p95_search_ms": 68.440239998381
+        },
+        "reference_lookup": {
+          "count": 3,
+          "hit": 1,
+          "mrr": 0.4,
+          "range_recall": 1.0,
+          "verse_recall": 1.0,
+          "avg_search_ms": 57.37426666625348,
+          "p50_search_ms": 57.35060000006342,
+          "p95_search_ms": 57.52330999894184
+        },
+        "semantic": {
+          "count": 6,
+          "hit": 0.5,
+          "mrr": 0.375,
+          "range_recall": 0.5,
+          "verse_recall": 0.4523809523809524,
+          "avg_search_ms": 58.84329999995922,
+          "p50_search_ms": 55.63580000125512,
+          "p95_search_ms": 68.52604999949108
+        },
+        "theological": {
+          "count": 3,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.4230769230769231,
+          "avg_search_ms": 61.94060000052559,
+          "p50_search_ms": 61.572399998112815,
+          "p95_search_ms": 64.99294000095688
+        }
+      },
+      "failed_questions": [
+        {
+          "id": "q008",
+          "question": "탕자의 비유는 어디에 나오는가?",
+          "translation_id": "krv",
+          "category": "parable",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 59.63759999940521,
+          "relevant_verses": [
+            {
+              "book_id": "LUK",
+              "chapter": 15,
+              "start_verse": 11,
+              "end_verse": 32
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:RUT:2:1-5",
+            "krv:LUK:8:11-15",
+            "krv:EST:2:11-15",
+            "krv:LUK:20:16-20",
+            "krv:REV:21:21-25"
+          ]
+        },
+        {
+          "id": "q016",
+          "question": "다른 사람의 잘못을 용서해야 하는 이유는?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 67.46570000177599,
+          "relevant_verses": [
+            {
+              "book_id": "EPH",
+              "chapter": 4,
+              "start_verse": 32,
+              "end_verse": 32
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:GAL:1:6-10",
+            "krv:ECC:8:11-15",
+            "krv:PSA:104:11-15",
+            "krv:MAT:6:11-15",
+            "krv:TIT:1:1-5"
+          ]
+        },
+        {
+          "id": "q017",
+          "question": "어려움을 겪을 때 지혜가 부족하면 어떻게 해야 하는가?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 57.72660000002361,
+          "relevant_verses": [
+            {
+              "book_id": "JAS",
+              "chapter": 1,
+              "start_verse": 5,
+              "end_verse": 8
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ECC:9:16-18",
+            "krv:ECC:2:11-15",
+            "krv:ECC:1:16-18",
+            "krv:PRO:9:11-15",
+            "krv:ECC:8:16-17"
+          ]
+        },
+        {
+          "id": "q018",
+          "question": "다윗이 골리앗을 쓰러뜨린 사건은?",
+          "translation_id": "krv",
+          "category": "narrative",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 49.94280000028084,
+          "relevant_verses": [
+            {
+              "book_id": "1SA",
+              "chapter": 17,
+              "start_verse": 40,
+              "end_verse": 51
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:2SA:5:6-10",
+            "krv:1CH:14:11-15",
+            "krv:1CH:18:6-10",
+            "krv:1SA:21:6-10",
+            "krv:1SA:23:11-15"
+          ]
+        },
+        {
+          "id": "q019",
+          "question": "선한 사마리아인의 비유는 어디에 나오는가?",
+          "translation_id": "krv",
+          "category": "parable",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 61.06060000092839,
+          "relevant_verses": [
+            {
+              "book_id": "LUK",
+              "chapter": 10,
+              "start_verse": 25,
+              "end_verse": 37
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ACT:8:21-25",
+            "krv:ACT:8:6-10",
+            "krv:LUK:9:51-55",
+            "krv:ACT:15:11-15",
+            "krv:2KI:17:26-30"
+          ]
+        },
+        {
+          "id": "q021",
+          "question": "은혜로 받는 구원과 행위의 관계는?",
+          "translation_id": "krv",
+          "category": "theological",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 65.37300000127289,
+          "relevant_verses": [
+            {
+              "book_id": "EPH",
+              "chapter": 2,
+              "start_verse": 8,
+              "end_verse": 10
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ACT:8:16-20",
+            "krv:COL:1:6-10",
+            "krv:ACT:15:11-15",
+            "krv:ACT:18:26-28",
+            "krv:ROM:14:16-20"
+          ]
+        },
+        {
+          "id": "q027",
+          "question": "모세가 받은 십계명의 내용은?",
+          "translation_id": "krv",
+          "category": "multi_passage",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 49.08320000322419,
+          "relevant_verses": [
+            {
+              "book_id": "EXO",
+              "chapter": 20,
+              "start_verse": 1,
+              "end_verse": 17
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:EXO:24:6-10",
+            "krv:EXO:10:21-25",
+            "krv:EXO:6:26-30",
+            "krv:NUM:17:6-10",
+            "krv:JOS:12:6-10"
+          ]
+        },
+        {
+          "id": "q028",
+          "question": "사람을 외모로 판단하지 말아야 하는 이유는?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 51.99699999866425,
+          "relevant_verses": [
+            {
+              "book_id": "1SA",
+              "chapter": 16,
+              "start_verse": 7,
+              "end_verse": 7
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:JAS:2:1-5",
+            "krv:ROM:2:11-15",
+            "krv:JHN:7:21-25",
+            "krv:2CO:5:11-15",
+            "krv:JAS:2:6-10"
+          ]
+        }
+      ],
+      "partial_coverage_questions": [
+        {
+          "id": "q002",
+          "question": "믿음과 행함의 관계는?",
+          "translation_id": "krv",
+          "category": "theological",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7692307692307693,
+          "search_time_ms": 61.572399998112815,
+          "relevant_verses": [
+            {
+              "book_id": "JAS",
+              "chapter": 2,
+              "start_verse": 14,
+              "end_verse": 26
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:JAS:2:21-25",
+            "krv:1TI:2:11-15",
+            "krv:JAS:2:16-20",
+            "krv:1TI:4:11-15",
+            "krv:GAL:3:6-10"
+          ]
+        },
+        {
+          "id": "q004",
+          "question": "의인은 믿음으로 살리라는 말씀은?",
+          "translation_id": "krv",
+          "category": "multi_passage",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "verse_recall": 0.5,
+          "search_time_ms": 55.64569999842206,
+          "relevant_verses": [
+            {
+              "book_id": "HAB",
+              "chapter": 2,
+              "start_verse": 4,
+              "end_verse": 4
+            },
+            {
+              "book_id": "ROM",
+              "chapter": 1,
+              "start_verse": 17,
+              "end_verse": 17
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ROM:1:16-20",
+            "krv:PRO:10:21-25",
+            "krv:PRO:11:6-10",
+            "krv:HEB:10:36-39",
+            "krv:GAL:3:6-10"
+          ]
+        },
+        {
+          "id": "q005",
+          "question": "여호와는 나의 목자라는 말씀은?",
+          "translation_id": "krv",
+          "category": "direct_quote",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "search_time_ms": 60.80209999709041,
+          "relevant_verses": [
+            {
+              "book_id": "PSA",
+              "chapter": 23,
+              "start_verse": 1,
+              "end_verse": 6
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:PSA:23:1-5",
+            "krv:PSA:144:1-5",
+            "krv:EZK:34:6-10",
+            "krv:PSA:119:46-50",
+            "krv:EXO:33:16-20"
+          ]
+        },
+        {
+          "id": "q006",
+          "question": "야곱이 에서를 만나는 것을 두려워한 장면은?",
+          "translation_id": "krv",
+          "category": "narrative",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 0.2857142857142857,
+          "search_time_ms": 57.36419999811915,
+          "relevant_verses": [
+            {
+              "book_id": "GEN",
+              "chapter": 32,
+              "start_verse": 6,
+              "end_verse": 12
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:GEN:32:1-5",
+            "krv:GEN:33:1-5",
+            "krv:GEN:25:31-34",
+            "krv:GEN:29:6-10",
+            "krv:GEN:32:11-15"
+          ]
+        },
+        {
+          "id": "q007",
+          "question": "예수님이 물 위를 걸으신 사건은?",
+          "translation_id": "krv",
+          "category": "narrative",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.75,
+          "search_time_ms": 52.16400000063004,
+          "relevant_verses": [
+            {
+              "book_id": "MAT",
+              "chapter": 14,
+              "start_verse": 22,
+              "end_verse": 33
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:MAT:14:26-30",
+            "krv:MAT:14:21-25",
+            "krv:ACT:25:16-20",
+            "krv:LUK:8:21-25",
+            "krv:GEN:24:16-20"
+          ]
+        },
+        {
+          "id": "q020",
+          "question": "씨 뿌리는 자의 비유와 그 해석은?",
+          "translation_id": "krv",
+          "category": "parable",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "verse_recall": 0.23076923076923078,
+          "search_time_ms": 69.26019999809796,
+          "relevant_verses": [
+            {
+              "book_id": "MAT",
+              "chapter": 13,
+              "start_verse": 3,
+              "end_verse": 9
+            },
+            {
+              "book_id": "MAT",
+              "chapter": 13,
+              "start_verse": 18,
+              "end_verse": 23
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:MAT:13:16-20",
+            "krv:1CO:15:36-40",
+            "krv:MAT:13:36-40",
+            "krv:MRK:4:11-15",
+            "krv:MRK:4:1-5"
+          ]
+        },
+        {
+          "id": "q022",
+          "question": "그리스도의 부활이 없다면 믿음은 어떻게 되는가?",
+          "translation_id": "krv",
+          "category": "theological",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "search_time_ms": 58.876400002191076,
+          "relevant_verses": [
+            {
+              "book_id": "1CO",
+              "chapter": 15,
+              "start_verse": 12,
+              "end_verse": 19
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:1CO:15:11-15",
+            "krv:JAS:2:26-26",
+            "krv:ROM:10:16-20",
+            "krv:MAT:22:21-25",
+            "krv:LUK:20:26-30"
+          ]
+        },
+        {
+          "id": "q023",
+          "question": "하나님이 세상을 창조하신 첫째 날부터 일곱째 날까지의 과정은?",
+          "translation_id": "krv",
+          "category": "multi_passage",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5294117647058824,
+          "search_time_ms": 62.11379999876954,
+          "relevant_verses": [
+            {
+              "book_id": "GEN",
+              "chapter": 1,
+              "start_verse": 1,
+              "end_verse": 31
+            },
+            {
+              "book_id": "GEN",
+              "chapter": 2,
+              "start_verse": 1,
+              "end_verse": 3
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:GEN:2:1-5",
+            "krv:GEN:1:1-5",
+            "krv:REV:10:6-10",
+            "krv:GEN:1:21-25",
+            "krv:GEN:1:6-10"
+          ]
+        },
+        {
+          "id": "q024",
+          "question": "예수님이 가르치신 가장 큰 두 계명은?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "search_time_ms": 53.54500000248663,
+          "relevant_verses": [
+            {
+              "book_id": "MAT",
+              "chapter": 22,
+              "start_verse": 34,
+              "end_verse": 40
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:JHN:15:11-15",
+            "krv:MRK:7:6-10",
+            "krv:MAT:2:6-10",
+            "krv:MAT:22:36-40",
+            "krv:MIC:7:1-5"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "id": "q001",
+          "question": "하나님이 천지를 창조하신 말씀은?",
+          "translation_id": "krv",
+          "category": "direct_quote",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 56.96150000221678,
+          "relevant_verses": [
+            {
+              "book_id": "GEN",
+              "chapter": 1,
+              "start_verse": 1,
+              "end_verse": 5
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:GEN:2:1-5",
+            "krv:GEN:1:1-5",
+            "krv:REV:10:6-10",
+            "krv:ECC:12:11-14",
+            "krv:DEU:4:26-30"
+          ]
+        },
+        {
+          "id": "q002",
+          "question": "믿음과 행함의 관계는?",
+          "translation_id": "krv",
+          "category": "theological",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7692307692307693,
+          "search_time_ms": 61.572399998112815,
+          "relevant_verses": [
+            {
+              "book_id": "JAS",
+              "chapter": 2,
+              "start_verse": 14,
+              "end_verse": 26
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:JAS:2:21-25",
+            "krv:1TI:2:11-15",
+            "krv:JAS:2:16-20",
+            "krv:1TI:4:11-15",
+            "krv:GAL:3:6-10"
+          ]
+        },
+        {
+          "id": "q003",
+          "question": "사랑은 오래 참고 온유하다는 말씀은?",
+          "translation_id": "krv",
+          "category": "direct_quote",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 56.484000000637025,
+          "relevant_verses": [
+            {
+              "book_id": "1CO",
+              "chapter": 13,
+              "start_verse": 4,
+              "end_verse": 7
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:1CO:13:1-5",
+            "krv:1JN:4:6-10",
+            "krv:ROM:13:6-10",
+            "krv:1CO:13:6-10",
+            "krv:SNG:8:6-10"
+          ]
+        },
+        {
+          "id": "q004",
+          "question": "의인은 믿음으로 살리라는 말씀은?",
+          "translation_id": "krv",
+          "category": "multi_passage",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "verse_recall": 0.5,
+          "search_time_ms": 55.64569999842206,
+          "relevant_verses": [
+            {
+              "book_id": "HAB",
+              "chapter": 2,
+              "start_verse": 4,
+              "end_verse": 4
+            },
+            {
+              "book_id": "ROM",
+              "chapter": 1,
+              "start_verse": 17,
+              "end_verse": 17
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ROM:1:16-20",
+            "krv:PRO:10:21-25",
+            "krv:PRO:11:6-10",
+            "krv:HEB:10:36-39",
+            "krv:GAL:3:6-10"
+          ]
+        },
+        {
+          "id": "q005",
+          "question": "여호와는 나의 목자라는 말씀은?",
+          "translation_id": "krv",
+          "category": "direct_quote",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "search_time_ms": 60.80209999709041,
+          "relevant_verses": [
+            {
+              "book_id": "PSA",
+              "chapter": 23,
+              "start_verse": 1,
+              "end_verse": 6
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:PSA:23:1-5",
+            "krv:PSA:144:1-5",
+            "krv:EZK:34:6-10",
+            "krv:PSA:119:46-50",
+            "krv:EXO:33:16-20"
+          ]
+        },
+        {
+          "id": "q006",
+          "question": "야곱이 에서를 만나는 것을 두려워한 장면은?",
+          "translation_id": "krv",
+          "category": "narrative",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 0.2857142857142857,
+          "search_time_ms": 57.36419999811915,
+          "relevant_verses": [
+            {
+              "book_id": "GEN",
+              "chapter": 32,
+              "start_verse": 6,
+              "end_verse": 12
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:GEN:32:1-5",
+            "krv:GEN:33:1-5",
+            "krv:GEN:25:31-34",
+            "krv:GEN:29:6-10",
+            "krv:GEN:32:11-15"
+          ]
+        },
+        {
+          "id": "q007",
+          "question": "예수님이 물 위를 걸으신 사건은?",
+          "translation_id": "krv",
+          "category": "narrative",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.75,
+          "search_time_ms": 52.16400000063004,
+          "relevant_verses": [
+            {
+              "book_id": "MAT",
+              "chapter": 14,
+              "start_verse": 22,
+              "end_verse": 33
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:MAT:14:26-30",
+            "krv:MAT:14:21-25",
+            "krv:ACT:25:16-20",
+            "krv:LUK:8:21-25",
+            "krv:GEN:24:16-20"
+          ]
+        },
+        {
+          "id": "q008",
+          "question": "탕자의 비유는 어디에 나오는가?",
+          "translation_id": "krv",
+          "category": "parable",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 59.63759999940521,
+          "relevant_verses": [
+            {
+              "book_id": "LUK",
+              "chapter": 15,
+              "start_verse": 11,
+              "end_verse": 32
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:RUT:2:1-5",
+            "krv:LUK:8:11-15",
+            "krv:EST:2:11-15",
+            "krv:LUK:20:16-20",
+            "krv:REV:21:21-25"
+          ]
+        },
+        {
+          "id": "q009",
+          "question": "성령의 열매는 무엇인가?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 53.44599999807542,
+          "relevant_verses": [
+            {
+              "book_id": "GAL",
+              "chapter": 5,
+              "start_verse": 22,
+              "end_verse": 23
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:GAL:5:21-25",
+            "krv:GAL:5:16-20",
+            "krv:EPH:5:6-10",
+            "krv:1CO:2:11-15",
+            "krv:ROM:15:26-30"
+          ]
+        },
+        {
+          "id": "q010",
+          "question": "모든 것이 합력하여 선을 이룬다는 말씀은?",
+          "translation_id": "krv",
+          "category": "direct_quote",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 61.20590000136872,
+          "relevant_verses": [
+            {
+              "book_id": "ROM",
+              "chapter": 8,
+              "start_verse": 28,
+              "end_verse": 28
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ROM:8:26-30",
+            "krv:ROM:13:1-5",
+            "krv:ECC:3:11-15",
+            "krv:ECC:12:11-14",
+            "krv:3JN:1:11-15"
+          ]
+        },
+        {
+          "id": "q011",
+          "question": "쉬지 말고 기도하라는 말씀은?",
+          "translation_id": "krv",
+          "category": "direct_quote",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 58.45390000104089,
+          "relevant_verses": [
+            {
+              "book_id": "1TH",
+              "chapter": 5,
+              "start_verse": 17,
+              "end_verse": 17
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:1TH:5:16-20",
+            "krv:ECC:12:11-14",
+            "krv:ROM:12:11-15",
+            "krv:JHN:6:71-71",
+            "krv:1KI:2:6-10"
+          ]
+        },
+        {
+          "id": "q012",
+          "question": "내게 능력 주시는 자 안에서 모든 것을 할 수 있다는 말씀은?",
+          "translation_id": "krv",
+          "category": "direct_quote",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 65.30019999991055,
+          "relevant_verses": [
+            {
+              "book_id": "PHP",
+              "chapter": 4,
+              "start_verse": 13,
+              "end_verse": 13
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:PHP:4:11-15",
+            "krv:1CO:4:16-20",
+            "krv:ECC:3:11-15",
+            "krv:HEB:4:11-15",
+            "krv:2CO:6:6-10"
+          ]
+        },
+        {
+          "id": "q013",
+          "question": "출애굽기 20장 12절의 내용은?",
+          "translation_id": "krv",
+          "category": "reference_lookup",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 57.22969999987981,
+          "relevant_verses": [
+            {
+              "book_id": "EXO",
+              "chapter": 20,
+              "start_verse": 12,
+              "end_verse": 12
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:EXO:20:21-25",
+            "krv:LEV:16:11-15",
+            "krv:EXO:12:21-25",
+            "krv:LEV:4:16-20",
+            "krv:EXO:20:11-15"
+          ]
+        },
+        {
+          "id": "q014",
+          "question": "요한복음 3장 16절의 내용은?",
+          "translation_id": "krv",
+          "category": "reference_lookup",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 57.54249999881722,
+          "relevant_verses": [
+            {
+              "book_id": "JHN",
+              "chapter": 3,
+              "start_verse": 16,
+              "end_verse": 16
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:MAT:3:16-17",
+            "krv:JHN:3:16-20",
+            "krv:EZK:45:1-5",
+            "krv:LUK:3:16-20",
+            "krv:LEV:4:16-20"
+          ]
+        },
+        {
+          "id": "q015",
+          "question": "걱정이 생길 때 기도와 감사로 어떻게 대처하라고 하는가?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 68.87949999872944,
+          "relevant_verses": [
+            {
+              "book_id": "PHP",
+              "chapter": 4,
+              "start_verse": 6,
+              "end_verse": 7
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:PHP:4:6-10",
+            "krv:2KI:20:1-5",
+            "krv:ECC:2:1-5",
+            "krv:PSA:147:6-10",
+            "krv:PSA:50:11-15"
+          ]
+        },
+        {
+          "id": "q016",
+          "question": "다른 사람의 잘못을 용서해야 하는 이유는?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 67.46570000177599,
+          "relevant_verses": [
+            {
+              "book_id": "EPH",
+              "chapter": 4,
+              "start_verse": 32,
+              "end_verse": 32
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:GAL:1:6-10",
+            "krv:ECC:8:11-15",
+            "krv:PSA:104:11-15",
+            "krv:MAT:6:11-15",
+            "krv:TIT:1:1-5"
+          ]
+        },
+        {
+          "id": "q017",
+          "question": "어려움을 겪을 때 지혜가 부족하면 어떻게 해야 하는가?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 57.72660000002361,
+          "relevant_verses": [
+            {
+              "book_id": "JAS",
+              "chapter": 1,
+              "start_verse": 5,
+              "end_verse": 8
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ECC:9:16-18",
+            "krv:ECC:2:11-15",
+            "krv:ECC:1:16-18",
+            "krv:PRO:9:11-15",
+            "krv:ECC:8:16-17"
+          ]
+        },
+        {
+          "id": "q018",
+          "question": "다윗이 골리앗을 쓰러뜨린 사건은?",
+          "translation_id": "krv",
+          "category": "narrative",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 49.94280000028084,
+          "relevant_verses": [
+            {
+              "book_id": "1SA",
+              "chapter": 17,
+              "start_verse": 40,
+              "end_verse": 51
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:2SA:5:6-10",
+            "krv:1CH:14:11-15",
+            "krv:1CH:18:6-10",
+            "krv:1SA:21:6-10",
+            "krv:1SA:23:11-15"
+          ]
+        },
+        {
+          "id": "q019",
+          "question": "선한 사마리아인의 비유는 어디에 나오는가?",
+          "translation_id": "krv",
+          "category": "parable",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 61.06060000092839,
+          "relevant_verses": [
+            {
+              "book_id": "LUK",
+              "chapter": 10,
+              "start_verse": 25,
+              "end_verse": 37
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ACT:8:21-25",
+            "krv:ACT:8:6-10",
+            "krv:LUK:9:51-55",
+            "krv:ACT:15:11-15",
+            "krv:2KI:17:26-30"
+          ]
+        },
+        {
+          "id": "q020",
+          "question": "씨 뿌리는 자의 비유와 그 해석은?",
+          "translation_id": "krv",
+          "category": "parable",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "verse_recall": 0.23076923076923078,
+          "search_time_ms": 69.26019999809796,
+          "relevant_verses": [
+            {
+              "book_id": "MAT",
+              "chapter": 13,
+              "start_verse": 3,
+              "end_verse": 9
+            },
+            {
+              "book_id": "MAT",
+              "chapter": 13,
+              "start_verse": 18,
+              "end_verse": 23
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:MAT:13:16-20",
+            "krv:1CO:15:36-40",
+            "krv:MAT:13:36-40",
+            "krv:MRK:4:11-15",
+            "krv:MRK:4:1-5"
+          ]
+        },
+        {
+          "id": "q021",
+          "question": "은혜로 받는 구원과 행위의 관계는?",
+          "translation_id": "krv",
+          "category": "theological",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 65.37300000127289,
+          "relevant_verses": [
+            {
+              "book_id": "EPH",
+              "chapter": 2,
+              "start_verse": 8,
+              "end_verse": 10
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:ACT:8:16-20",
+            "krv:COL:1:6-10",
+            "krv:ACT:15:11-15",
+            "krv:ACT:18:26-28",
+            "krv:ROM:14:16-20"
+          ]
+        },
+        {
+          "id": "q022",
+          "question": "그리스도의 부활이 없다면 믿음은 어떻게 되는가?",
+          "translation_id": "krv",
+          "category": "theological",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "search_time_ms": 58.876400002191076,
+          "relevant_verses": [
+            {
+              "book_id": "1CO",
+              "chapter": 15,
+              "start_verse": 12,
+              "end_verse": 19
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:1CO:15:11-15",
+            "krv:JAS:2:26-26",
+            "krv:ROM:10:16-20",
+            "krv:MAT:22:21-25",
+            "krv:LUK:20:26-30"
+          ]
+        },
+        {
+          "id": "q023",
+          "question": "하나님이 세상을 창조하신 첫째 날부터 일곱째 날까지의 과정은?",
+          "translation_id": "krv",
+          "category": "multi_passage",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5294117647058824,
+          "search_time_ms": 62.11379999876954,
+          "relevant_verses": [
+            {
+              "book_id": "GEN",
+              "chapter": 1,
+              "start_verse": 1,
+              "end_verse": 31
+            },
+            {
+              "book_id": "GEN",
+              "chapter": 2,
+              "start_verse": 1,
+              "end_verse": 3
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:GEN:2:1-5",
+            "krv:GEN:1:1-5",
+            "krv:REV:10:6-10",
+            "krv:GEN:1:21-25",
+            "krv:GEN:1:6-10"
+          ]
+        },
+        {
+          "id": "q024",
+          "question": "예수님이 가르치신 가장 큰 두 계명은?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "search_time_ms": 53.54500000248663,
+          "relevant_verses": [
+            {
+              "book_id": "MAT",
+              "chapter": 22,
+              "start_verse": 34,
+              "end_verse": 40
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:JHN:15:11-15",
+            "krv:MRK:7:6-10",
+            "krv:MAT:2:6-10",
+            "krv:MAT:22:36-40",
+            "krv:MIC:7:1-5"
+          ]
+        },
+        {
+          "id": "q027",
+          "question": "모세가 받은 십계명의 내용은?",
+          "translation_id": "krv",
+          "category": "multi_passage",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 49.08320000322419,
+          "relevant_verses": [
+            {
+              "book_id": "EXO",
+              "chapter": 20,
+              "start_verse": 1,
+              "end_verse": 17
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:EXO:24:6-10",
+            "krv:EXO:10:21-25",
+            "krv:EXO:6:26-30",
+            "krv:NUM:17:6-10",
+            "krv:JOS:12:6-10"
+          ]
+        },
+        {
+          "id": "q028",
+          "question": "사람을 외모로 판단하지 말아야 하는 이유는?",
+          "translation_id": "krv",
+          "category": "semantic",
+          "split": "dev",
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "search_time_ms": 51.99699999866425,
+          "relevant_verses": [
+            {
+              "book_id": "1SA",
+              "chapter": 16,
+              "start_verse": 7,
+              "end_verse": 7
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:JAS:2:1-5",
+            "krv:ROM:2:11-15",
+            "krv:JHN:7:21-25",
+            "krv:2CO:5:11-15",
+            "krv:JAS:2:6-10"
+          ]
+        },
+        {
+          "id": "q029",
+          "question": "주의 말씀은 내 발에 등이요 내 길에 빛이라는 말씀은?",
+          "translation_id": "krv",
+          "category": "direct_quote",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 68.58139999894775,
+          "relevant_verses": [
+            {
+              "book_id": "PSA",
+              "chapter": 119,
+              "start_verse": 105,
+              "end_verse": 105
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:PSA:119:101-105",
+            "krv:PSA:18:26-30",
+            "krv:1PE:1:21-25",
+            "krv:ZEC:5:1-5",
+            "krv:PSA:119:46-50"
+          ]
+        },
+        {
+          "id": "q030",
+          "question": "로마서 12장 2절의 내용은?",
+          "translation_id": "krv",
+          "category": "reference_lookup",
+          "split": "dev",
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "search_time_ms": 57.35060000006342,
+          "relevant_verses": [
+            {
+              "book_id": "ROM",
+              "chapter": 12,
+              "start_verse": 2,
+              "end_verse": 2
+            }
+          ],
+          "retrieved_chunk_ids": [
+            "krv:PSA:2:11-12",
+            "krv:ROM:12:1-5",
+            "krv:LEV:16:11-15",
+            "krv:TIT:2:11-15",
+            "krv:EZK:45:1-5"
+          ]
+        }
+      ]
+    }
+  ]
+}
