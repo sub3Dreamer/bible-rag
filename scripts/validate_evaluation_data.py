@@ -1,3 +1,7 @@
+import argparse
+
+from app.rag.evaluator import normalize_relevant_groups
+
 import sqlite3
 
 from collections import Counter
@@ -26,6 +30,22 @@ VALID_CATEGORIES = {
 }
 
 VALID_SPLITS = {"dev", "test"}
+
+def parse_args() -> argparse.Namespace:
+    """평가 데이터셋 검증 옵션을 파싱한다."""
+
+    parser = argparse.ArgumentParser(
+        description="Bible RAG 평가 데이터셋 검증"
+    )
+
+    parser.add_argument(
+        "--dataset",
+        type=Path,
+        default=QUESTIONS_PATH,
+        help="검증할 평가 데이터셋 파일 경로",
+    )
+
+    return parser.parse_args()
 
 
 def validate_verse_range(
@@ -99,6 +119,138 @@ def validate_verse_range(
     return errors
 
 
+def get_relevant_groups(
+    item: dict,
+) -> list[list[dict]]:
+    """v2/v3 정답 데이터를 공통 그룹 구조로 변환한다."""
+
+    has_verses = "relevant_verses" in item
+    has_groups = "relevant_groups" in item
+
+    if has_verses == has_groups:
+        raise ValueError(
+            "relevant_verses 또는 relevant_groups 중 "
+            "하나만 존재해야 합니다."
+        )
+
+    if has_verses:
+        relevant_verses = item["relevant_verses"]
+
+        if not isinstance(relevant_verses, list):
+            raise ValueError(
+                "relevant_verses는 list여야 합니다."
+            )
+
+        return normalize_relevant_groups(
+            relevant_verses=relevant_verses,
+        )
+
+    relevant_groups = item["relevant_groups"]
+
+    if not isinstance(relevant_groups, list):
+        raise ValueError(
+            "relevant_groups는 list여야 합니다."
+        )
+
+    for index, group in enumerate(
+        relevant_groups, start=1
+    ):
+        if not isinstance(group, list):
+            raise ValueError(
+                f"정답 그룹 {index}: list가 아닙니다."
+            )
+
+    return normalize_relevant_groups(
+        relevant_groups=relevant_groups,
+    )
+
+
+def validate_relevant_groups(
+    conn: sqlite3.Connection,
+    translation_id: str,
+    relevant_groups: list[list[dict]],
+    translation_valid: bool,
+) -> list[str]:
+    """정답 그룹의 구조, 중복 및 실제 구절 존재 여부를 검증한다."""
+
+    errors = []
+    seen_groups = set()
+
+    for group_index, group in enumerate(
+        relevant_groups, start=1
+    ):
+        seen_ranges = set()
+        group_valid = True
+
+        for range_index, relevant in enumerate(
+            group, start=1
+        ):
+            prefix = (
+                f"정답 그룹 {group_index}, "
+                f"범위 {range_index}"
+            )
+
+            if not isinstance(relevant, dict):
+                errors.append(
+                    f"{prefix}: dict가 아닙니다."
+                )
+                group_valid = False
+                continue
+
+            if not translation_valid:
+                group_valid = False
+                continue
+
+            range_errors = validate_verse_range(
+                conn=conn,
+                translation_id=translation_id,
+                relevant=relevant,
+            )
+
+            if range_errors:
+                errors.extend(
+                    f"{prefix}: {error}"
+                    for error in range_errors
+                )
+
+                group_valid = False
+                continue
+
+            range_key = (
+                relevant["book_id"],
+                relevant["chapter"],
+                relevant["start_verse"],
+                relevant["end_verse"],
+            )
+
+            if range_key in seen_ranges:
+                errors.append(
+                    f"{prefix}: 중복 정답 범위 "
+                    f"{range_key}"
+                )
+
+                group_valid = False
+
+            seen_ranges.add(range_key)
+
+        if not group_valid:
+            continue
+
+        # 그룹 내부의 정답 범위 순서와 무관하게 중복 확인
+        group_key = frozenset(seen_ranges)
+
+        if group_key in seen_groups:
+            errors.append(
+                f"정답 그룹 {group_index}: "
+                "동일한 정답 그룹이 이미 존재합니다."
+            )
+
+        seen_groups.add(group_key)
+
+    return errors
+
+
+
 def validate_question(
     conn: sqlite3.Connection,
     item: dict,
@@ -116,7 +268,6 @@ def validate_question(
     category = item.get("category")
     split = item.get("split")
     answerable = item.get("answerable")
-    relevant_verses = item.get("relevant_verses")
 
     # 질문 ID 검증
     if not isinstance(question_id, str) or not question_id.strip():
@@ -172,80 +323,78 @@ def validate_question(
 
     # 답변 가능 여부 검증
     if type(answerable) is not bool:
-        errors.append("answerable은 bool이어야 합니다.")
+        errors.append(
+            "answerable은 bool이어야 합니다."
+        )
 
-    # 정답 구절 자료형 검증
-    if not isinstance(relevant_verses, list):
-        errors.append("relevant_verses는 list여야 합니다.")
+    # v2/v3 정답 구조 검증 및 정규화
+    try:
+        relevant_groups = get_relevant_groups(item)
+
+    except ValueError as exc:
+        errors.append(str(exc))
         return errors
 
     # 답변 가능 여부와 정답 데이터의 일관성 검증
     if answerable is True:
-        if not relevant_verses:
-            errors.append("답변 가능한 질문에 정답 구절이 없습니다.")
+        if not relevant_groups:
+            errors.append(
+                "답변 가능한 질문에 정답 그룹이 없습니다."
+            )
 
         if category == "unanswerable":
-            errors.append("category와 answerable이 일치하지 않습니다.")
+            errors.append(
+                "category와 answerable이 일치하지 않습니다."
+            )
 
     elif answerable is False:
-        if relevant_verses:
-            errors.append("답변 불가능한 질문에 정답 구절이 있습니다.")
+        if relevant_groups:
+            errors.append(
+                "답변 불가능한 질문에 정답 그룹이 있습니다."
+            )
 
         if category != "unanswerable":
-            errors.append("category와 answerable이 일치하지 않습니다.")
-
-    # 정답 구절 범위 검증
-    seen_ranges = set()
-
-    for index, relevant in enumerate(relevant_verses):
-
-        if not isinstance(relevant, dict):
             errors.append(
-                f"정답 범위 {index + 1}: dict가 아닙니다."
-            )
-            continue
-
-        if translation_valid:
-            range_errors = validate_verse_range(
-                conn=conn,
-                translation_id=translation_id,
-                relevant=relevant,
+                "category와 answerable이 일치하지 않습니다."
             )
 
-            errors.extend(range_errors)
-
-            if not range_errors:
-                range_key = (
-                    relevant["book_id"],
-                    relevant["chapter"],
-                    relevant["start_verse"],
-                    relevant["end_verse"],
-                )
-
-                if range_key in seen_ranges:
-                    errors.append(
-                        f"중복 정답 범위: {range_key}"
-                    )
-
-                seen_ranges.add(range_key)
+    # 정답 그룹 및 실제 성경 구절 검증
+    errors.extend(
+        validate_relevant_groups(
+            conn=conn,
+            translation_id=translation_id,
+            relevant_groups=relevant_groups,
+            translation_valid=translation_valid,
+        )
+    )
 
     return errors
 
 
+
 def main():
+
+    args = parse_args()
+
+    dataset_path = args.dataset
+
+    if not dataset_path.is_absolute():
+        dataset_path = ROOT_DIR / dataset_path
+
+    dataset_path = dataset_path.resolve()
 
     if not DB_PATH.is_file():
         raise FileNotFoundError(
             f"성경 DB 파일을 찾을 수 없습니다: {DB_PATH}"
         )
 
-    if not QUESTIONS_PATH.is_file():
+    if not dataset_path.is_file():
         raise FileNotFoundError(
             f"평가 데이터 파일을 찾을 수 없습니다: "
-            f"{QUESTIONS_PATH}"
+            f"{dataset_path}"
         )
 
-    questions = load_jsonl(str(QUESTIONS_PATH))
+    questions = load_jsonl(str(dataset_path))
 
     if not questions:
         raise ValueError("평가 질문이 없습니다.")
@@ -256,13 +405,20 @@ def main():
     category_counts = Counter()
     split_counts = Counter()
     answerable_counts = Counter()
+    schema_counts = Counter()
 
     passed_count = 0
     failed_count = 0
 
+    total_group_count = 0
+    total_range_count = 0
+
+    alternative_answer_count = 0
+    composite_answer_count = 0
+
     print("=== Evaluation Dataset Validation ===")
     print(f"Database: {DB_PATH}")
-    print(f"Dataset: {QUESTIONS_PATH}")
+    print(f"Dataset: {dataset_path}")
     print(f"Total Questions: {len(questions)}")
     print("=" * 70)
 
@@ -280,11 +436,17 @@ def main():
             )
         }
 
-        for index, item in enumerate(questions, start=1):
-
+        for index, item in enumerate(
+            questions, start=1
+        ):
             if not isinstance(item, dict):
                 failed_count += 1
-                print(f"[FAIL] Row {index}: dict가 아닙니다.")
+
+                print(
+                    f"[FAIL] Row {index}: "
+                    "dict가 아닙니다."
+                )
+
                 continue
 
             errors = validate_question(
@@ -295,7 +457,9 @@ def main():
                 valid_translations=valid_translations,
             )
 
-            question_id = item.get("id", "UNKNOWN")
+            question_id = item.get(
+                "id", "UNKNOWN"
+            )
 
             if errors:
                 failed_count += 1
@@ -305,36 +469,114 @@ def main():
                 for error in errors:
                     print(f"  - {error}")
 
-            else:
-                passed_count += 1
+                continue
 
-                category_counts[item["category"]] += 1
-                split_counts[item["split"]] += 1
-                answerable_counts[item["answerable"]] += 1
+            passed_count += 1
 
-                print(
-                    f"[PASS] {question_id} | "
-                    f"{item['category']} | "
-                    f"{item['split']}"
-                )
+            category_counts[item["category"]] += 1
+            split_counts[item["split"]] += 1
+            answerable_counts[item["answerable"]] += 1
+
+            schema = (
+                "v3"
+                if "relevant_groups" in item
+                else "v2"
+            )
+
+            schema_counts[schema] += 1
+
+            relevant_groups = get_relevant_groups(
+                item
+            )
+
+            group_count = len(relevant_groups)
+
+            range_count = sum(
+                len(group)
+                for group in relevant_groups
+            )
+
+            total_group_count += group_count
+            total_range_count += range_count
+
+            # 대체 정답: OR 그룹이 2개 이상인 질문
+            if group_count > 1:
+                alternative_answer_count += 1
+
+            # 복합 정답: AND 범위가 2개 이상인 그룹 존재
+            if any(
+                len(group) > 1
+                for group in relevant_groups
+            ):
+                composite_answer_count += 1
+
+            print(
+                f"[PASS] {question_id} | "
+                f"{item['category']} | "
+                f"{item['split']} | "
+                f"Groups={group_count} | "
+                f"Ranges={range_count}"
+            )
 
     # 카테고리별 통계
     print("\n=== Category Distribution ===")
 
-    for category, count in sorted(category_counts.items()):
+    for category, count in sorted(
+        category_counts.items()
+    ):
         print(f"{category:20}: {count}")
 
     # Dev / Test 통계
     print("\n=== Split Distribution ===")
 
-    for split, count in sorted(split_counts.items()):
+    for split, count in sorted(
+        split_counts.items()
+    ):
         print(f"{split:20}: {count}")
 
     # 답변 가능 여부 통계
     print("\n=== Answerability Distribution ===")
 
-    print(f"Answerable:   {answerable_counts[True]}")
-    print(f"Unanswerable: {answerable_counts[False]}")
+    print(
+        f"Answerable:   "
+        f"{answerable_counts[True]}"
+    )
+
+    print(
+        f"Unanswerable: "
+        f"{answerable_counts[False]}"
+    )
+
+    # 데이터셋 구조 통계
+    print("\n=== Schema Distribution ===")
+
+    for schema, count in sorted(
+        schema_counts.items()
+    ):
+        print(f"{schema:20}: {count}")
+
+    # 정답 그룹 통계
+    print("\n=== Relevant Group Statistics ===")
+
+    print(
+        f"Total Relevant Groups: "
+        f"{total_group_count}"
+    )
+
+    print(
+        f"Total Relevant Ranges: "
+        f"{total_range_count}"
+    )
+
+    print(
+        f"Alternative Answer Questions: "
+        f"{alternative_answer_count}"
+    )
+
+    print(
+        f"Composite Answer Questions: "
+        f"{composite_answer_count}"
+    )
 
     # 최종 검증 결과
     print("\n=== Validation Summary ===")

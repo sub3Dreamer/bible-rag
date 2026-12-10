@@ -5,6 +5,8 @@ from app.rag.evaluator import (
     collect_verse_ids,
     calculate_verse_recall,
     evaluate_question,
+    calculate_range_recall,
+    normalize_relevant_groups,
 )
 
 
@@ -372,3 +374,341 @@ def test_evaluate_question_empty_relevant_verses():
     assert result["reciprocal_rank"] == pytest.approx(0.0)
     assert result["recall"] == pytest.approx(0.0)
     assert result["verse_recall"] == pytest.approx(0.0)
+
+
+# ============================================================
+# Gold Standard v3 - Group-based Evaluation Tests
+# ============================================================
+
+
+def make_verse_range(
+    book_id: str,
+    chapter: int,
+    start_verse: int,
+    end_verse: int,
+) -> dict:
+    """테스트용 구절 범위 데이터를 생성한다."""
+
+    return {
+        "book_id": book_id,
+        "chapter": chapter,
+        "start_verse": start_verse,
+        "end_verse": end_verse,
+    }
+
+
+# ------------------------------------------------------------
+# Range Recall
+# ------------------------------------------------------------
+
+
+def test_calculate_range_recall_partial():
+    passages = [
+        make_verse_range("GEN", 1, 1, 5),
+    ]
+
+    relevant_verses = [
+        make_verse_range("GEN", 1, 1, 5),
+        make_verse_range("GEN", 2, 1, 3),
+    ]
+
+    result = calculate_range_recall(
+        passages,
+        relevant_verses,
+    )
+
+    assert result == pytest.approx(0.5)
+
+
+def test_calculate_range_recall_empty():
+    passages = [
+        make_verse_range("GEN", 1, 1, 5),
+    ]
+
+    assert calculate_range_recall(
+        passages,
+        [],
+    ) == 0.0
+
+
+# ------------------------------------------------------------
+# Relevant Group Normalization
+# ------------------------------------------------------------
+
+
+def test_normalize_relevant_groups_v2():
+    relevant_verses = [
+        make_verse_range("GEN", 1, 1, 5),
+        make_verse_range("GEN", 2, 1, 3),
+    ]
+
+    result = normalize_relevant_groups(
+        relevant_verses=relevant_verses,
+    )
+
+    assert result == [relevant_verses]
+
+
+def test_normalize_relevant_groups_v3():
+    relevant_groups = [
+        [make_verse_range("EPH", 4, 32, 32)],
+        [make_verse_range("COL", 3, 13, 13)],
+    ]
+
+    result = normalize_relevant_groups(
+        relevant_groups=relevant_groups,
+    )
+
+    assert result == relevant_groups
+
+
+def test_normalize_relevant_groups_both_arguments():
+    with pytest.raises(ValueError):
+        normalize_relevant_groups(
+            relevant_verses=[],
+            relevant_groups=[],
+        )
+
+
+def test_normalize_relevant_groups_no_arguments():
+    with pytest.raises(ValueError):
+        normalize_relevant_groups()
+
+
+def test_normalize_relevant_groups_empty_inner_group():
+    with pytest.raises(ValueError):
+        normalize_relevant_groups(
+            relevant_groups=[[]],
+        )
+
+
+# ------------------------------------------------------------
+# OR Group Evaluation
+# ------------------------------------------------------------
+
+
+def test_evaluate_question_or_group_full_match():
+    passages = [
+        make_verse_range("COL", 3, 11, 15),
+    ]
+
+    relevant_groups = [
+        [make_verse_range("EPH", 4, 32, 32)],
+        [make_verse_range("COL", 3, 13, 13)],
+        [make_verse_range("MAT", 6, 14, 15)],
+    ]
+
+    result = evaluate_question(
+        passages=passages,
+        relevant_groups=relevant_groups,
+    )
+
+    assert result["hit"] == 1
+    assert result["reciprocal_rank"] == 1.0
+    assert result["recall"] == 1.0
+    assert result["verse_recall"] == 1.0
+    assert result["full_coverage"] == 1
+
+
+def test_evaluate_question_or_group_second_rank():
+    passages = [
+        make_verse_range("GEN", 1, 1, 5),
+        make_verse_range("MAT", 6, 11, 15),
+    ]
+
+    relevant_groups = [
+        [make_verse_range("EPH", 4, 32, 32)],
+        [make_verse_range("MAT", 6, 14, 15)],
+    ]
+
+    result = evaluate_question(
+        passages=passages,
+        relevant_groups=relevant_groups,
+    )
+
+    assert result["hit"] == 1
+    assert result["reciprocal_rank"] == 0.5
+    assert result["recall"] == 1.0
+    assert result["verse_recall"] == 1.0
+    assert result["full_coverage"] == 1
+
+
+# ------------------------------------------------------------
+# AND Group Evaluation
+# ------------------------------------------------------------
+
+
+def test_evaluate_question_and_group_full_match():
+    passages = [
+        make_verse_range("GEN", 1, 1, 5),
+        make_verse_range("GEN", 2, 1, 3),
+    ]
+
+    relevant_groups = [
+        [
+            make_verse_range("GEN", 1, 1, 5),
+            make_verse_range("GEN", 2, 1, 3),
+        ],
+    ]
+
+    result = evaluate_question(
+        passages=passages,
+        relevant_groups=relevant_groups,
+    )
+
+    assert result["hit"] == 1
+    assert result["reciprocal_rank"] == 1.0
+    assert result["recall"] == 1.0
+    assert result["verse_recall"] == 1.0
+    assert result["full_coverage"] == 1
+
+
+def test_evaluate_question_and_group_partial_match():
+    passages = [
+        make_verse_range("GEN", 1, 1, 5),
+    ]
+
+    relevant_groups = [
+        [
+            make_verse_range("GEN", 1, 1, 5),
+            make_verse_range("GEN", 2, 1, 3),
+        ],
+    ]
+
+    result = evaluate_question(
+        passages=passages,
+        relevant_groups=relevant_groups,
+    )
+
+    assert result["hit"] == 1
+    assert result["reciprocal_rank"] == 1.0
+    assert result["recall"] == pytest.approx(0.5)
+    assert result["verse_recall"] == pytest.approx(5 / 8)
+    assert result["full_coverage"] == 0
+
+
+# ------------------------------------------------------------
+# AND + OR Group Evaluation
+# ------------------------------------------------------------
+
+
+def test_evaluate_question_mixed_group_full_match():
+    passages = [
+        make_verse_range("MRK", 4, 3, 9),
+        make_verse_range("MRK", 4, 14, 20),
+    ]
+
+    relevant_groups = [
+        [
+            make_verse_range("MAT", 13, 3, 9),
+            make_verse_range("MAT", 13, 18, 23),
+        ],
+        [
+            make_verse_range("MRK", 4, 3, 9),
+            make_verse_range("MRK", 4, 14, 20),
+        ],
+    ]
+
+    result = evaluate_question(
+        passages=passages,
+        relevant_groups=relevant_groups,
+    )
+
+    assert result["hit"] == 1
+    assert result["reciprocal_rank"] == 1.0
+    assert result["recall"] == 1.0
+    assert result["verse_recall"] == 1.0
+    assert result["full_coverage"] == 1
+
+
+def test_evaluate_question_mixed_group_cross_match():
+    passages = [
+        make_verse_range("MAT", 13, 3, 9),
+        make_verse_range("MRK", 4, 14, 20),
+    ]
+
+    relevant_groups = [
+        [
+            make_verse_range("MAT", 13, 3, 9),
+            make_verse_range("MAT", 13, 18, 23),
+        ],
+        [
+            make_verse_range("MRK", 4, 3, 9),
+            make_verse_range("MRK", 4, 14, 20),
+        ],
+    ]
+
+    result = evaluate_question(
+        passages=passages,
+        relevant_groups=relevant_groups,
+    )
+
+    assert result["hit"] == 1
+    assert result["reciprocal_rank"] == 1.0
+    assert result["recall"] == pytest.approx(0.5)
+    assert result["verse_recall"] == pytest.approx(7 / 13)
+    assert result["full_coverage"] == 0
+
+
+# ------------------------------------------------------------
+# Full Coverage
+# ------------------------------------------------------------
+
+
+def test_evaluate_question_full_coverage_partial_verse():
+    passages = [
+        make_verse_range("PSA", 23, 1, 5),
+    ]
+
+    relevant_groups = [
+        [make_verse_range("PSA", 23, 1, 6)],
+    ]
+
+    result = evaluate_question(
+        passages=passages,
+        relevant_groups=relevant_groups,
+    )
+
+    assert result["hit"] == 1
+    assert result["recall"] == 1.0
+    assert result["verse_recall"] == pytest.approx(5 / 6)
+    assert result["full_coverage"] == 0
+
+
+# ------------------------------------------------------------
+# Empty Data
+# ------------------------------------------------------------
+
+
+def test_evaluate_question_groups_empty_passages():
+    relevant_groups = [
+        [make_verse_range("GEN", 1, 1, 5)],
+    ]
+
+    result = evaluate_question(
+        passages=[],
+        relevant_groups=relevant_groups,
+    )
+
+    assert result["hit"] == 0
+    assert result["reciprocal_rank"] == 0.0
+    assert result["recall"] == 0.0
+    assert result["verse_recall"] == 0.0
+    assert result["full_coverage"] == 0
+
+
+def test_evaluate_question_empty_relevant_groups():
+    passages = [
+        make_verse_range("GEN", 1, 1, 5),
+    ]
+
+    result = evaluate_question(
+        passages=passages,
+        relevant_groups=[],
+    )
+
+    assert result["hit"] == 0
+    assert result["reciprocal_rank"] == 0.0
+    assert result["recall"] == 0.0
+    assert result["verse_recall"] == 0.0
+    assert result["full_coverage"] == 0

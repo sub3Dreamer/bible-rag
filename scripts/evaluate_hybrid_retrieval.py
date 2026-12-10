@@ -15,7 +15,7 @@ load_dotenv()
 
 from app.ingestion.loader import load_jsonl
 from app.rag.hybrid_retriever import HybridRetriever
-from app.rag.evaluator import evaluate_question
+from app.rag.evaluator import evaluate_question, normalize_relevant_groups
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -78,7 +78,12 @@ def parse_args():
         help="Candidate K 및 RRF K Grid Search 실행",
     )
 
+    parser.add_argument("--dataset", type=Path, default=QUESTIONS_PATH)
+
     args = parser.parse_args()
+    args.dataset = (ROOT_DIR / args.dataset).resolve()
+    if not args.dataset.is_file():
+        parser.error(f"데이터셋 파일이 없습니다: {args.dataset}")
 
     if args.candidate_k < 1:
         parser.error("Candidate K는 1 이상이어야 합니다.")
@@ -116,9 +121,10 @@ def parse_args():
 
 def load_evaluation_questions(
     split: str,
+    dataset_path: Path = QUESTIONS_PATH,
 ) -> tuple[list[dict], int]:
 
-    questions = load_jsonl(str(QUESTIONS_PATH))
+    questions = load_jsonl(str(dataset_path))
 
     selected_questions = [
         item
@@ -220,6 +226,8 @@ def summarize_results(
             for item in results
         ),
 
+        "full_coverage": mean(item["full_coverage"] for item in results),
+
         "avg_search_ms": mean(search_times),
 
         "p50_search_ms": calculate_percentile(
@@ -294,10 +302,14 @@ def evaluate_parameters(
             time.perf_counter() - start_time
         ) * 1000
 
-        metrics = evaluate_question(
-            passages=passages,
-            relevant_verses=item["relevant_verses"],
-        )
+        gold_keys = [key for key in ("relevant_verses", "relevant_groups") if key in item]
+        if len(gold_keys) != 1:
+            raise ValueError(f"{item['id']}: 정답 필드는 하나만 필요합니다.")
+        gold = {key: item[key] for key in gold_keys}
+        groups = normalize_relevant_groups(**gold)
+        if not groups:
+            raise ValueError(f"{item['id']}: 정답 그룹이 없습니다.")
+        metrics = evaluate_question(passages=passages, **gold)
 
         result = {
             "id": item["id"],
@@ -310,10 +322,13 @@ def evaluate_parameters(
             "reciprocal_rank": metrics["reciprocal_rank"],
             "recall": metrics["recall"],
             "verse_recall": metrics["verse_recall"],
+            "full_coverage": metrics["full_coverage"],
 
             "search_time_ms": elapsed_ms,
 
-            "relevant_verses": item["relevant_verses"],
+            **gold,
+            "normalized_relevant_groups": groups,
+            "dataset_schema": "v3" if "relevant_groups" in gold else "v2",
 
             "retrieved_chunk_ids": [
                 passage["chunk_id"]
@@ -330,6 +345,7 @@ def evaluate_parameters(
             f"RR={metrics['reciprocal_rank']:.3f} | "
             f"Range={metrics['recall']:.3f} | "
             f"Verse={metrics['verse_recall']:.3f} | "
+            f"Full={metrics['full_coverage']} | "
             f"Time={elapsed_ms:.2f}ms"
         )
 
@@ -349,7 +365,7 @@ def evaluate_parameters(
         item
         for item in results
         if item["hit"] == 1
-        and item["verse_recall"] < 1.0
+        and item["full_coverage"] == 0
     ]
 
     return {
@@ -402,6 +418,8 @@ def print_summary(
         f"{summary['verse_recall']:.3f}"
     )
 
+    print(f"Full Coverage@{top_k}: {summary['full_coverage']:.3f}")
+
     print(
         f"Avg Search Time: "
         f"{summary['avg_search_ms']:.2f}ms"
@@ -438,10 +456,11 @@ def print_category_comparison(
         f"{f'MRR@{top_k}':>7} | "
         f"{'Range Recall':>12} | "
         f"{'Verse Recall':>12} | "
+        f"{'Full Coverage':>13} | "
         f"{'Avg(ms)':>8}"
     )
 
-    print("-" * 95)
+    print("-" * 110)
 
     for category, summary in (
         evaluation["categories"].items()
@@ -454,6 +473,7 @@ def print_category_comparison(
             f"{summary['mrr']:>7.3f} | "
             f"{summary['range_recall']:>12.3f} | "
             f"{summary['verse_recall']:>12.3f} | "
+            f"{summary['full_coverage']:>13.3f} | "
             f"{summary['avg_search_ms']:>8.2f}"
         )
 
@@ -469,15 +489,16 @@ def print_relevant_verses(
 
     translation_id = item["translation_id"]
 
-    for relevant in item["relevant_verses"]:
-
-        print(
-            f"  - {translation_id}:"
-            f"{relevant['book_id']}:"
-            f"{relevant['chapter']}:"
-            f"{relevant['start_verse']}-"
-            f"{relevant['end_verse']}"
-        )
+    for index, group in enumerate(item["normalized_relevant_groups"], start=1):
+        print(f"  Group {index} (AND; alternatives are OR)")
+        for relevant in group:
+            print(
+                f"    - {translation_id}:"
+                f"{relevant['book_id']}:"
+                f"{relevant['chapter']}:"
+                f"{relevant['start_verse']}-"
+                f"{relevant['end_verse']}"
+            )
 
 
 # ==================================================
@@ -551,8 +572,12 @@ def print_partial_coverage_questions(
             f"{item['category']:16} | "
             f"Range={item['recall']:.3f} | "
             f"Verse={item['verse_recall']:.3f} | "
+            f"Full={item['full_coverage']} | "
             f"{item['question']}"
         )
+        print_relevant_verses(item)
+        for rank, chunk_id in enumerate(item["retrieved_chunk_ids"], start=1):
+            print(f"  {rank}. {chunk_id}")
 
 
 # ==================================================
@@ -573,11 +598,12 @@ def print_comparison(
         f"{f'MRR@{top_k}':>7} | "
         f"{'Range Recall':>12} | "
         f"{'Verse Recall':>12} | "
+        f"{'Full Coverage':>13} | "
         f"{'Avg(ms)':>8} | "
         f"{'P95(ms)':>8}"
     )
 
-    print("-" * 100)
+    print("-" * 115)
 
     for evaluation in evaluations:
 
@@ -590,6 +616,7 @@ def print_comparison(
             f"{summary['mrr']:>7.3f} | "
             f"{summary['range_recall']:>12.3f} | "
             f"{summary['verse_recall']:>12.3f} | "
+            f"{summary['full_coverage']:>13.3f} | "
             f"{summary['avg_search_ms']:>8.2f} | "
             f"{summary['p95_search_ms']:>8.2f}"
         )
@@ -611,6 +638,7 @@ def rank_evaluations(
             -item["summary"]["mrr"],
             -item["summary"]["range_recall"],
             -item["summary"]["verse_recall"],
+            -item["summary"]["full_coverage"],
             item["summary"]["avg_search_ms"],
         ),
     )
@@ -646,7 +674,7 @@ def save_evaluation_results(
     )
 
     filename = (
-        f"hybrid_{args.split}_{mode}_{timestamp}.json"
+        f"hybrid_{args.dataset.stem}_{args.split}_{mode}_{timestamp}.json"
     )
 
     output_path = RESULTS_DIR / filename
@@ -661,10 +689,14 @@ def save_evaluation_results(
         "top_k": args.top_k,
 
         "dataset": str(
-            QUESTIONS_PATH.relative_to(ROOT_DIR)
+            args.dataset.relative_to(ROOT_DIR)
+            if args.dataset.is_relative_to(ROOT_DIR)
+            else args.dataset
         ),
 
         "dataset_sha256": dataset_hash,
+        "evaluation_schema_version": 3,
+        "dataset_schemas": sorted({item["dataset_schema"] for item in best_evaluation["results"]}),
 
         "evaluated_questions":
             best_evaluation["summary"]["count"],
@@ -721,11 +753,11 @@ def main():
     args = parse_args()
 
     dataset_hash = hashlib.sha256(
-        QUESTIONS_PATH.read_bytes()
+        args.dataset.read_bytes()
     ).hexdigest()
 
     questions, excluded_count = (
-        load_evaluation_questions(args.split)
+        load_evaluation_questions(args.split, args.dataset)
     )
 
     if args.grid_search:
@@ -744,6 +776,7 @@ def main():
         ]
 
     print("=== Hybrid Retrieval Evaluation ===")
+    print(f"Dataset: {args.dataset}")
 
     print(f"Split: {args.split}")
 
