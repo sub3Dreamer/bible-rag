@@ -238,9 +238,33 @@ scripts/benchmark_bm25_tokenizers.py에서 오프라인 입력 검증을 분리�
 - Bigram 10/10은 MRR .728571로 높았으나 Hit와 Full은 각각 한 건 낮았다. 정규식 50/20은 Full 14건으로 늘고 Hit는 21건으로 줄었다. 이 설정의 지연 시간은 측정하지 않았다.
 - Bigram 100/10과 50/10의 품질 지표는 모두 같았다. 정규식 후보 깊이를 100으로 늘리면 후보 적중은 한 건 늘지만 Top5 적중은 같았다.
 - 기존 정규식 50/10/5를 유지한다. Bigram은 dev에서 개선을 재현했으나 평균 검색 시간이 12.32ms 늘었다. test split 및 다른 장비는 평가하지 않았다. 다음 로드맵 항목은 질문 라우팅이다.
+- 5단계의 가변 크기 및 문맥 단위 청킹은 별도 구현 일정이 없어 로드맵 작업 목록에서 제외했다. Parent-Child는 6단계 Context Expansion의 비교 후보로 옮겼다.
 - 결과는 data/evaluation/results/rrf_grid_v3_dev_20261214_171639_640918.json에 저장했다. 회귀 테스트 90개 통과(신규 2개, 26.24초).
 
 ```powershell
 python -B -m scripts.benchmark_rrf
 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py
+```
+
+## 2026-12-14 — 6단계 질문 라우팅 실험
+
+app/rag/query_router.py, scripts/benchmark_routing.py, tests/test_query_router.py 추가. ROADMAP.md 갱신. KRV 책 이름과 장절 또는 같은 장의 범위를 인식하면 SQLite 읽기 전용으로 기존 5절 청크를 복원한다. 인용 부호 안의 4자 이상 표현에는 BM25를 사용한다. 확장 실험에서는 따옴표 없는 질문과 BM25 1위 청크에서 한글만 남겼을 때 연속 8자가 겹쳐도 BM25를 선택했다. 그 외에는 Hybrid로 검색한다. 규칙은 질문과 검색 결과만 사용한다.
+
+Windows Python 3.12.15 CPU E5-small, 직전 5절 행렬 및 v3 SHA256 검증, dev answerable 28문항, 정규식 BM25, Exact 50/10/5, 경로별 워밍업 1회와 3회 반복. 모든 실행 Hit 22/28, Range .767857, Verse .641632, Full 13/28. 반복 Top5 순서 일치.
+
+| 실행 | MRR | 평균/P50/P95 ms | SQLite/BM25/Hybrid 건수 |
+|---|---:|---|---|
+| 첫 기준 | .610714 | 37.24/36.50/45.95 | 0/0/28 |
+| 장절 및 따옴표 | .639286 | 38.76/38.53/51.05 | 3/0/25 |
+| 두 번째 기준 | .610714 | 37.63/35.80/48.41 | 0/0/28 |
+| 8자 일치 추가 | .639286 | 38.38/44.40/60.53 | 3/6/19 |
+
+q013 5위→1위, q014·q030 1위 유지. 명시적 참조에는 필요한 청크만 최대 5개 반환한다. 직접 인용 5/7과 의미 q028이 8자 규칙으로 BM25에 배정됐다. 한글만 남기는 휴리스틱은 의미 질문도 감지하며 Hybrid 복귀 시 BM25를 다시 계산한다. 복합 참조·약어 처리와 표본 확대 검증이 남아 서비스 통합은 보류한다.
+
+결과는 data/evaluation/results/routing_v3_dev_20261214_172437_133060.json 및 routing_v3_dev_20261214_172538_371919.json이다. 규칙별 실행 후 재현용 CLI 옵션을 추가했다. 테스트 99개 통과(신규 9개).
+
+```powershell
+python -B -m scripts.benchmark_routing --quotes-only
+python -B -m scripts.benchmark_routing
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
 ```
