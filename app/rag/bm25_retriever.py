@@ -1,4 +1,5 @@
 import re
+from collections.abc import Callable
 
 from rank_bm25 import BM25Okapi
 
@@ -12,11 +13,13 @@ def tokenize(text: str) -> list[str]:
 
 class BM25Retriever:
     def __init__(self, chunks_path: str = "data/processed/krv_chunks.jsonl",
-                 *, chunks: list[dict] | None = None):
+                 *, chunks: list[dict] | None = None,
+                 tokenizer: Callable[[str], list[str]] = tokenize):
         self.chunks = load_jsonl(chunks_path) if chunks is None else chunks
+        self.tokenizer = tokenizer
 
         self.tokenized_corpus = [
-            tokenize(chunk["text"])
+            self.tokenizer(chunk["text"])
             for chunk in self.chunks
         ]
 
@@ -31,7 +34,7 @@ class BM25Retriever:
         if k <= 0:
             return []
 
-        query_tokens = tokenize(question)
+        query_tokens = self.tokenizer(question)
         if not query_tokens:
             return []
 

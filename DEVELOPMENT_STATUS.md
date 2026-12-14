@@ -182,3 +182,30 @@ python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --tb=no --i
 - chunks_7_0_e5_small_dev_20261214_164903_268275.json
 - chunks_10_0_e5_small_dev_20261214_165242_474480.json
 - chunks_5_2_e5_small_dev_20261214_165624_527935.json
+
+## 2026-12-14 — BM25 한국어 토크나이저 비교
+
+BM25Retriever에 문서와 질문에 공통으로 적용되는 tokenizer 인자를 추가했다. 기존 정규식이 기본값이다. 실험은 정규식, 한글 bigram, 한글 trigram, 정규식과 bigram 결합 4종이다. n-gram은 한글 토큰 내부에서 생성하고 길이가 부족한 단어와 영문·숫자는 그대로 사용했다.
+
+Windows Python 3.12.15, CPU E5-small, KRV 5절 청크 6,703개, Exact + RRF 50/10/5. v3 dev answerable 28문항과 기존 데이터셋 SHA256을 검증했다. 직전 5절 실험의 벡터 행렬을 읽기 전용으로 재사용하고 문서 해시를 확인했다. 검색기별 워밍업 1회 후 3회 반복했다. 각 조건의 Dense와 정규식 기준의 BM25/Hybrid Top5는 기존 결과와 28/28 일치했다.
+
+| 토큰화 | 검색 | Hit | MRR | Range | Verse | Full | 평균/P50/P95 ms |
+|---|---|---:|---:|---:|---:|---:|---|
+| 정규식 | BM25 | 13/28 | .37202 | .44643 | .34828 | 8/28 | 7.17/6.61/12.81 |
+| bigram | BM25 | 17/28 | .53869 | .58929 | .44355 | 9/28 | 13.64/12.87/20.28 |
+| trigram | BM25 | 14/28 | .40595 | .48214 | .35721 | 8/28 | 9.00/8.33/13.38 |
+| 정규식+bigram | BM25 | 16/28 | .45833 | .55357 | .42039 | 9/28 | 19.52/17.30/28.54 |
+| 정규식 | Hybrid | 22/28 | .61071 | .76786 | .64163 | 13/28 | 35.41/34.37/42.35 |
+| bigram | Hybrid | 24/28 | .68512 | .85714 | .73195 | 15/28 | 46.52/45.70/57.53 |
+| trigram | Hybrid | 20/28 | .59762 | .69643 | .58141 | 12/28 | 40.29/40.08/52.63 |
+| 정규식+bigram | Hybrid | 22/28 | .63512 | .78571 | .66945 | 13/28 | 55.49/54.93/71.23 |
+
+- Bigram은 q017·q021을 새로 적중시키고 q021·q022의 근거를 완전히 확보했다. 기존 적중 및 완전 검색 손실은 없었다. 후보 50 누락은 q017·q019·q027에서 q027 한 건으로 줄었다. q019는 후보에는 포함됐으나 Top5에서 여전히 실패했다.
+- 코퍼스 토큰 수는 정규식 492,070개, bigram 935,712개, trigram 663,248개, 결합 1,352,847개였다. 메모리 사용량은 측정하지 않았다. Bigram은 후보로 유지하며 기본값과 기존 Baseline은 유지한다. dev 소표본 평가다.
+- 비식별 결과는 data/evaluation/results의 bm25_tokenizers_v3_dev_20261214_170936_267105.json 및 bm25_tokenizers_v3_dev_20261214_171047_847593.json이다. 두 실행의 ordered Top5와 prefix 진단이 일치했다. 첫 실행 일부가 테스트와 겹쳐 위 시간은 두 번째 단독 실행에서 인용했다.
+- 테스트 88개 통과(신규 2개 포함, 43.54초). 재현 명령은 프로젝트 루트 기준이며 직전 5절 실험의 결과 JSON과 벡터 행렬이 필요하다. 다른 5절 재실행 결과를 사용할 때는 --reference로 해당 JSON 파일명을 지정한다.
+
+```powershell
+python -B -m scripts.benchmark_bm25_tokenizers
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
+```
