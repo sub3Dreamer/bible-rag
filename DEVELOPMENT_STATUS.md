@@ -209,3 +209,38 @@ Windows Python 3.12.15, CPU E5-small, KRV 5절 청크 6,703개, Exact + RRF 50/1
 python -B -m scripts.benchmark_bm25_tokenizers
 python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
 ```
+
+## 2026-12-14 — 정규식 및 bigram 후보 깊이·RRF 비교
+
+scripts/benchmark_bm25_tokenizers.py에서 오프라인 입력 검증을 분리하고 scripts/benchmark_rrf.py와 tests/test_benchmark_rrf.py를 추가했다. Windows Python 3.12.15, CPU E5-small Exact L2, KRV 5절 무중복, Gold v3 dev answerable 28문항. 데이터셋 SHA256은 이전 기준과 일치한다. 벡터는 앞선 5절 실험 파일을 읽기 전용으로 재사용했다.
+
+각 토큰화에서 Dense와 BM25의 Top100을 한 번 검색했다. 동일 후보의 앞 10·20·50·100개와 RRF 1·5·10·20·40·60·100을 조합해 56개 설정의 Top5를 평가했다. 선택 순서는 Hit, MRR, Range Recall, Verse Recall, Full Coverage이며 동률이면 후보 깊이와 RRF 상수가 작은 쪽을 선택했다. 후보 전체에서 Gold가 없는 문항과 후보에는 있으나 Top5에 없는 문항을 구분해 저장했다.
+
+| 토큰화 | 후보 깊이 | 해당 깊이의 최상위 RRF | 후보 합집합 Hit/Full | Top5 Hit/Full |
+|---|---:|---:|---|---|
+| 정규식 | 10 | 5 | 24/16 | 21/12 |
+| 정규식 | 20 | 5 | 24/19 | 21/12 |
+| 정규식 | 50 | 10 | 25/20 | 22/13 |
+| 정규식 | 100 | 10 | 26/20 | 22/13 |
+| bigram | 10 | 10 | 25/17 | 23/14 |
+| bigram | 20 | 20 | 26/20 | 23/13 |
+| bigram | 50 | 10 | 27/22 | 24/15 |
+| bigram | 100 | 10 | 27/22 | 24/15 |
+
+양쪽 모두 기준 설정인 50/10이 선택됐다. 독립 Hybrid 검색으로 각 1회 워밍업과 3회 반복을 수행하여 두 설정의 Top5 순서가 후보 재평가와 각각 28/28 일치함을 확인했다. 나머지 설정은 후보 재평가만 수행했다.
+
+| 50/10 | Hit | MRR | Range | Verse | Full | 평균/P50/P95 ms |
+|---|---:|---:|---:|---:|---:|---|
+| 정규식 | 22/28 | .610714 | .767857 | .641632 | 13/28 | 35.06/34.32/43.36 |
+| bigram | 24/28 | .685119 | .857143 | .731950 | 15/28 | 47.38/45.88/61.52 |
+
+- Bigram 50/10의 후보 누락은 q027 한 건이며, q008·q018·q019는 후보에 존재하지만 Top5에 진입하지 못했다.
+- Bigram 10/10은 MRR .728571로 높았으나 Hit와 Full은 각각 한 건 낮았다. 정규식 50/20은 Full 14건으로 늘고 Hit는 21건으로 줄었다. 이 설정의 지연 시간은 측정하지 않았다.
+- Bigram 100/10과 50/10의 품질 지표는 모두 같았다. 정규식 후보 깊이를 100으로 늘리면 후보 적중은 한 건 늘지만 Top5 적중은 같았다.
+- 기존 정규식 50/10/5를 유지한다. Bigram은 dev에서 개선을 재현했으나 평균 검색 시간이 12.32ms 늘었다. test split 및 다른 장비는 평가하지 않았다. 다음 로드맵 항목은 질문 라우팅이다.
+- 결과는 data/evaluation/results/rrf_grid_v3_dev_20261214_171639_640918.json에 저장했다. 회귀 테스트 90개 통과(신규 2개, 26.24초).
+
+```powershell
+python -B -m scripts.benchmark_rrf
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py
+```
