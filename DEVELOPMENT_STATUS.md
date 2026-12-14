@@ -43,8 +43,51 @@
 - Gold v3 구조 및 SQLite 검증 50/50 통과 이력. 의미적 정답 적절성은 별도 검토 필요. q028/q016/q004/q020 등 검토 후보, q023은 5×5절 컨텍스트보다 긴 근거. 원문은 Agent에 노출하지 않는다.
 - FastAPI/LangGraph/UI는 아직 본격 구현 전. README와 실제 구축 명령, 의존성 목록, 보안 및 라이선스 검토 필요.
 
-## 바로 다음 작업
+## 개별 평가 착수 전 계획
 ROADMAP.md 5단계 첫 항목: 개별 검색기 평가 및 후보 깊이 진단. 기존 runner/evaluator 재사용, 동일 dev v3, 동일 top5. Gold 후보 존재/최초 순위/coverage와 fusion 손실을 분석한다. 새로운 모델이나 기본 설정 변경은 하지 않는다. 실제 실행 전 원문 출력 여부를 확인하고 안전한 집계 출력으로 제한한다.
 
 ## 기록 갱신 규칙
 이후 작업마다 날짜, 변경 파일, 설정, 데이터셋 해시, 실행 명령, 실제 결과, 실패/제약, 결정 및 다음 작업을 추가한다. 과거 결과를 덮어쓰지 않고 새 baseline의 근거를 남긴다.
+
+## 2026-12-14 — 5단계 개별 검색 평가 및 후보 깊이 진단 완료
+
+- 기존 평가 스크립트 scripts/evaluate_hybrid_retrieval.py에서 데이터 필터 및 집계를 scripts/retrieval_evaluation_common.py로 분리했다. app/rag/retrieval_diagnostics.py, scripts/evaluate_retriever_comparison.py, tests/test_retrieval_diagnostics.py 추가. ROADMAP.md 갱신. 검색 코드, Gold, 인덱스 및 기준 설정 유지.
+- Windows Python 3.12.15, NumPy 2.5.4, ChromaDB 1.5.9, sentence-transformers 6.3.0, rank-bm25 0.2.2. CPU multilingual-e5-small, Exact + BM25, 후보 50, RRF 10, Top5. 위 v3 SHA256과 일치. dev answerable 28문항, 엔진과 K별 워밍업 1회 후 3회 반복. 시간은 초기화와 평가를 제외한 84회 검색 표본 기준.
+- 실행 명령은 프로젝트 루트 기준이다.
+
+```powershell
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --tb=no --import-mode=importlib tests scripts/test_evaluator.py
+python -B -m scripts.evaluate_retriever_comparison --repeats 3 --independent-depths
+python -B -m scripts.evaluate_retriever_comparison --repeats 3
+```
+
+테스트 59개 통과(신규 12개 포함, 44.30초). data/evaluation/results/retriever_comparison_v3_dev_20261214_154200_557160.json은 전체 깊이 독립 검색 결과이며 테스트와 일부 겹쳐 Hybrid 평균 44.69ms였다. 시간 비교는 단독 재실행한 retriever_comparison_v3_dev_20261214_154251_237775.json 기준이다. 두 실행 간 엔진별 ordered Top5 ID와 prefix 진단 결과가 모두 일치했고 각 실행의 반복 순위 변동도 없었다. 신규 JSON은 질문 및 본문 없이 ID와 수치 위주로 저장한다.
+
+| 검색기 @5 | Hit | MRR | Range | Verse | Full | 평균 ms | P50 | P95 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Exact | .714286 | .544643 | .696429 | .579557 | .428571 | 25.67 | 24.66 | 31.80 |
+| BM25 | .464286 | .372024 | .446429 | .348278 | .285714 | 6.83 | 6.43 | 10.75 |
+| Hybrid | .785714 | .610714 | .767857 | .641632 | .464286 | 36.74 | 35.79 | 45.73 |
+
+Hybrid 품질 5개 지표는 기존 기준과 일치. 평균 +0.84ms, P95 +3.03~3.10ms. 기존 P50 미기재. 실행 환경 변동을 고려해 성능 변화로 단정하지 않는다.
+
+### 후보 깊이별 결과 (28문항 중 성공 수)
+
+| K | Dense Hit@K | BM25 Hit@K | 독립 Hybrid Hit@K | 후보 합집합 Hit / Full | 후보 K 재결합 Hit@5 / Full@5 |
+|---|---:|---:|---:|---:|---:|
+| 5 | 20 | 13 | 22 | 21 / 14 | 21 / 12 |
+| 10 | 24 | 14 | 22 | 24 / 16 | 21 / 12 |
+| 20 | 24 | 14 | 24 | 24 / 19 | 20 / 12 |
+| 50 | 25 | 16 | 25 | 25 / 20 | 22 / 13 |
+| 100 | 25 | 18 | 25 | 26 / 20 | 22 / 13 |
+
+독립 Hybrid는 후보 max(50,K)에서 K개 반환. prefix는 각 검색기 Top100을 K개까지 잘라 기존 RRF로 재결합한다. JSON의 hybrid는 이 결과의 상위 K, hybrid_top5는 상위 5개, fused_union은 전체 순위다. rank_change는 RRF 최초 순위에서 개별 최고 순위를 뺀 값으로 양수이면 하락이다. 후보 50의 재결합 Top5는 독립 Hybrid Top5와 28/28 일치했다.
+
+- 후보 50 누락 3건 중 q017은 후보 100에서 BM25 54위, RRF 105위로 발견됐다. q019와 q027은 후보 100에서도 양쪽 모두 누락됐다.
+- q008은 Dense 41위 → RRF 45위, q021은 9위 → 18위로 개별 검색부터 Top5 밖이었다. q018은 Dense 3위 → RRF 12위로 탈락했다.
+- q005는 Dense/BM25 7/45위 → 5위, q015는 7/27위 → 3위로 신규 적중했다. 개별 Top5 성공 유지 20건, 신규 2건, 탈락 1건이다.
+- 합집합에서 모든 근거를 확보한 20건 중 7건이 최종 Top5에서 일부 또는 전체를 잃었다(q003, q006, q007, q020, q021, q022, q023). Top5의 구조적 길이 한계와 순위 문제는 추가 분리가 필요하다.
+
+## 다음 작업
+
+dev 소표본 결과로 기본값을 변경하지 않는다. 5단계 실패 유형별 분석을 진행하고 Gold 의미 적절성 검토는 분리한다. test split은 계속 보존한다.
