@@ -67,7 +67,7 @@ def corpus_digest(docs):
     return digest.hexdigest()
 
 
-def run(size):
+def run(size, *, chunk_config=None):
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                       HF_HUB_DISABLE_TELEMETRY="1", ANONYMIZED_TELEMETRY="False")
     from app.ingestion.indexer import create_documents
@@ -85,13 +85,20 @@ def run(size):
     start = time.perf_counter()
     encoder = LocalE5Embeddings(model)
     load_s = time.perf_counter() - start
-    bm25 = BM25Retriever()
+    if chunk_config is None:
+        bm25 = BM25Retriever()
+    else:
+        from scripts.benchmark_chunking import experiment_chunks
+        bm25 = BM25Retriever(chunks=experiment_chunks(*chunk_config))
     docs = create_documents(bm25.chunks)
-    if len(docs) != 6703 or len({d.id for d in docs}) != len(docs):
+    if ((chunk_config in (None, (5, 0)) and len(docs) != 6703)
+            or len({d.id for d in docs}) != len(docs)):
         raise ValueError("Unexpected corpus")
     digest = corpus_digest(docs)
     now = datetime.now().astimezone()
     stem = f"e5_{size}_dev_{now:%Y%m%d_%H%M%S_%f}"
+    if chunk_config is not None:
+        stem = f"chunks_{chunk_config[0]}_{chunk_config[1]}_{stem}"
     folder = ROOT / "models/e5-benchmark"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / (stem + ".npy")
@@ -104,6 +111,9 @@ def run(size):
     matrix = np.load(path, mmap_mode="r", allow_pickle=False)
     dense = ExactDenseRetriever(ArrayCollection(docs, matrix), encoder)
     result = compare(dense, bm25, questions)
+    if chunk_config is not None:
+        from scripts.benchmark_chunking import budget_report
+        result["budget"] = budget_report(dense, bm25, questions, result)
     result["metadata"] = dict(
         model=name, device="cpu", dimension=dense.dimension, count=dense.count,
         model_load_s=load_s, build_s=build_s, peak_working_set_mib=peak_mib(),
@@ -113,6 +123,8 @@ def run(size):
         repeats=3, warmup=1, batch_size=100, python=platform.python_version(),
         system=platform.system(), packages={p: version(p) for p in
             ("numpy", "torch", "sentence-transformers", "rank-bm25")})
+    if chunk_config is not None:
+        result["metadata"].update(chunk_size=chunk_config[0], overlap=chunk_config[1])
     out = DATASET.parent / "results" / (stem + ".json")
     out.parent.mkdir(exist_ok=True)
     with out.open("x", encoding="utf8") as f:

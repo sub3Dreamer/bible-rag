@@ -11,8 +11,9 @@ def tokenize(text: str) -> list[str]:
 
 
 class BM25Retriever:
-    def __init__(self, chunks_path: str = "data/processed/krv_chunks.jsonl"):
-        self.chunks = load_jsonl(chunks_path)
+    def __init__(self, chunks_path: str = "data/processed/krv_chunks.jsonl",
+                 *, chunks: list[dict] | None = None):
+        self.chunks = load_jsonl(chunks_path) if chunks is None else chunks
 
         self.tokenized_corpus = [
             tokenize(chunk["text"])

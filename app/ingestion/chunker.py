@@ -4,6 +4,8 @@ from collections import defaultdict
 def chunk_verses(
     records: list[dict],
     chunk_size: int = 5,
+    *,
+    overlap: int = 0,
 ) -> list[dict]:
     """
     성경 구절을 같은 역본, 책, 장 내에서
@@ -11,6 +13,9 @@ def chunk_verses(
     """
     if chunk_size < 1:
         raise ValueError("chunk_size는 1 이상이어야 합니다.")
+
+    if not 0 <= overlap < chunk_size:
+        raise ValueError("overlap must be in [0, chunk_size)")
 
     # (역본, 책, 장) 기준 그룹화
     groups = defaultdict(list)
@@ -30,7 +35,7 @@ def chunk_verses(
         group.sort(key=lambda r: r["verse"])
 
         # chunk_size 단위로 분할
-        for i in range(0, len(group), chunk_size):
+        for i in range(0, len(group), chunk_size - overlap):
             batch = group[i:i + chunk_size]
 
             first = batch[0]
@@ -57,5 +62,7 @@ def chunk_verses(
             }
 
             chunks.append(chunk)
+            if i + chunk_size >= len(group):
+                break
 
     return chunks

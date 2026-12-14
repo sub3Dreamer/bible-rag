@@ -151,3 +151,34 @@ python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --tb=no --i
 - base Hybrid Hit 신규 0건, q013 탈락(Dense 10위 → RRF 19위). Full은 q003·q022 개선, q013 탈락. 기존 6개 미적중 모두 유지. 후보 50 합집합 Hit 25→23, Full 20→20. q008·q021은 후보 100에서도 누락됐다.
 - 기존 Baseline 유지. 작은 dev 표본과 단일 장비 측정이다. small 인덱싱 중 별도 테스트와 모델 다운로드가 일부 겹쳤다. 시간은 시스템 부하에 영향을 받으며 메모리는 전체 프로세스 기준이고 용량은 모델과 Chroma를 제외한 행렬 파일 기준이다.
 - 다음은 5절 기준 청킹 비교 설계. large/BGE-M3는 미실행. 추가 모델 다운로드와 인덱스 생성은 별도 승인 후 진행한다.
+
+## 2026-12-14 — KRV 고정 청크 크기와 중복 비교
+
+- app/ingestion/chunker.py에 overlap 옵션(기본 0), app/rag/bm25_retriever.py에 동일 청크 주입 옵션 추가. scripts/benchmark_e5.py의 오프라인 평가 경로를 재사용하고 scripts/benchmark_chunking.py와 tests/test_benchmark_chunking.py 추가. ROADMAP.md 갱신.
+- Windows Python 3.12.15, CPU multilingual-e5-small 384차원, NumPy 2.5.4, torch 2.15.0, sentence-transformers 6.3.0, rank-bm25 0.2.2. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8, dev answerable 28문항. 장별 분할 후 동일 청크로 Dense와 BM25를 모두 구성했다. Exact L2, 후보 50, RRF 10, Top5. 조건별 독립 프로세스에서 인덱스 1회 생성, 검색기별 워밍업 1회, 검색 3회 반복. 생성 및 test split 평가 없음.
+- 5절 문서 해시와 세 검색기 ordered Top5 모두 직전 E5-small과 일치했다. 다섯 조건에서 반복 순위 변동과 prefix 대조 불일치는 없었다. 5절 인덱싱 중 단위 테스트 일부가 겹쳤다. 기존 Chroma와 서비스 기본값 유지.
+
+| 절/중복 | 청크 수 | Hit@5 | MRR@5 | Range@5 | Verse@5 | Full@5 | 평균/P50/P95 ms | 평균 고유 절 | 25절 Hit/Full 건수 | 25절 Verse Recall |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| 3/0 | 10769 | 20/28 | .62619 | .69643 | .52848 | 10/28 | 50.15/48.41/62.49 | 14.43 | 21/10 | .5480 |
+| 5/0 | 6703 | 22/28 | .61071 | .76786 | .64163 | 13/28 | 38.21/37.55/46.24 | 24.14 | 22/13 | .6467 |
+| 7/0 | 4959 | 17/28 | .48333 | .58929 | .53105 | 12/28 | 30.10/29.37/37.37 | 32.25 | 16/11 | .4904 |
+| 10/0 | 3666 | 19/28 | .57440 | .67857 | .63934 | 16/28 | 25.34/24.92/32.03 | 43.86 | 17/13 | .5385 |
+| 5/2 | 9970 | 18/28 | .61905 | .62500 | .54359 | 12/28 | 48.94/47.57/60.22 | 23.18 | 18/12 | .5495 |
+
+고유 25절은 별도 Hybrid 검색으로 후보 50을 유지하고 반환 K를 50으로 설정한 후 Top5 순서 일치를 검증했다. 순위순으로 청크 내부 절을 앞에서부터 펼치고 책·장·절 중복을 제거하여 25절에서 자른다. 장 끝 청크와 중복 때문에 5개를 초과해 사용할 수 있다. 마지막 청크 뒷부분이 잘릴 수 있어 앞쪽 절에 유리하며 토큰 예산이나 생성 품질을 측정한 값은 아니다. verse_rr은 절 순위 기준이다.
+
+10절은 Top5 Full +3건, Hit -3건이다. q021 신규 적중, q014·q015·q016·q030 탈락. 고유 25절에서는 Full 개선이 사라졌다. 5절 중 2절 중복은 Top5 평균 1.21절이 중복되고 Hit -4건이었다. 기존 Hit 우선 기준으로 5절 유지. dev 소표본 결론이며 가변·문맥·parent-child는 미실험이다. 다음은 한국어 BM25 토큰화 비교다.
+
+```powershell
+foreach ($strategy in '5','3','7','10','5o2') { python -B -m scripts.benchmark_chunking $strategy }
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --tb=no --import-mode=importlib tests scripts/test_evaluator.py
+```
+
+테스트 86개 통과(신규 11개, 26.13초). 재실행 시 models/e5-benchmark에 별도 행렬을 생성한다. data/evaluation/results의 비식별 결과 파일은 다음과 같다.
+
+- chunks_5_0_e5_small_dev_20261214_164203_839362.json
+- chunks_3_0_e5_small_dev_20261214_164535_819237.json
+- chunks_7_0_e5_small_dev_20261214_164903_268275.json
+- chunks_10_0_e5_small_dev_20261214_165242_474480.json
+- chunks_5_2_e5_small_dev_20261214_165624_527935.json
