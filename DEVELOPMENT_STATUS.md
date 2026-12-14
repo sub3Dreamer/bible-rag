@@ -290,3 +290,26 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 ```
 
 회귀 테스트 104개 통과(신규 5개, 27.12초).
+
+## 2026-12-14 — 질의 확장 및 다중 질의 재검토
+
+기존 기록에는 생성형 확장의 잘못된 참조 추가와 수동 확장의 일반화 문제가 있었다. scripts/test_multi_query_retrieval.py는 ANN 후보 50, RRF 60 및 개별 관련 순위 기반이라 현재 평가 조건과 다르다. 당시 모델 출력과 가중치별 실패 인과는 미확정이다.
+
+app/rag/expanded_retriever.py, scripts/benchmark_expansion.py, tests/test_expanded_retriever.py 추가 및 ROADMAP.md 갱신. 기존 개념 사전에서 일치하는 개념당 첫 번째 미포함 문자 표현을 최대 3개 덧붙였다. 숫자 또는 따옴표 포함 질문은 그대로 검색했다. 13/28문항에 적용됐다. 결합은 원 질문과 확장 질문의 Hybrid Top50을 동일 가중치 RRF 10으로 재정렬했다.
+
+Windows Python 3.12.15, CPU multilingual-e5-small, 기존 5절 행렬, Exact + 정규식 BM25 50/10/5. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8, dev answerable 28개. 조건별 워밍업 1회 및 독립 검색 3회. 기준 순위 28/28 재현, 반복 순위 변동 0건. 변경 질문은 별도 Top50 재검색 후 Top5와 대조했다.
+
+| 조건 | Hit | MRR | Range | Verse | Full | 평균/P50/P95 ms |
+|---|---:|---:|---:|---:|---:|---|
+| 원 질문 | 22/28 | .610714 | .767857 | .641632 | 13/28 | 39.18/39.26/49.25 |
+| 확장 | 21/28 | .646429 | .732143 | .618522 | 13/28 | 39.04/37.75/49.38 |
+| 결합 | 22/28 | .619643 | .767857 | .659489 | 14/28 | 62.51/50.88/96.24 |
+
+q015·q024는 3→1→2위, q016은 3→7→4위, q021은 18→Top50 밖→40위였다. q017·q027은 세 조건 모두 Top50에서 누락됐다. 결합 시 q022만 완전 검색으로 개선됐다. 어휘 추가가 기존 근거 순위를 낮추기도 하며 dev 소표본에서 추가 지연 대비 효과가 제한적이어서 서비스 도입은 보류한다. 다음 작업은 Cross-encoder 재정렬 비교다.
+
+결과 data/evaluation/results/expansion_v3_dev_20261214_173849_407566.json. 테스트 110개 통과(신규 6개, 29.86초).
+
+```powershell
+python -B -m scripts.benchmark_expansion
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
+```
