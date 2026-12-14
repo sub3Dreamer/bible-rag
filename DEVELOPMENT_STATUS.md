@@ -88,6 +88,33 @@ Hybrid 품질 5개 지표는 기존 기준과 일치. 평균 +0.84ms, P95 +3.03~
 - q005는 Dense/BM25 7/45위 → 5위, q015는 7/27위 → 3위로 신규 적중했다. 개별 Top5 성공 유지 20건, 신규 2건, 탈락 1건이다.
 - 합집합에서 모든 근거를 확보한 20건 중 7건이 최종 Top5에서 일부 또는 전체를 잃었다(q003, q006, q007, q020, q021, q022, q023). Top5의 구조적 길이 한계와 순위 문제는 추가 분리가 필요하다.
 
-## 다음 작업
+## 개별 평가 직후 계획
 
 dev 소표본 결과로 기본값을 변경하지 않는다. 5단계 실패 유형별 분석을 진행하고 Gold 의미 적절성 검토는 분리한다. test split은 계속 보존한다.
+
+## 2026-12-14 — 5단계 질문 유형별 실패 분석
+
+scripts/analyze_retrieval_failures.py와 tests/test_failure_analysis.py 추가, ROADMAP.md 및 이 문서 갱신. 직전 Exact E5-small + BM25 50/10/5 실험의 비식별 결과 2건을 Python 3.12.15에서 재집계했다. 동일 v3 SHA256을 검증하고 dev answerable 28문항만 사용했다. 문항별 3회 반복은 질문 수에 중복 산입하지 않았다. 재검색과 지연 재측정은 없으며 기존 품질 및 기본 설정은 그대로다.
+
+```powershell
+python -B -m scripts.analyze_retrieval_failures 20261214_154251_237775
+python -B -m scripts.analyze_retrieval_failures 20261214_154200_557160
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --tb=short --import-mode=importlib tests/test_failure_analysis.py tests/test_retrieval_diagnostics.py tests/test_fusion.py tests/test_evaluator.py scripts/test_evaluator.py
+```
+
+선택 테스트 66개 통과(신규 10개). 두 실행의 문항별 진단 및 시간 제외 유형별 지표가 일치했다. 결과 경로는 data/evaluation/results/failure_analysis_v3_dev_<입력 타임스탬프>.json이다. 평균/P50/P95는 입력의 기존 검색 표본에서 계산했다. 시간 비교에는 단독 실행 154251_237775를 사용한다.
+
+| 유형 | 문항 | Dense/BM25/Hybrid Hit@5 건수 | 후보 합집합 Full → Hybrid Full | Hybrid MRR / Range / Verse @5 |
+|---|---:|---:|---:|---:|
+| 직접 인용 | 7 | 6/6/7 | 6 → 5 | .8143 / 1 / .9048 |
+| 참조 | 3 | 3/0/3 | 3 → 3 | .7333 / 1 / 1 |
+| 의미 | 6 | 4/2/5 | 4 → 4 | .5000 / .8333 / .7857 |
+| 서사 | 3 | 3/1/2 | 2 → 0 | .4000 / .6667 / .3452 |
+| 비유 | 3 | 1/1/1 | 1 → 0 | .3333 / .1667 / .0769 |
+| 신학 | 3 | 2/1/2 | 2 → 0 | .6667 / .6667 / .4231 |
+| 복합 | 3 | 1/2/2 | 2 → 1 | .6667 / .6667 / .4608 |
+
+- 완전 13건. 부분 9건 중 q002·q005·q024는 후보 100에서도 불완전했다. q003·q006·q007·q020·q022·q023은 후보 50에서 완전했으나 Top5에서 일부 누락됐다.
+- 미적중 6건 중 의미 q017, 비유 q019, 복합 q027은 후보 50에 없었다. 비유 q008과 신학 q021은 개별 Top5 밖이었고 서사 q018은 RRF에서 탈락했다. 직접 인용 q005와 의미 q015는 RRF로 신규 적중했다.
+- 장별 1절부터 연속 번호를 가정해 각 Gold 대안에 필요한 고유 5절 블록 수를 세고 최솟값을 구했다. q023만 최소 8개로 Top5를 초과했다. 나머지 27건은 이론상 5개 이내다. 실제 인덱스의 장별 번호 연속성, 후보에 포함된 대안의 최소 길이, Gold 의미 적절성은 검증하지 않았다.
+- 유형별 3~7문항이므로 일반화에 주의한다. 다음 작업은 별도 인덱스를 이용한 임베딩 비교다. 모델 다운로드 및 인덱스 변경은 사전 승인 후 진행한다.

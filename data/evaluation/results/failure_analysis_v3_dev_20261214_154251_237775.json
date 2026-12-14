@@ -1,0 +1,920 @@
+{
+  "summary": {
+    "direct_quote": {
+      "questions": 7,
+      "outcomes": {
+        "full": 5,
+        "partial_top5": 1,
+        "partial_candidates": 1
+      },
+      "fusion": {
+        "maintained": 6,
+        "fusion_gain": 1
+      },
+      "over_budget": [],
+      "union_full": 6,
+      "engines": {
+        "dense": {
+          "count": 21,
+          "hit": 0.8571428571428571,
+          "mrr": 0.6190476190476191,
+          "range_recall": 0.8571428571428571,
+          "verse_recall": 0.7857142857142857,
+          "full_coverage": 0.7142857142857143,
+          "avg_search_ms": 24.762566667050123,
+          "p50_search_ms": 23.76209999783896,
+          "p95_search_ms": 29.853100000764243
+        },
+        "bm25": {
+          "count": 21,
+          "hit": 0.8571428571428571,
+          "mrr": 0.7857142857142857,
+          "range_recall": 0.8571428571428571,
+          "verse_recall": 0.7857142857142857,
+          "full_coverage": 0.7142857142857143,
+          "avg_search_ms": 7.545142857062664,
+          "p50_search_ms": 6.499600000097416,
+          "p95_search_ms": 12.723200001346413
+        },
+        "hybrid": {
+          "count": 21,
+          "hit": 1,
+          "mrr": 0.8142857142857143,
+          "range_recall": 1.0,
+          "verse_recall": 0.9047619047619048,
+          "full_coverage": 0.7142857142857143,
+          "avg_search_ms": 37.283376189970156,
+          "p50_search_ms": 36.92559999763034,
+          "p95_search_ms": 50.79960000148276
+        }
+      }
+    },
+    "multi_passage": {
+      "questions": 3,
+      "outcomes": {
+        "full": 1,
+        "partial_top5": 1,
+        "candidate_miss": 1
+      },
+      "fusion": {
+        "maintained": 2,
+        "candidate_miss": 1
+      },
+      "over_budget": [
+        "q023"
+      ],
+      "union_full": 2,
+      "engines": {
+        "dense": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.16666666666666666,
+          "range_recall": 0.3333333333333333,
+          "verse_recall": 0.12745098039215685,
+          "full_coverage": 0,
+          "avg_search_ms": 24.620244444425527,
+          "p50_search_ms": 23.527800000010757,
+          "p95_search_ms": 29.426399998919806
+        },
+        "bm25": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.4117647058823529,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 5.826799999744657,
+          "p50_search_ms": 4.937500001688022,
+          "p95_search_ms": 8.696659999259282
+        },
+        "hybrid": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.46078431372549017,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 36.24240000014348,
+          "p50_search_ms": 35.240099998191,
+          "p95_search_ms": 44.225880001613405
+        }
+      }
+    },
+    "narrative": {
+      "questions": 3,
+      "outcomes": {
+        "partial_top5": 2,
+        "fusion_loss": 1
+      },
+      "fusion": {
+        "maintained": 2,
+        "fusion_loss": 1
+      },
+      "over_budget": [],
+      "union_full": 2,
+      "engines": {
+        "dense": {
+          "count": 9,
+          "hit": 1,
+          "mrr": 0.5277777777777778,
+          "range_recall": 1.0,
+          "verse_recall": 0.5436507936507937,
+          "full_coverage": 0,
+          "avg_search_ms": 25.025900000198614,
+          "p50_search_ms": 24.59150000140653,
+          "p95_search_ms": 30.47143999938271
+        },
+        "bm25": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "range_recall": 0.3333333333333333,
+          "verse_recall": 0.09523809523809523,
+          "full_coverage": 0,
+          "avg_search_ms": 5.81807777780341,
+          "p50_search_ms": 5.357500001991866,
+          "p95_search_ms": 8.058580001670634
+        },
+        "hybrid": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.4,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.34523809523809523,
+          "full_coverage": 0,
+          "avg_search_ms": 34.72877777757175,
+          "p50_search_ms": 33.95670000099926,
+          "p95_search_ms": 40.77533999807201
+        }
+      }
+    },
+    "parable": {
+      "questions": 3,
+      "outcomes": {
+        "candidate_hit_top5_miss": 1,
+        "candidate_miss": 1,
+        "partial_top5": 1
+      },
+      "fusion": {
+        "candidate_hit_top5_miss": 1,
+        "candidate_miss": 1,
+        "maintained": 1
+      },
+      "over_budget": [],
+      "union_full": 1,
+      "engines": {
+        "dense": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "range_recall": 0.16666666666666666,
+          "verse_recall": 0.07692307692307693,
+          "full_coverage": 0,
+          "avg_search_ms": 25.165055555488735,
+          "p50_search_ms": 25.392999999894528,
+          "p95_search_ms": 30.142860000341898
+        },
+        "bm25": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.1111111111111111,
+          "range_recall": 0.16666666666666666,
+          "verse_recall": 0.07692307692307693,
+          "full_coverage": 0,
+          "avg_search_ms": 6.4459888886227015,
+          "p50_search_ms": 6.456800001615193,
+          "p95_search_ms": 8.184559997607721
+        },
+        "hybrid": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "range_recall": 0.16666666666666666,
+          "verse_recall": 0.07692307692307693,
+          "full_coverage": 0,
+          "avg_search_ms": 36.05307777858494,
+          "p50_search_ms": 36.35080000094604,
+          "p95_search_ms": 41.07053999978234
+        }
+      }
+    },
+    "reference_lookup": {
+      "questions": 3,
+      "outcomes": {
+        "full": 3
+      },
+      "fusion": {
+        "maintained": 3
+      },
+      "over_budget": [],
+      "union_full": 3,
+      "engines": {
+        "dense": {
+          "count": 9,
+          "hit": 1,
+          "mrr": 0.7777777777777778,
+          "range_recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1,
+          "avg_search_ms": 28.12357777899403,
+          "p50_search_ms": 30.32610000082059,
+          "p95_search_ms": 34.00533999883919
+        },
+        "bm25": {
+          "count": 9,
+          "hit": 0,
+          "mrr": 0.0,
+          "range_recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0,
+          "avg_search_ms": 7.848211111397379,
+          "p50_search_ms": 6.5977000012935605,
+          "p95_search_ms": 10.778320002282271
+        },
+        "hybrid": {
+          "count": 9,
+          "hit": 1,
+          "mrr": 0.7333333333333334,
+          "range_recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1,
+          "avg_search_ms": 38.84738888882566,
+          "p50_search_ms": 38.84729999845149,
+          "p95_search_ms": 44.735919998493046
+        }
+      }
+    },
+    "semantic": {
+      "questions": 6,
+      "outcomes": {
+        "full": 4,
+        "candidate_miss": 1,
+        "partial_candidates": 1
+      },
+      "fusion": {
+        "maintained": 4,
+        "fusion_gain": 1,
+        "candidate_miss": 1
+      },
+      "over_budget": [],
+      "union_full": 4,
+      "engines": {
+        "dense": {
+          "count": 18,
+          "hit": 0.6666666666666666,
+          "mrr": 0.5833333333333334,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.6190476190476191,
+          "full_coverage": 0.5,
+          "avg_search_ms": 26.038088888728655,
+          "p50_search_ms": 25.350100000650855,
+          "p95_search_ms": 31.198270001004854
+        },
+        "bm25": {
+          "count": 18,
+          "hit": 0.3333333333333333,
+          "mrr": 0.2222222222222222,
+          "range_recall": 0.3333333333333333,
+          "verse_recall": 0.3333333333333333,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 7.402344444724601,
+          "p50_search_ms": 7.110599999577971,
+          "p95_search_ms": 10.782845002358952
+        },
+        "hybrid": {
+          "count": 18,
+          "hit": 0.8333333333333334,
+          "mrr": 0.5,
+          "range_recall": 0.8333333333333334,
+          "verse_recall": 0.7857142857142857,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 37.800266666332995,
+          "p50_search_ms": 36.27625000081025,
+          "p95_search_ms": 46.678394999617005
+        }
+      }
+    },
+    "theological": {
+      "questions": 3,
+      "outcomes": {
+        "partial_candidates": 1,
+        "candidate_hit_top5_miss": 1,
+        "partial_top5": 1
+      },
+      "fusion": {
+        "maintained": 2,
+        "candidate_hit_top5_miss": 1
+      },
+      "over_budget": [],
+      "union_full": 2,
+      "engines": {
+        "dense": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.5897435897435898,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 26.776933332762887,
+          "p50_search_ms": 25.705899999593385,
+          "p95_search_ms": 31.936739999218844
+        },
+        "bm25": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.08333333333333333,
+          "range_recall": 0.3333333333333333,
+          "verse_recall": 0.16666666666666666,
+          "full_coverage": 0,
+          "avg_search_ms": 5.4043444445899995,
+          "p50_search_ms": 5.441900000732858,
+          "p95_search_ms": 7.440020000649383
+        },
+        "hybrid": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.4230769230769231,
+          "full_coverage": 0,
+          "avg_search_ms": 34.44218888883673,
+          "p50_search_ms": 33.59210000053281,
+          "p95_search_ms": 39.85716000024695
+        }
+      }
+    },
+    "all": {
+      "questions": 28,
+      "outcomes": {
+        "full": 13,
+        "partial_candidates": 3,
+        "partial_top5": 6,
+        "candidate_hit_top5_miss": 2,
+        "candidate_miss": 3,
+        "fusion_loss": 1
+      },
+      "fusion": {
+        "maintained": 20,
+        "fusion_gain": 2,
+        "candidate_hit_top5_miss": 2,
+        "candidate_miss": 3,
+        "fusion_loss": 1
+      },
+      "over_budget": [
+        "q023"
+      ],
+      "union_full": 20,
+      "engines": {
+        "dense": {
+          "count": 84,
+          "hit": 0.7142857142857143,
+          "mrr": 0.5446428571428571,
+          "range_recall": 0.6964285714285714,
+          "verse_recall": 0.5795568227290916,
+          "full_coverage": 0.42857142857142855,
+          "avg_search_ms": 25.66791547633329,
+          "p50_search_ms": 24.65794999807258,
+          "p95_search_ms": 31.795664998389835
+        },
+        "bm25": {
+          "count": 84,
+          "hit": 0.4642857142857143,
+          "mrr": 0.37202380952380953,
+          "range_recall": 0.44642857142857145,
+          "verse_recall": 0.3482777726475205,
+          "full_coverage": 0.2857142857142857,
+          "avg_search_ms": 6.830726190509311,
+          "p50_search_ms": 6.428300001061871,
+          "p95_search_ms": 10.748785000942007
+        },
+        "hybrid": {
+          "count": 84,
+          "hit": 0.7857142857142857,
+          "mrr": 0.6107142857142858,
+          "range_recall": 0.7678571428571429,
+          "verse_recall": 0.6416316526610645,
+          "full_coverage": 0.4642857142857143,
+          "avg_search_ms": 36.74024047605989,
+          "p50_search_ms": 35.78899999956775,
+          "p95_search_ms": 45.72938000164867
+        }
+      }
+    }
+  },
+  "questions": {
+    "q001": {
+      "category": "direct_quote",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q002": {
+      "category": "theological",
+      "outcome": "partial_candidates",
+      "fusion": "maintained",
+      "min_chunks_estimate": 4,
+      "union_full": 0,
+      "union_full_100": 0,
+      "ranks": [
+        1,
+        null,
+        1
+      ],
+      "hits": [
+        1,
+        0,
+        1
+      ]
+    },
+    "q003": {
+      "category": "direct_quote",
+      "outcome": "partial_top5",
+      "fusion": "maintained",
+      "min_chunks_estimate": 2,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q004": {
+      "category": "multi_passage",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        9,
+        1,
+        1
+      ],
+      "hits": [
+        0,
+        1,
+        1
+      ]
+    },
+    "q005": {
+      "category": "direct_quote",
+      "outcome": "partial_candidates",
+      "fusion": "fusion_gain",
+      "min_chunks_estimate": 2,
+      "union_full": 0,
+      "union_full_100": 0,
+      "ranks": [
+        7,
+        45,
+        5
+      ],
+      "hits": [
+        0,
+        0,
+        1
+      ]
+    },
+    "q006": {
+      "category": "narrative",
+      "outcome": "partial_top5",
+      "fusion": "maintained",
+      "min_chunks_estimate": 2,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        4,
+        1,
+        5
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q007": {
+      "category": "narrative",
+      "outcome": "partial_top5",
+      "fusion": "maintained",
+      "min_chunks_estimate": 2,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        8,
+        1
+      ],
+      "hits": [
+        1,
+        0,
+        1
+      ]
+    },
+    "q008": {
+      "category": "parable",
+      "outcome": "candidate_hit_top5_miss",
+      "fusion": "candidate_hit_top5_miss",
+      "min_chunks_estimate": 5,
+      "union_full": 0,
+      "union_full_100": 0,
+      "ranks": [
+        41,
+        null,
+        45
+      ],
+      "hits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "q009": {
+      "category": "semantic",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        3,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q010": {
+      "category": "direct_quote",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        3,
+        1,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q011": {
+      "category": "direct_quote",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        2,
+        1,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q012": {
+      "category": "direct_quote",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q013": {
+      "category": "reference_lookup",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        3,
+        null,
+        5
+      ],
+      "hits": [
+        1,
+        0,
+        1
+      ]
+    },
+    "q014": {
+      "category": "reference_lookup",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        null,
+        1
+      ],
+      "hits": [
+        1,
+        0,
+        1
+      ]
+    },
+    "q015": {
+      "category": "semantic",
+      "outcome": "full",
+      "fusion": "fusion_gain",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        7,
+        27,
+        3
+      ],
+      "hits": [
+        0,
+        0,
+        1
+      ]
+    },
+    "q016": {
+      "category": "semantic",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        2,
+        null,
+        3
+      ],
+      "hits": [
+        1,
+        0,
+        1
+      ]
+    },
+    "q017": {
+      "category": "semantic",
+      "outcome": "candidate_miss",
+      "fusion": "candidate_miss",
+      "min_chunks_estimate": 2,
+      "union_full": 0,
+      "union_full_100": 0,
+      "ranks": [
+        null,
+        null,
+        null
+      ],
+      "hits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "q018": {
+      "category": "narrative",
+      "outcome": "fusion_loss",
+      "fusion": "fusion_loss",
+      "min_chunks_estimate": 4,
+      "union_full": 0,
+      "union_full_100": 0,
+      "ranks": [
+        3,
+        null,
+        12
+      ],
+      "hits": [
+        1,
+        0,
+        0
+      ]
+    },
+    "q019": {
+      "category": "parable",
+      "outcome": "candidate_miss",
+      "fusion": "candidate_miss",
+      "min_chunks_estimate": 4,
+      "union_full": 0,
+      "union_full_100": 0,
+      "ranks": [
+        null,
+        null,
+        null
+      ],
+      "hits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "q020": {
+      "category": "parable",
+      "outcome": "partial_top5",
+      "fusion": "maintained",
+      "min_chunks_estimate": 3,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        3,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q021": {
+      "category": "theological",
+      "outcome": "candidate_hit_top5_miss",
+      "fusion": "candidate_hit_top5_miss",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        9,
+        null,
+        18
+      ],
+      "hits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "q022": {
+      "category": "theological",
+      "outcome": "partial_top5",
+      "fusion": "maintained",
+      "min_chunks_estimate": 2,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        4,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q023": {
+      "category": "multi_passage",
+      "outcome": "partial_top5",
+      "fusion": "maintained",
+      "min_chunks_estimate": 8,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        2,
+        1,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q024": {
+      "category": "semantic",
+      "outcome": "partial_candidates",
+      "fusion": "maintained",
+      "min_chunks_estimate": 2,
+      "union_full": 0,
+      "union_full_100": 0,
+      "ranks": [
+        1,
+        null,
+        3
+      ],
+      "hits": [
+        1,
+        0,
+        1
+      ]
+    },
+    "q027": {
+      "category": "multi_passage",
+      "outcome": "candidate_miss",
+      "fusion": "candidate_miss",
+      "min_chunks_estimate": 4,
+      "union_full": 0,
+      "union_full_100": 0,
+      "ranks": [
+        null,
+        null,
+        null
+      ],
+      "hits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "q028": {
+      "category": "semantic",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q029": {
+      "category": "direct_quote",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "hits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "q030": {
+      "category": "reference_lookup",
+      "outcome": "full",
+      "fusion": "maintained",
+      "min_chunks_estimate": 1,
+      "union_full": 1,
+      "union_full_100": 1,
+      "ranks": [
+        1,
+        null,
+        1
+      ],
+      "hits": [
+        1,
+        0,
+        1
+      ]
+    }
+  },
+  "repeats": 3,
+  "source": "retriever_comparison_v3_dev_20261214_154251_237775.json",
+  "source_sha256": "c9ba2e4b3a2e5f57171b358b8cff9ec3c014a706da96fdfbfd9e397da70d91dd",
+  "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8",
+  "mode": "saved_results",
+  "engine_order": [
+    "dense",
+    "bm25",
+    "hybrid"
+  ]
+}
