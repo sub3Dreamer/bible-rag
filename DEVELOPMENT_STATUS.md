@@ -118,3 +118,36 @@ python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --tb=short 
 - 미적중 6건 중 의미 q017, 비유 q019, 복합 q027은 후보 50에 없었다. 비유 q008과 신학 q021은 개별 Top5 밖이었고 서사 q018은 RRF에서 탈락했다. 직접 인용 q005와 의미 q015는 RRF로 신규 적중했다.
 - 장별 1절부터 연속 번호를 가정해 각 Gold 대안에 필요한 고유 5절 블록 수를 세고 최솟값을 구했다. q023만 최소 8개로 Top5를 초과했다. 나머지 27건은 이론상 5개 이내다. 실제 인덱스의 장별 번호 연속성, 후보에 포함된 대안의 최소 길이, Gold 의미 적절성은 검증하지 않았다.
 - 유형별 3~7문항이므로 일반화에 주의한다. 다음 작업은 별도 인덱스를 이용한 임베딩 비교다. 모델 다운로드 및 인덱스 변경은 사전 승인 후 진행한다.
+
+## 2026-12-14 — multilingual-e5-small과 base 비교
+
+- app/rag/local_embeddings.py에 선택 모델 인자를 추가하고 기본 small 유지. scripts/benchmark_e5.py 및 tests/test_benchmark_e5.py 추가, ROADMAP.md 갱신. 승인된 공개 intfloat/multilingual-e5-base 모델을 models/e5-base에 다운로드했다. 기존 small 로컬 캐시와 base 로컬 디렉터리가 필요하다. 모델 리비전은 별도로 고정하지 않았다.
+- Windows Python 3.12.15, torch 2.15.0, sentence-transformers 6.3.0, NumPy 2.5.4, rank-bm25 0.2.2. CPU, 정규화된 query/passage, Exact squared L2, BM25, RRF 50/10/5. v3 dev answerable 28문항, 기존 SHA256 일치. 독립 프로세스별 인덱싱 1회, 검색기별 워밍업 1회 + 3회 반복. test split 미사용.
+- create_documents로 생성한 6,703건의 ID·메타데이터·내용·순서 해시가 양쪽 모두 cdbe2c03c28c5459345921066b90721101c503efbd600efe0a9435e38ca8ce94였다. 모델별 float32 행렬을 models/e5-benchmark에 별도 저장한 뒤 읽기 전용으로 로드해 기존 ExactDenseRetriever에 주입했다. 기존 Chroma는 그대로 유지했다.
+
+```powershell
+python -B -m scripts.benchmark_e5 small
+python -B -m scripts.benchmark_e5 base
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --tb=no --import-mode=importlib tests scripts/test_evaluator.py
+```
+
+기존 설정으로 재실행하면 새 행렬과 결과 파일을 생성한다. 테스트 75개 통과(신규 6개, 25.93초). data/evaluation/results 아래 e5_small_dev_20261214_160615_082952.json 및 e5_base_dev_20261214_161023_087248.json에 집계와 문항별 ID·순위를 저장했다.
+
+| 모델 / 검색기 @5 | Hit | MRR | Range | Verse | Full | 평균/P50/P95 ms |
+|---|---:|---:|---:|---:|---:|---|
+| small Dense | .714286 | .544643 | .696429 | .579557 | .428571 | 26.46 / 25.84 / 31.97 |
+| base Dense | .642857 | .535714 | .625000 | .559662 | .392857 | 49.43 / 48.82 / 56.29 |
+| small Hybrid | .785714 | .610714 | .767857 | .641632 | .464286 | 37.65 / 37.20 / 44.72 |
+| base Hybrid | .750000 | .606548 | .732143 | .625525 | .500000 | 61.23 / 60.31 / 73.86 |
+| small 실행 BM25 | .464286 | .372024 | .446429 | .348278 | .285714 | 8.00 / 7.22 / 14.60 |
+| base 실행 BM25 | .464286 | .372024 | .446429 | .348278 | .285714 | 6.91 / 6.47 / 11.02 |
+
+| 모델 | 차원 | 모델 로드 초 | 문서 임베딩 및 저장 초 | 벡터 파일 bytes | 프로세스 최대 작업 집합 MiB |
+|---|---:|---:|---:|---:|---:|
+| small | 384 | 1.66 | 176.57 | 10295936 | 1721.96 |
+| base | 768 | 1.96 | 562.11 | 20591744 | 2484.01 |
+
+- small은 이전 Chroma 기반 실행과 세 검색기 모두 ordered Top5 28/28 일치. 양쪽 모두 반복 및 prefix 대조 불일치 0. BM25 순서도 두 모델 간 28/28 일치.
+- base Hybrid Hit 신규 0건, q013 탈락(Dense 10위 → RRF 19위). Full은 q003·q022 개선, q013 탈락. 기존 6개 미적중 모두 유지. 후보 50 합집합 Hit 25→23, Full 20→20. q008·q021은 후보 100에서도 누락됐다.
+- 기존 Baseline 유지. 작은 dev 표본과 단일 장비 측정이다. small 인덱싱 중 별도 테스트와 모델 다운로드가 일부 겹쳤다. 시간은 시스템 부하에 영향을 받으며 메모리는 전체 프로세스 기준이고 용량은 모델과 Chroma를 제외한 행렬 파일 기준이다.
+- 다음은 5절 기준 청킹 비교 설계. large/BGE-M3는 미실행. 추가 모델 다운로드와 인덱스 생성은 별도 승인 후 진행한다.

@@ -3,9 +3,9 @@ from sentence_transformers import SentenceTransformer
 
 
 class LocalE5Embeddings(Embeddings):
-    def __init__(self):
+    def __init__(self, model_name: str = "intfloat/multilingual-e5-small"):
         self.model = SentenceTransformer(
-            "intfloat/multilingual-e5-small",
+            model_name,
             device="cpu",
         )
 
