@@ -1,0 +1,6187 @@
+{
+  "results": {
+    "baseline": {
+      "summary": {
+        "count": 84,
+        "hit": 0.7857142857142857,
+        "mrr": 0.6107142857142858,
+        "range_recall": 0.7678571428571429,
+        "verse_recall": 0.6416316526610645,
+        "full_coverage": 0.4642857142857143,
+        "avg_search_ms": 34.93570952369261,
+        "p50_search_ms": 34.33790000053705,
+        "p95_search_ms": 42.237640002713306
+      },
+      "by_category": {
+        "direct_quote": {
+          "count": 21,
+          "hit": 1,
+          "mrr": 0.8142857142857143,
+          "range_recall": 1.0,
+          "verse_recall": 0.9047619047619048,
+          "full_coverage": 0.7142857142857143,
+          "avg_search_ms": 35.9408619049299,
+          "p50_search_ms": 34.28210000129184,
+          "p95_search_ms": 43.478600004164036
+        },
+        "multi_passage": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.46078431372549017,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 33.973733331852905,
+          "p50_search_ms": 35.84419999970123,
+          "p95_search_ms": 38.93861999822548
+        },
+        "narrative": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.4,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.34523809523809523,
+          "full_coverage": 0,
+          "avg_search_ms": 33.14425555678705,
+          "p50_search_ms": 32.211600002483465,
+          "p95_search_ms": 37.04240000224672
+        },
+        "parable": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "range_recall": 0.16666666666666666,
+          "verse_recall": 0.07692307692307693,
+          "full_coverage": 0,
+          "avg_search_ms": 33.56273333338322,
+          "p50_search_ms": 33.85559999878751,
+          "p95_search_ms": 36.26226000196766
+        },
+        "reference_lookup": {
+          "count": 9,
+          "hit": 1,
+          "mrr": 0.7333333333333334,
+          "range_recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1,
+          "avg_search_ms": 36.88131111266557,
+          "p50_search_ms": 35.911200000555255,
+          "p95_search_ms": 42.07970000425121
+        },
+        "semantic": {
+          "count": 18,
+          "hit": 0.8333333333333334,
+          "mrr": 0.5,
+          "range_recall": 0.8333333333333334,
+          "verse_recall": 0.7857142857142857,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 35.58983333237443,
+          "p50_search_ms": 35.216899999795714,
+          "p95_search_ms": 42.29601000188267
+        },
+        "theological": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.4230769230769231,
+          "full_coverage": 0,
+          "avg_search_ms": 33.46291111019026,
+          "p50_search_ms": 32.737199995608535,
+          "p95_search_ms": 36.8560000002617
+        }
+      },
+      "runs": [
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.6107142857142858,
+          "range_recall": 0.7678571428571429,
+          "verse_recall": 0.6416316526610645,
+          "full_coverage": 0.4642857142857143,
+          "avg_search_ms": 33.06689285714778,
+          "p50_search_ms": 32.50240000124904,
+          "p95_search_ms": 37.878014997477294
+        },
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.6107142857142858,
+          "range_recall": 0.7678571428571429,
+          "verse_recall": 0.6416316526610645,
+          "full_coverage": 0.4642857142857143,
+          "avg_search_ms": 35.183214285228004,
+          "p50_search_ms": 33.93504999985453,
+          "p95_search_ms": 43.03581500425935
+        },
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.6107142857142858,
+          "range_recall": 0.7678571428571429,
+          "verse_recall": 0.6416316526610645,
+          "full_coverage": 0.4642857142857143,
+          "avg_search_ms": 36.557021428702036,
+          "p50_search_ms": 35.850600001140265,
+          "p95_search_ms": 43.01728499958699
+        }
+      ],
+      "samples": [
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 31.342900001618546,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 32.24810000392608,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7692307692307693,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 29.883800001698546,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 28.90289999777451,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 33.62669999478385,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 34.94360000331653,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 0.2857142857142857,
+          "full_coverage": 0
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 30.900099998689257,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.75,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 30.70579999621259,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 30.1610000024084,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 33.33980000024894,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 31.78710000065621,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 38.698799995472655,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 35.911200000555255,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 34.626499997102655,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 35.18159999657655,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 32.429200000478886,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 41.4734999940265,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 31.870999999227934,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 31.632800004445016,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 33.97260000201641,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "verse_recall": 0.23076923076923078,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 32.99719999631634,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 32.5756000020192,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 36.353700001200195,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.38235294117647056,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 31.14569999888772,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 29.45490000274731,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 31.821500000660308,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 34.36920000240207,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 33.51620000466937,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 34.01139999914449,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 32.737199995608535,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7692307692307693,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 31.878599998890422,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 29.408799993689172,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 29.102100001182407,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 33.85870000056457,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 0.2857142857142857,
+          "full_coverage": 0
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 32.211600002483465,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.75,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 33.55580000061309,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 30.140399998344947,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 34.28210000129184,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 30.61179999349406,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 44.89740000281017,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 42.213500004436355,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 41.87900000397349,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 36.52759999386035,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 42.061200001626275,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 35.25220000301488,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 31.498600001214072,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 30.74170000036247,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 33.85559999878751,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "verse_recall": 0.23076923076923078,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 30.75429999444168,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 37.22199999901932,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 35.84419999970123,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.38235294117647056,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 35.31279999879189,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 31.838499999139458,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 40.745499994955026,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 43.478600004164036,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 39.208800000778865,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 43.43479999806732,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 36.30700000212528,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7692307692307693,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 35.22170000360347,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 36.24499999568798,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 38.30770000058692,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 38.29080000286922,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 0.2857142857142857,
+          "full_coverage": 0
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 35.16980000131298,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.75,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 35.28069999447325,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 34.30659999867203,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 39.12720000516856,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 33.76120000029914,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 42.24190000240924,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 34.53050000098301,
+          "first_rank": 5,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 36.053700001502875,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 36.862199995084666,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 33.62629999901401,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 35.28590000496479,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 29.55410000140546,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 35.647500000777654,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 36.672100002761,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "verse_recall": 0.23076923076923078,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 30.837800004519522,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 35.48699999373639,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 38.45369999908144,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.38235294117647056,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 34.65719999803696,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 39.26189999765484,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 43.626600003335625,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 41.35329999553505,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 33.992399999988265,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        }
+      ],
+      "first_run_ids": {
+        "q001": [
+          "krv:GEN:2:1-5",
+          "krv:GEN:1:1-5",
+          "krv:REV:10:6-10",
+          "krv:JER:10:11-15",
+          "krv:PSA:134:1-3"
+        ],
+        "q002": [
+          "krv:JAS:2:21-25",
+          "krv:1TI:2:11-15",
+          "krv:JAS:2:16-20",
+          "krv:1TI:4:11-15",
+          "krv:GAL:3:6-10"
+        ],
+        "q003": [
+          "krv:1CO:13:1-5",
+          "krv:1JN:4:6-10",
+          "krv:ROM:13:6-10",
+          "krv:1CO:4:21-21",
+          "krv:JAS:5:6-10"
+        ],
+        "q004": [
+          "krv:ROM:1:16-20",
+          "krv:PRO:10:21-25",
+          "krv:PRO:11:6-10",
+          "krv:HAB:2:1-5",
+          "krv:PRO:10:16-20"
+        ],
+        "q005": [
+          "krv:EZK:34:6-10",
+          "krv:PSA:119:46-50",
+          "krv:EXO:33:16-20",
+          "krv:2SA:22:31-35",
+          "krv:PSA:23:1-5"
+        ],
+        "q006": [
+          "krv:GEN:32:1-5",
+          "krv:GEN:33:1-5",
+          "krv:GEN:27:21-25",
+          "krv:GEN:25:31-34",
+          "krv:GEN:32:11-15"
+        ],
+        "q007": [
+          "krv:MAT:14:26-30",
+          "krv:MAT:14:21-25",
+          "krv:ACT:25:16-20",
+          "krv:LUK:8:21-25",
+          "krv:GEN:24:16-20"
+        ],
+        "q008": [
+          "krv:RUT:2:1-5",
+          "krv:LUK:8:11-15",
+          "krv:EST:2:11-15",
+          "krv:LUK:20:16-20",
+          "krv:REV:21:21-25"
+        ],
+        "q009": [
+          "krv:GAL:5:21-25",
+          "krv:EPH:5:6-10",
+          "krv:COL:1:6-10",
+          "krv:EPH:5:16-20",
+          "krv:EPH:4:1-5"
+        ],
+        "q010": [
+          "krv:ROM:8:26-30",
+          "krv:ROM:13:1-5",
+          "krv:ECC:3:11-15",
+          "krv:ROM:2:6-10",
+          "krv:1CO:6:16-20"
+        ],
+        "q011": [
+          "krv:1TH:5:16-20",
+          "krv:ROM:12:11-15",
+          "krv:JHN:6:71-71",
+          "krv:ISA:62:6-10",
+          "krv:1KI:2:6-10"
+        ],
+        "q012": [
+          "krv:PHP:4:11-15",
+          "krv:1CO:4:16-20",
+          "krv:2CO:6:6-10",
+          "krv:1CO:4:1-5",
+          "krv:2CO:13:6-10"
+        ],
+        "q013": [
+          "krv:EXO:20:21-25",
+          "krv:LEV:16:11-15",
+          "krv:EXO:12:21-25",
+          "krv:LEV:4:16-20",
+          "krv:EXO:20:11-15"
+        ],
+        "q014": [
+          "krv:JHN:3:16-20",
+          "krv:EZK:45:1-5",
+          "krv:LUK:3:16-20",
+          "krv:LEV:4:16-20",
+          "krv:JHN:16:16-20"
+        ],
+        "q015": [
+          "krv:2CH:25:6-10",
+          "krv:ECC:2:1-5",
+          "krv:PHP:4:6-10",
+          "krv:2KI:20:1-5",
+          "krv:PSA:50:11-15"
+        ],
+        "q016": [
+          "krv:ECC:8:11-15",
+          "krv:PSA:104:11-15",
+          "krv:MAT:6:11-15",
+          "krv:TIT:1:1-5",
+          "krv:ROM:2:1-5"
+        ],
+        "q017": [
+          "krv:ECC:9:16-18",
+          "krv:ECC:1:16-18",
+          "krv:ECC:2:11-15",
+          "krv:ECC:8:16-17",
+          "krv:ECC:2:1-5"
+        ],
+        "q018": [
+          "krv:2SA:5:6-10",
+          "krv:1CH:14:11-15",
+          "krv:1CH:18:6-10",
+          "krv:1SA:21:6-10",
+          "krv:ACT:25:16-20"
+        ],
+        "q019": [
+          "krv:ACT:8:6-10",
+          "krv:LUK:9:51-55",
+          "krv:ACT:15:11-15",
+          "krv:ACT:8:21-25",
+          "krv:2KI:17:26-30"
+        ],
+        "q020": [
+          "krv:MAT:13:16-20",
+          "krv:1CO:15:36-40",
+          "krv:MAT:13:36-40",
+          "krv:MRK:4:11-15",
+          "krv:AMO:9:11-15"
+        ],
+        "q021": [
+          "krv:COL:1:6-10",
+          "krv:ACT:15:11-15",
+          "krv:ROM:14:16-20",
+          "krv:PRO:1:31-33",
+          "krv:2CO:6:1-5"
+        ],
+        "q022": [
+          "krv:1CO:15:11-15",
+          "krv:JAS:2:26-26",
+          "krv:ROM:10:16-20",
+          "krv:2TH:3:1-5",
+          "krv:MAT:22:21-25"
+        ],
+        "q023": [
+          "krv:GEN:2:1-5",
+          "krv:GEN:1:1-5",
+          "krv:EXO:12:1-5",
+          "krv:1CH:26:1-5",
+          "krv:GEN:1:21-25"
+        ],
+        "q024": [
+          "krv:JHN:15:11-15",
+          "krv:LUK:9:46-50",
+          "krv:MAT:22:36-40",
+          "krv:MIC:7:1-5",
+          "krv:MRK:7:6-10"
+        ],
+        "q027": [
+          "krv:EXO:24:6-10",
+          "krv:2KI:18:6-10",
+          "krv:JOS:13:21-25",
+          "krv:JOS:12:6-10",
+          "krv:NUM:3:46-50"
+        ],
+        "q028": [
+          "krv:JAS:2:1-5",
+          "krv:ROM:2:11-15",
+          "krv:JHN:7:21-25",
+          "krv:ROM:2:1-5",
+          "krv:DEU:16:16-20"
+        ],
+        "q029": [
+          "krv:PSA:119:101-105",
+          "krv:JHN:1:1-5",
+          "krv:PSA:18:26-30",
+          "krv:ZEC:5:1-5",
+          "krv:PSA:119:46-50"
+        ],
+        "q030": [
+          "krv:ROM:12:1-5",
+          "krv:LEV:16:11-15",
+          "krv:TIT:2:11-15",
+          "krv:EZK:45:1-5",
+          "krv:EPH:2:11-15"
+        ]
+      },
+      "changed_ids": []
+    },
+    "10": {
+      "summary": {
+        "count": 84,
+        "hit": 0.7857142857142857,
+        "mrr": 0.7410714285714286,
+        "range_recall": 0.7857142857142857,
+        "verse_recall": 0.7193261920152676,
+        "full_coverage": 0.5714285714285714,
+        "avg_search_ms": 294.504892857211,
+        "p50_search_ms": 288.5554999993474,
+        "p95_search_ms": 340.4914549948444
+      },
+      "by_category": {
+        "direct_quote": {
+          "count": 21,
+          "hit": 1,
+          "mrr": 1.0,
+          "range_recall": 1.0,
+          "verse_recall": 0.9761904761904762,
+          "full_coverage": 0.8571428571428571,
+          "avg_search_ms": 278.9262809525272,
+          "p50_search_ms": 280.7810000012978,
+          "p95_search_ms": 307.3223999963375
+        },
+        "multi_passage": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.5098039215686274,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 303.8886111106775,
+          "p50_search_ms": 288.4704000025522,
+          "p95_search_ms": 330.9343600005377
+        },
+        "narrative": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.6111111111111112,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 303.5292111105971,
+          "p50_search_ms": 301.44100000325125,
+          "p95_search_ms": 327.6280200036126
+        },
+        "parable": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "range_recall": 0.3333333333333333,
+          "verse_recall": 0.15384615384615385,
+          "full_coverage": 0,
+          "avg_search_ms": 348.7312333341429,
+          "p50_search_ms": 335.1741000005859,
+          "p95_search_ms": 406.9985000023735
+        },
+        "reference_lookup": {
+          "count": 9,
+          "hit": 1,
+          "mrr": 0.75,
+          "range_recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1,
+          "avg_search_ms": 306.40116666634435,
+          "p50_search_ms": 302.1260000023176,
+          "p95_search_ms": 325.1758400001563
+        },
+        "semantic": {
+          "count": 18,
+          "hit": 0.8333333333333334,
+          "mrr": 0.75,
+          "range_recall": 0.8333333333333334,
+          "verse_recall": 0.7857142857142857,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 283.5471666666207,
+          "p50_search_ms": 282.1700500026054,
+          "p95_search_ms": 339.6736449965829
+        },
+        "theological": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.5897435897435898,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 268.2397888897362,
+          "p50_search_ms": 274.6037000033539,
+          "p95_search_ms": 294.82546000217553
+        }
+      },
+      "runs": [
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.7410714285714286,
+          "range_recall": 0.7857142857142857,
+          "verse_recall": 0.7193261920152676,
+          "full_coverage": 0.5714285714285714,
+          "avg_search_ms": 291.7997357139289,
+          "p50_search_ms": 286.8520999982138,
+          "p95_search_ms": 335.6930600031774
+        },
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.7410714285714286,
+          "range_recall": 0.7857142857142857,
+          "verse_recall": 0.7193261920152676,
+          "full_coverage": 0.5714285714285714,
+          "avg_search_ms": 290.70586785746855,
+          "p50_search_ms": 286.0900000014226,
+          "p95_search_ms": 340.9088249984052
+        },
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.7410714285714286,
+          "range_recall": 0.7857142857142857,
+          "verse_recall": 0.7193261920152676,
+          "full_coverage": 0.5714285714285714,
+          "avg_search_ms": 301.0090750002356,
+          "p50_search_ms": 299.2016499993042,
+          "p95_search_ms": 337.7428349987895
+        }
+      ],
+      "samples": [
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 267.12830000178656,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 282.03880000364734,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7692307692307693,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 244.14900000556372,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 283.7033999967389,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 302.935299994715,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 284.885299995949,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 301.44100000325125,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 335.1741000005859,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 244.1809000010835,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 317.46389999898383,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 285.31310000107624,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 280.7810000012978,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 302.1260000023176,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 297.22709999623476,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 335.9725000045728,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 282.0329000023776,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 244.92169999575708,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 318.33349999942584,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 312.0841999989352,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 383.3137999972678,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.46153846153846156,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 235.60339999676216,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 280.8371999999508,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 288.3910999953514,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5294117647058824,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 288.64059999614256,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 328.53459999751067,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 281.2335000053281,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 264.49780000257306,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 297.44859999482287,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 256.7510000008042,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 276.16069999930914,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7692307692307693,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 242.17570000473643,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 288.4704000025522,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 290.25220000039553,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 278.87209999607876,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 306.7990999988979,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 341.0392000005231,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 246.84720000368543,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 305.6471999952919,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 286.3108000019565,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 275.7107000070391,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 303.30650000541937,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 296.39460000180406,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 340.66669999447186,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 275.48099999694386,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 246.92230000073323,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 326.3093999994453,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 313.0946999954176,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 379.0013000034378,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.46153846153846156,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 239.9098000023514,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 274.6037000033539,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 281.67240000038873,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5294117647058824,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 284.4714999955613,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 324.6849999995902,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 285.86920000088867,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 275.7664000018849,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 296.5734999961569,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 266.48809999460354,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 264.30290000280365,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7692307692307693,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 251.3914000010118,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 287.7308999959496,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 290.35799999837764,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 286.9957000002614,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 299.6196999956737,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 334.4825000021956,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 238.96989999775542,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 307.3223999963375,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 285.28340000048047,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 270.2086999997846,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 326.63419999880716,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 322.98830000218004,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 339.4983999969554,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 282.30720000283327,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 258.6652000027243,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 328.50710000639083,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 317.603000003146,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 422.7883000057773,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.46153846153846156,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 257.351699998253,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 303.3499000011943,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 319.27550000546034,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5294117647058824,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 328.38469999842346,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 332.53420000255574,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 298.7836000029347,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 291.51749999437016,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 314.91169999935664,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        }
+      ],
+      "first_run_ids": {
+        "q001": [
+          "krv:GEN:1:1-5",
+          "krv:GEN:2:1-5",
+          "krv:ISA:37:16-20",
+          "krv:JER:10:11-15",
+          "krv:EXO:31:16-18"
+        ],
+        "q002": [
+          "krv:JAS:2:21-25",
+          "krv:JAS:2:16-20",
+          "krv:1TH:5:6-10",
+          "krv:TIT:2:1-5",
+          "krv:GAL:3:6-10"
+        ],
+        "q003": [
+          "krv:1CO:13:1-5",
+          "krv:COL:3:11-15",
+          "krv:1CO:13:6-10",
+          "krv:JAS:5:6-10",
+          "krv:1PE:3:16-20"
+        ],
+        "q004": [
+          "krv:HEB:10:36-39",
+          "krv:ROM:1:16-20",
+          "krv:HAB:2:1-5",
+          "krv:GAL:3:6-10",
+          "krv:PRO:10:21-25"
+        ],
+        "q005": [
+          "krv:PSA:23:1-5",
+          "krv:EZK:34:6-10",
+          "krv:PSA:28:6-9",
+          "krv:EXO:15:1-5",
+          "krv:JER:10:21-25"
+        ],
+        "q006": [
+          "krv:GEN:32:6-10",
+          "krv:GEN:32:11-15",
+          "krv:GEN:28:16-20",
+          "krv:GEN:33:1-5",
+          "krv:GEN:32:1-5"
+        ],
+        "q007": [
+          "krv:MAT:14:26-30",
+          "krv:JHN:6:16-20",
+          "krv:MAT:14:21-25",
+          "krv:LUK:8:21-25",
+          "krv:GEN:24:16-20"
+        ],
+        "q008": [
+          "krv:LUK:8:11-15",
+          "krv:REV:21:21-25",
+          "krv:RUT:2:11-15",
+          "krv:EST:2:1-5",
+          "krv:EST:2:11-15"
+        ],
+        "q009": [
+          "krv:GAL:5:21-25",
+          "krv:COL:1:6-10",
+          "krv:JAS:3:16-18",
+          "krv:EPH:5:6-10",
+          "krv:2PE:1:21-21"
+        ],
+        "q010": [
+          "krv:ROM:8:26-30",
+          "krv:ROM:2:6-10",
+          "krv:ECC:3:11-15",
+          "krv:ROM:13:1-5",
+          "krv:JER:26:11-15"
+        ],
+        "q011": [
+          "krv:1TH:5:16-20",
+          "krv:ROM:12:11-15",
+          "krv:ISA:62:6-10",
+          "krv:ISA:9:21-21",
+          "krv:1PE:4:11-15"
+        ],
+        "q012": [
+          "krv:PHP:4:11-15",
+          "krv:2CO:6:6-10",
+          "krv:ISA:40:26-30",
+          "krv:ECC:8:16-17",
+          "krv:1CO:4:16-20"
+        ],
+        "q013": [
+          "krv:EXO:20:1-5",
+          "krv:EXO:12:21-25",
+          "krv:EXO:20:21-25",
+          "krv:EXO:20:11-15",
+          "krv:EZK:45:1-5"
+        ],
+        "q014": [
+          "krv:JHN:3:16-20",
+          "krv:LUK:3:16-20",
+          "krv:JHN:16:21-25",
+          "krv:JHN:16:16-20",
+          "krv:MAT:3:16-17"
+        ],
+        "q015": [
+          "krv:PHP:4:6-10",
+          "krv:2CH:29:31-35",
+          "krv:PSA:50:21-23",
+          "krv:PSA:50:11-15",
+          "krv:PSA:147:6-10"
+        ],
+        "q016": [
+          "krv:JOB:34:21-25",
+          "krv:MAT:6:11-15",
+          "krv:ROM:5:16-20",
+          "krv:ROM:2:1-5",
+          "krv:PSA:104:11-15"
+        ],
+        "q017": [
+          "krv:PRO:9:11-15",
+          "krv:PRO:14:6-10",
+          "krv:ECC:1:16-18",
+          "krv:ECC:9:16-18",
+          "krv:2KI:3:26-27"
+        ],
+        "q018": [
+          "krv:1CH:14:11-15",
+          "krv:1SA:21:6-10",
+          "krv:2SA:21:11-15",
+          "krv:2SA:8:6-10",
+          "krv:2SA:23:6-10"
+        ],
+        "q019": [
+          "krv:ACT:3:21-25",
+          "krv:ACT:15:11-15",
+          "krv:ACT:8:21-25",
+          "krv:ACT:8:6-10",
+          "krv:MAT:10:1-5"
+        ],
+        "q020": [
+          "krv:MAT:13:16-20",
+          "krv:MAT:13:1-5",
+          "krv:MAT:13:36-40",
+          "krv:MRK:4:1-5",
+          "krv:1CO:15:36-40"
+        ],
+        "q021": [
+          "krv:PSA:5:11-12",
+          "krv:ACT:15:11-15",
+          "krv:2CO:6:1-5",
+          "krv:PRO:1:31-33",
+          "krv:2TH:2:16-17"
+        ],
+        "q022": [
+          "krv:1CO:15:11-15",
+          "krv:1CO:15:16-20",
+          "krv:JAS:2:26-26",
+          "krv:MAT:22:21-25",
+          "krv:ROM:10:16-20"
+        ],
+        "q023": [
+          "krv:GEN:1:21-25",
+          "krv:DEU:4:31-35",
+          "krv:GEN:1:1-5",
+          "krv:GEN:2:1-5",
+          "krv:GEN:1:6-10"
+        ],
+        "q024": [
+          "krv:MAT:22:36-40",
+          "krv:MAT:10:1-5",
+          "krv:MIC:7:1-5",
+          "krv:JHN:15:11-15",
+          "krv:MRK:7:6-10"
+        ],
+        "q027": [
+          "krv:NUM:3:46-50",
+          "krv:JOS:13:26-30",
+          "krv:EXO:24:6-10",
+          "krv:JOS:14:6-10",
+          "krv:JOS:13:21-25"
+        ],
+        "q028": [
+          "krv:JAS:2:1-5",
+          "krv:ROM:2:11-15",
+          "krv:JHN:7:21-25",
+          "krv:DEU:16:16-20",
+          "krv:EPH:6:6-10"
+        ],
+        "q029": [
+          "krv:PSA:119:101-105",
+          "krv:ZEC:5:1-5",
+          "krv:PSA:16:11-11",
+          "krv:JHN:1:1-5",
+          "krv:DEU:19:21-21"
+        ],
+        "q030": [
+          "krv:ROM:12:1-5",
+          "krv:LEV:24:1-5",
+          "krv:ROM:2:21-25",
+          "krv:EZK:45:1-5",
+          "krv:EXO:40:21-25"
+        ]
+      },
+      "changed_ids": []
+    },
+    "20": {
+      "summary": {
+        "count": 84,
+        "hit": 0.8214285714285714,
+        "mrr": 0.75,
+        "range_recall": 0.8214285714285714,
+        "verse_recall": 0.7332913934804691,
+        "full_coverage": 0.5714285714285714,
+        "avg_search_ms": 513.1513845240295,
+        "p50_search_ms": 504.79859999904875,
+        "p95_search_ms": 625.928369999383
+      },
+      "by_category": {
+        "direct_quote": {
+          "count": 21,
+          "hit": 1,
+          "mrr": 1.0,
+          "range_recall": 1.0,
+          "verse_recall": 0.9761904761904762,
+          "full_coverage": 0.8571428571428571,
+          "avg_search_ms": 502.5218571432301,
+          "p50_search_ms": 506.0557999968296,
+          "p95_search_ms": 547.4144000036176
+        },
+        "multi_passage": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.5098039215686274,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 501.4442222228455,
+          "p50_search_ms": 503.61240000347607,
+          "p95_search_ms": 550.2970600005938
+        },
+        "narrative": {
+          "count": 9,
+          "hit": 1,
+          "mrr": 0.75,
+          "range_recall": 1.0,
+          "verse_recall": 0.638888888888889,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 538.6697333338411,
+          "p50_search_ms": 498.210999998264,
+          "p95_search_ms": 627.2275599985733
+        },
+        "parable": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "range_recall": 0.3333333333333333,
+          "verse_recall": 0.23076923076923075,
+          "full_coverage": 0,
+          "avg_search_ms": 581.1211111116185,
+          "p50_search_ms": 559.4084999975166,
+          "p95_search_ms": 664.3314399989322
+        },
+        "reference_lookup": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.6666666666666666,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 505.71188888877964,
+          "p50_search_ms": 504.844499999308,
+          "p95_search_ms": 517.0683000003919
+        },
+        "semantic": {
+          "count": 18,
+          "hit": 0.8333333333333334,
+          "mrr": 0.625,
+          "range_recall": 0.8333333333333334,
+          "verse_recall": 0.7857142857142857,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 497.7699611113672,
+          "p50_search_ms": 474.8939999990398,
+          "p95_search_ms": 621.096780001244
+        },
+        "theological": {
+          "count": 9,
+          "hit": 1,
+          "mrr": 1.0,
+          "range_recall": 1.0,
+          "verse_recall": 0.9487179487179487,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 494.3750444435864,
+          "p50_search_ms": 509.75279999693157,
+          "p95_search_ms": 535.5637199958437
+        }
+      },
+      "runs": [
+        {
+          "count": 28,
+          "hit": 0.8214285714285714,
+          "mrr": 0.75,
+          "range_recall": 0.8214285714285714,
+          "verse_recall": 0.7332913934804691,
+          "full_coverage": 0.5714285714285714,
+          "avg_search_ms": 516.8245999993815,
+          "p50_search_ms": 506.9016499983263,
+          "p95_search_ms": 617.1179499975551
+        },
+        {
+          "count": 28,
+          "hit": 0.8214285714285714,
+          "mrr": 0.75,
+          "range_recall": 0.8214285714285714,
+          "verse_recall": 0.7332913934804691,
+          "full_coverage": 0.5714285714285714,
+          "avg_search_ms": 514.0365714289926,
+          "p50_search_ms": 503.93015000372543,
+          "p95_search_ms": 644.0936999988479
+        },
+        {
+          "count": 28,
+          "hit": 0.8214285714285714,
+          "mrr": 0.75,
+          "range_recall": 0.8214285714285714,
+          "verse_recall": 0.7332913934804691,
+          "full_coverage": 0.5714285714285714,
+          "avg_search_ms": 508.59298214371455,
+          "p50_search_ms": 504.4945999979973,
+          "p95_search_ms": 621.7534050003451
+        }
+      ],
+      "samples": [
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 435.2132999993046,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 509.75279999693157,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8461538461538461,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 537.0317999986582,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 508.6148999980651,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 550.4093999988982,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 498.0531000037445,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 498.210999998264,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 664.5115999999689,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 447.8698000020813,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 547.4144000036176,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 499.1320000044652,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 503.3772999959183,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 491.07189999631373,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 504.844499999308,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 605.7474999979604,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 475.5102999988594,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 484.9728999979561,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 623.2404999973369,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 0.08333333333333333,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 525.1197000034153,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 559.4084999975166,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.6923076923076923,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 442.8507999982685,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 538.4663999939221,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 494.3924000035622,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5294117647058824,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 469.21210000436986,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 527.9912999976659,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 505.51419999828795,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 514.8652999996557,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 508.2890999983647,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 407.2147000042605,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 516.852699998708,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8461538461538461,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 485.2097999973921,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 471.86130000045523,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 521.6790999984369,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 491.90449999878183,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 487.2914000006858,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 664.0611999973771,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 427.61269999755314,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 529.2391000039061,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 477.9694000026211,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 535.7426000045962,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 500.7737999985693,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 521.1137000005692,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 666.3042000000132,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 490.79820000042673,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 466.23189999809256,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 607.0112000015797,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 0.08333333333333333,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 535.1251999964006,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 553.619800004526,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.6923076923076923,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 447.29289999668254,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 531.2096999987261,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 503.61240000347607,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5294117647058824,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 457.1471000017482,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 546.3199000005261,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 502.29070000204956,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 543.2868999996572,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 504.2479000039748,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 424.8666999992565,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 495.4598000040278,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8461538461538461,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 482.58830000122543,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 433.21600000490434,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 506.0557999968296,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 488.0239000049187,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 524.4063999998616,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 626.4026999997441,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 442.89299999945797,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 526.8009999999776,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 484.71599999902537,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 504.2364999972051,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 510.8590000018012,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 499.2068999999901,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 613.1190000014612,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 465.52320000046166,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 474.2776999992202,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 629.8855999993975,
+          "first_rank": 4,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "verse_recall": 0.08333333333333333,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 562.8836000032607,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 538.9577000023564,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.6923076923076923,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 442.430000002787,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 525.0603000022238,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 474.0412999963155,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5294117647058824,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 460.0821000058204,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 552.9485000006389,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 504.75269999878947,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 535.909600002924,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 511.0002000001259,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        }
+      ],
+      "first_run_ids": {
+        "q001": [
+          "krv:GEN:1:1-5",
+          "krv:GEN:2:1-5",
+          "krv:ISA:37:16-20",
+          "krv:JER:10:11-15",
+          "krv:EXO:31:16-18"
+        ],
+        "q002": [
+          "krv:JAS:2:26-26",
+          "krv:JAS:2:21-25",
+          "krv:JAS:2:16-20",
+          "krv:1TH:5:6-10",
+          "krv:TIT:2:1-5"
+        ],
+        "q003": [
+          "krv:1CO:13:1-5",
+          "krv:COL:3:11-15",
+          "krv:1JN:4:16-20",
+          "krv:1CO:13:6-10",
+          "krv:JAS:5:6-10"
+        ],
+        "q004": [
+          "krv:HEB:10:36-39",
+          "krv:GAL:3:11-15",
+          "krv:ROM:1:16-20",
+          "krv:ROM:10:6-10",
+          "krv:HAB:2:1-5"
+        ],
+        "q005": [
+          "krv:PSA:23:1-5",
+          "krv:EZK:34:6-10",
+          "krv:PSA:28:6-9",
+          "krv:EZK:34:1-5",
+          "krv:PSA:27:1-5"
+        ],
+        "q006": [
+          "krv:GEN:32:6-10",
+          "krv:GEN:32:11-15",
+          "krv:GEN:28:16-20",
+          "krv:GEN:33:1-5",
+          "krv:GEN:32:1-5"
+        ],
+        "q007": [
+          "krv:MAT:14:26-30",
+          "krv:JHN:6:16-20",
+          "krv:MAT:14:21-25",
+          "krv:LUK:8:21-25",
+          "krv:MRK:6:46-50"
+        ],
+        "q008": [
+          "krv:LUK:8:11-15",
+          "krv:REV:21:21-25",
+          "krv:RUT:4:11-15",
+          "krv:EST:9:6-10",
+          "krv:RUT:2:11-15"
+        ],
+        "q009": [
+          "krv:GAL:5:21-25",
+          "krv:COL:1:6-10",
+          "krv:1CO:15:16-20",
+          "krv:JAS:3:16-18",
+          "krv:PRO:11:26-30"
+        ],
+        "q010": [
+          "krv:ROM:8:26-30",
+          "krv:HEB:13:16-20",
+          "krv:ROM:2:6-10",
+          "krv:ECC:3:11-15",
+          "krv:ROM:13:1-5"
+        ],
+        "q011": [
+          "krv:1TH:5:16-20",
+          "krv:ROM:12:11-15",
+          "krv:ISA:62:6-10",
+          "krv:1PE:4:6-10",
+          "krv:ROM:1:6-10"
+        ],
+        "q012": [
+          "krv:PHP:4:11-15",
+          "krv:2CO:6:6-10",
+          "krv:HEB:4:11-15",
+          "krv:ISA:40:26-30",
+          "krv:JHN:6:56-60"
+        ],
+        "q013": [
+          "krv:EXO:12:16-20",
+          "krv:EXO:12:1-5",
+          "krv:EXO:20:1-5",
+          "krv:EXO:12:21-25",
+          "krv:EXO:20:21-25"
+        ],
+        "q014": [
+          "krv:JHN:3:16-20",
+          "krv:LUK:3:16-20",
+          "krv:JHN:16:21-25",
+          "krv:JHN:16:16-20",
+          "krv:JHN:1:16-20"
+        ],
+        "q015": [
+          "krv:PHP:4:6-10",
+          "krv:DAN:9:16-20",
+          "krv:2CH:29:31-35",
+          "krv:PSA:50:21-23",
+          "krv:PSA:50:11-15"
+        ],
+        "q016": [
+          "krv:JOB:34:21-25",
+          "krv:2CO:2:6-10",
+          "krv:JHN:4:36-40",
+          "krv:MAT:6:11-15",
+          "krv:ROM:5:16-20"
+        ],
+        "q017": [
+          "krv:AMO:5:11-15",
+          "krv:JER:20:11-15",
+          "krv:PRO:2:16-20",
+          "krv:PRO:9:11-15",
+          "krv:PRO:14:6-10"
+        ],
+        "q018": [
+          "krv:1CH:14:11-15",
+          "krv:1SA:21:6-10",
+          "krv:2SA:21:11-15",
+          "krv:1SA:17:51-55",
+          "krv:1CH:18:1-5"
+        ],
+        "q019": [
+          "krv:ACT:8:11-15",
+          "krv:ACT:3:21-25",
+          "krv:ACT:15:11-15",
+          "krv:ACT:8:21-25",
+          "krv:ACT:8:6-10"
+        ],
+        "q020": [
+          "krv:MAT:13:21-25",
+          "krv:MAT:13:16-20",
+          "krv:MAT:13:1-5",
+          "krv:MAT:13:36-40",
+          "krv:PSA:126:6-6"
+        ],
+        "q021": [
+          "krv:EPH:2:6-10",
+          "krv:PSA:5:11-12",
+          "krv:ROM:5:16-20",
+          "krv:ACT:15:11-15",
+          "krv:2CO:6:1-5"
+        ],
+        "q022": [
+          "krv:1CO:15:11-15",
+          "krv:1CO:15:16-20",
+          "krv:ROM:6:6-10",
+          "krv:JAS:2:26-26",
+          "krv:MAT:22:21-25"
+        ],
+        "q023": [
+          "krv:GEN:1:21-25",
+          "krv:DEU:4:31-35",
+          "krv:GEN:1:1-5",
+          "krv:GEN:2:1-5",
+          "krv:GEN:1:16-20"
+        ],
+        "q024": [
+          "krv:PSA:119:151-155",
+          "krv:MAT:22:36-40",
+          "krv:PSA:119:141-145",
+          "krv:PSA:119:86-90",
+          "krv:MAT:10:1-5"
+        ],
+        "q027": [
+          "krv:NUM:3:46-50",
+          "krv:JOS:13:26-30",
+          "krv:NUM:16:1-5",
+          "krv:EXO:24:6-10",
+          "krv:DEU:1:1-5"
+        ],
+        "q028": [
+          "krv:JAS:2:1-5",
+          "krv:ROM:2:11-15",
+          "krv:JHN:7:21-25",
+          "krv:DEU:16:16-20",
+          "krv:LUK:20:21-25"
+        ],
+        "q029": [
+          "krv:PSA:119:101-105",
+          "krv:ZEC:5:1-5",
+          "krv:JER:15:16-20",
+          "krv:PSA:16:11-11",
+          "krv:2SA:22:31-35"
+        ],
+        "q030": [
+          "krv:ROM:12:1-5",
+          "krv:ROM:12:16-20",
+          "krv:PSA:2:11-12",
+          "krv:LEV:24:1-5",
+          "krv:ROM:2:21-25"
+        ]
+      },
+      "changed_ids": []
+    },
+    "50": {
+      "summary": {
+        "count": 84,
+        "hit": 0.7857142857142857,
+        "mrr": 0.7261904761904762,
+        "range_recall": 0.7857142857142857,
+        "verse_recall": 0.7082563794748669,
+        "full_coverage": 0.5357142857142857,
+        "avg_search_ms": 1154.6430440472857,
+        "p50_search_ms": 1130.5314500023087,
+        "p95_search_ms": 1333.898020000197
+      },
+      "by_category": {
+        "direct_quote": {
+          "count": 21,
+          "hit": 1,
+          "mrr": 1.0,
+          "range_recall": 1.0,
+          "verse_recall": 0.9047619047619048,
+          "full_coverage": 0.7142857142857143,
+          "avg_search_ms": 1133.4342857136064,
+          "p50_search_ms": 1120.9672000040882,
+          "p95_search_ms": 1242.2507000010228
+        },
+        "multi_passage": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.47058823529411764,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 1121.0150999985572,
+          "p50_search_ms": 1121.7631000035908,
+          "p95_search_ms": 1228.7670999983675
+        },
+        "narrative": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.6111111111111112,
+          "full_coverage": 0.3333333333333333,
+          "avg_search_ms": 1226.6909555562759,
+          "p50_search_ms": 1152.2228000030736,
+          "p95_search_ms": 1446.75811999914
+        },
+        "parable": {
+          "count": 9,
+          "hit": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "range_recall": 0.3333333333333333,
+          "verse_recall": 0.23076923076923075,
+          "full_coverage": 0,
+          "avg_search_ms": 1254.6063888884319,
+          "p50_search_ms": 1218.7412999992375,
+          "p95_search_ms": 1340.54812000104
+        },
+        "reference_lookup": {
+          "count": 9,
+          "hit": 0.6666666666666666,
+          "mrr": 0.5,
+          "range_recall": 0.6666666666666666,
+          "verse_recall": 0.6666666666666666,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 1054.2617777771536,
+          "p50_search_ms": 1056.7454999982147,
+          "p95_search_ms": 1087.8725800022949
+        },
+        "semantic": {
+          "count": 18,
+          "hit": 0.8333333333333334,
+          "mrr": 0.6388888888888888,
+          "range_recall": 0.8333333333333334,
+          "verse_recall": 0.7857142857142857,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 1157.5352277779732,
+          "p50_search_ms": 1143.451850002748,
+          "p95_search_ms": 1259.2351150000468
+        },
+        "theological": {
+          "count": 9,
+          "hit": 1,
+          "mrr": 1.0,
+          "range_recall": 1.0,
+          "verse_recall": 0.9487179487179487,
+          "full_coverage": 0.6666666666666666,
+          "avg_search_ms": 1160.3437333332195,
+          "p50_search_ms": 1124.465599998075,
+          "p95_search_ms": 1248.2777400000487
+        }
+      },
+      "runs": [
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.7261904761904762,
+          "range_recall": 0.7857142857142857,
+          "verse_recall": 0.7082563794748669,
+          "full_coverage": 0.5357142857142857,
+          "avg_search_ms": 1159.1508178568931,
+          "p50_search_ms": 1127.319899998838,
+          "p95_search_ms": 1317.9771999981313
+        },
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.7261904761904762,
+          "range_recall": 0.7857142857142857,
+          "verse_recall": 0.7082563794748669,
+          "full_coverage": 0.5357142857142857,
+          "avg_search_ms": 1164.3458499999854,
+          "p50_search_ms": 1146.7327999998815,
+          "p95_search_ms": 1314.5240750014634
+        },
+        {
+          "count": 28,
+          "hit": 0.7857142857142857,
+          "mrr": 0.7261904761904762,
+          "range_recall": 0.7857142857142857,
+          "verse_recall": 0.7082563794748669,
+          "full_coverage": 0.5357142857142857,
+          "avg_search_ms": 1140.4324642849783,
+          "p50_search_ms": 1122.0965499996964,
+          "p95_search_ms": 1312.0246849983232
+        }
+      ],
+      "samples": [
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 1001.1354999951436,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 1205.2705999958562,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8461538461538461,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 1102.267700000084,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 1043.1749999988824,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 1296.1878999994951,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 1152.2228000030736,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 1120.2185000001919,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 1329.7098999973969,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 1117.2604000021238,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 1084.8436000014772,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 1242.2507000010228,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 1229.8230000014883,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 1071.9562999947811,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 1035.613000000012,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 1232.0002999986173,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 1130.1741999996011,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 1099.408800000674,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 1384.9858999965363,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 1218.3135000013863,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 1188.4871000002022,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.6923076923076923,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 1104.0697999997064,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 1124.465599998075,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 1120.0469999967027,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.4117647058823529,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 1169.9634000033257,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 1246.637500000361,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 1214.893900003517,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 1097.1481000015046,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 1093.6929000017699,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 1017.7800999954343,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 1258.8753000018187,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8461538461538461,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 1124.1359999985434,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 1046.8894000005093,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 1239.2397000003257,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 1165.065200002573,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 1110.8565000031376,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 1344.4888000012725,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 1107.6277000029222,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 1120.9672000040882,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 1168.7517999962438,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 1174.70790000516,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 1056.7454999982147,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 1079.1421000030823,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 1257.330100001127,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 1137.785899998562,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 1151.6105999980937,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 1477.688599996327,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 1218.0527999953483,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 1245.0750999996671,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.6923076923076923,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 1118.4427000043797,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 1232.3813999973936,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 1123.99860000005,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.4117647058823529,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 1141.8550000016694,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 1201.9614999953774,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 1172.9193999999552,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 1070.5990999995265,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 1036.709799998789,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q001",
+          "category": "direct_quote",
+          "search_time_ms": 1009.7878999949899,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q002",
+          "category": "theological",
+          "search_time_ms": 1190.2971000017715,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8461538461538461,
+          "full_coverage": 0
+        },
+        {
+          "id": "q003",
+          "category": "direct_quote",
+          "search_time_ms": 1087.0377999963239,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.5,
+          "full_coverage": 0
+        },
+        {
+          "id": "q004",
+          "category": "multi_passage",
+          "search_time_ms": 1029.4768999956432,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q005",
+          "category": "direct_quote",
+          "search_time_ms": 1228.4698000003118,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q006",
+          "category": "narrative",
+          "search_time_ms": 1130.8887000050163,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q007",
+          "category": "narrative",
+          "search_time_ms": 1097.9299999962677,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.8333333333333334,
+          "full_coverage": 0
+        },
+        {
+          "id": "q008",
+          "category": "parable",
+          "search_time_ms": 1334.6371000006911,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q009",
+          "category": "semantic",
+          "search_time_ms": 1106.6487999996752,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q010",
+          "category": "direct_quote",
+          "search_time_ms": 1105.5401999983587,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q011",
+          "category": "direct_quote",
+          "search_time_ms": 1135.2219000036712,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q012",
+          "category": "direct_quote",
+          "search_time_ms": 1194.088999996893,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q013",
+          "category": "reference_lookup",
+          "search_time_ms": 1069.9470000035944,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q014",
+          "category": "reference_lookup",
+          "search_time_ms": 1034.5777999973507,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q015",
+          "category": "semantic",
+          "search_time_ms": 1270.0301999939256,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q016",
+          "category": "semantic",
+          "search_time_ms": 1122.429999995802,
+          "first_rank": 3,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q017",
+          "category": "semantic",
+          "search_time_ms": 1102.6520999948843,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q018",
+          "category": "narrative",
+          "search_time_ms": 1400.3624000033597,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q019",
+          "category": "parable",
+          "search_time_ms": 1193.951900000684,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q020",
+          "category": "parable",
+          "search_time_ms": 1218.7412999992375,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.6923076923076923,
+          "full_coverage": 0
+        },
+        {
+          "id": "q021",
+          "category": "theological",
+          "search_time_ms": 1088.7452000024496,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q022",
+          "category": "theological",
+          "search_time_ms": 1120.5458999975235,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q023",
+          "category": "multi_passage",
+          "search_time_ms": 1121.7631000035908,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.4117647058823529,
+          "full_coverage": 0
+        },
+        {
+          "id": "q024",
+          "category": "semantic",
+          "search_time_ms": 1155.994600005215,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 0.7142857142857143,
+          "full_coverage": 0
+        },
+        {
+          "id": "q027",
+          "category": "multi_passage",
+          "search_time_ms": 1155.186899995897,
+          "first_rank": null,
+          "returned": 5,
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        },
+        {
+          "id": "q028",
+          "category": "semantic",
+          "search_time_ms": 1145.0487000038265,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q029",
+          "category": "direct_quote",
+          "search_time_ms": 1072.1350999956485,
+          "first_rank": 1,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        },
+        {
+          "id": "q030",
+          "category": "reference_lookup",
+          "search_time_ms": 1009.9715999967884,
+          "first_rank": 2,
+          "returned": 5,
+          "hit": 1,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "verse_recall": 1.0,
+          "full_coverage": 1
+        }
+      ],
+      "first_run_ids": {
+        "q001": [
+          "krv:GEN:1:1-5",
+          "krv:GEN:2:1-5",
+          "krv:GEN:1:26-30",
+          "krv:ISA:37:16-20",
+          "krv:JER:10:11-15"
+        ],
+        "q002": [
+          "krv:JAS:2:26-26",
+          "krv:HEB:11:1-5",
+          "krv:JAS:2:21-25",
+          "krv:HEB:11:6-10",
+          "krv:JAS:2:16-20"
+        ],
+        "q003": [
+          "krv:1CO:13:1-5",
+          "krv:COL:3:11-15",
+          "krv:1JN:4:16-20",
+          "krv:ECC:9:6-10",
+          "krv:HEB:6:11-15"
+        ],
+        "q004": [
+          "krv:HEB:10:36-39",
+          "krv:GAL:3:11-15",
+          "krv:ROM:1:16-20",
+          "krv:ROM:10:6-10",
+          "krv:HAB:2:1-5"
+        ],
+        "q005": [
+          "krv:PSA:23:1-5",
+          "krv:JER:23:1-5",
+          "krv:EZK:34:11-15",
+          "krv:EZK:34:6-10",
+          "krv:PSA:28:6-9"
+        ],
+        "q006": [
+          "krv:GEN:32:6-10",
+          "krv:GEN:32:11-15",
+          "krv:GEN:28:16-20",
+          "krv:GEN:33:1-5",
+          "krv:GEN:27:41-45"
+        ],
+        "q007": [
+          "krv:MAT:14:26-30",
+          "krv:JHN:6:16-20",
+          "krv:MAT:14:21-25",
+          "krv:JHN:4:11-15",
+          "krv:JOS:9:26-27"
+        ],
+        "q008": [
+          "krv:HOS:9:16-17",
+          "krv:GEN:36:1-5",
+          "krv:LUK:8:11-15",
+          "krv:GEN:36:21-25",
+          "krv:REV:21:21-25"
+        ],
+        "q009": [
+          "krv:GAL:5:21-25",
+          "krv:COL:1:6-10",
+          "krv:2KI:19:26-30",
+          "krv:2KI:11:16-20",
+          "krv:PSA:127:1-5"
+        ],
+        "q010": [
+          "krv:ROM:8:26-30",
+          "krv:HEB:13:16-20",
+          "krv:ROM:2:6-10",
+          "krv:HEB:13:21-25",
+          "krv:ECC:3:11-15"
+        ],
+        "q011": [
+          "krv:1TH:5:16-20",
+          "krv:ROM:12:11-15",
+          "krv:ISA:62:6-10",
+          "krv:LAM:2:16-20",
+          "krv:1PE:4:6-10"
+        ],
+        "q012": [
+          "krv:PHP:4:11-15",
+          "krv:EPH:6:16-20",
+          "krv:EPH:3:6-10",
+          "krv:2CO:6:6-10",
+          "krv:PHP:2:11-15"
+        ],
+        "q013": [
+          "krv:EXO:12:16-20",
+          "krv:EXO:12:1-5",
+          "krv:EXO:20:1-5",
+          "krv:EXO:12:21-25",
+          "krv:EXO:12:11-15"
+        ],
+        "q014": [
+          "krv:JHN:3:16-20",
+          "krv:REV:3:16-20",
+          "krv:LUK:3:16-20",
+          "krv:JHN:16:21-25",
+          "krv:JHN:16:16-20"
+        ],
+        "q015": [
+          "krv:PHP:4:6-10",
+          "krv:1TI:2:1-5",
+          "krv:EZK:46:11-15",
+          "krv:DAN:9:16-20",
+          "krv:EPH:6:16-20"
+        ],
+        "q016": [
+          "krv:PRO:28:21-25",
+          "krv:JOB:34:21-25",
+          "krv:EPH:4:31-32",
+          "krv:2CO:2:6-10",
+          "krv:2SA:17:6-10"
+        ],
+        "q017": [
+          "krv:PSA:107:41-43",
+          "krv:PRO:9:1-5",
+          "krv:AMO:5:11-15",
+          "krv:DAN:9:21-25",
+          "krv:JER:49:6-10"
+        ],
+        "q018": [
+          "krv:1SA:17:21-25",
+          "krv:1CH:14:11-15",
+          "krv:2SA:21:16-20",
+          "krv:1SA:21:6-10",
+          "krv:2SA:17:26-29"
+        ],
+        "q019": [
+          "krv:2CH:28:6-10",
+          "krv:ACT:8:11-15",
+          "krv:ACT:3:21-25",
+          "krv:ACT:15:11-15",
+          "krv:ACT:13:1-5"
+        ],
+        "q020": [
+          "krv:MAT:13:21-25",
+          "krv:LUK:8:1-5",
+          "krv:MAT:13:16-20",
+          "krv:PSA:126:1-5",
+          "krv:MAT:13:1-5"
+        ],
+        "q021": [
+          "krv:EPH:2:6-10",
+          "krv:PSA:5:11-12",
+          "krv:ROM:5:16-20",
+          "krv:ACT:15:11-15",
+          "krv:MAT:24:51-51"
+        ],
+        "q022": [
+          "krv:1CO:15:11-15",
+          "krv:1CO:15:16-20",
+          "krv:2TI:2:16-20",
+          "krv:ROM:6:6-10",
+          "krv:1PE:1:1-5"
+        ],
+        "q023": [
+          "krv:GEN:1:21-25",
+          "krv:DEU:4:31-35",
+          "krv:GEN:1:1-5",
+          "krv:GEN:2:1-5",
+          "krv:GEN:1:31-31"
+        ],
+        "q024": [
+          "krv:PSA:119:151-155",
+          "krv:MAT:22:36-40",
+          "krv:PSA:119:141-145",
+          "krv:PSA:19:6-10",
+          "krv:GEN:1:16-20"
+        ],
+        "q027": [
+          "krv:NUM:4:46-49",
+          "krv:2CH:25:1-5",
+          "krv:NUM:11:21-25",
+          "krv:NUM:31:41-45",
+          "krv:NUM:3:46-50"
+        ],
+        "q028": [
+          "krv:JAS:2:1-5",
+          "krv:ROM:2:11-15",
+          "krv:MAT:22:16-20",
+          "krv:JHN:7:21-25",
+          "krv:DEU:16:16-20"
+        ],
+        "q029": [
+          "krv:PSA:119:101-105",
+          "krv:JOB:18:6-10",
+          "krv:AMO:5:16-20",
+          "krv:JHN:12:36-40",
+          "krv:ZEC:5:1-5"
+        ],
+        "q030": [
+          "krv:ROM:12:11-15",
+          "krv:ROM:12:1-5",
+          "krv:ROM:12:16-20",
+          "krv:ROM:12:6-10",
+          "krv:ECC:12:1-5"
+        ]
+      },
+      "changed_ids": []
+    }
+  },
+  "candidates": {
+    "q001": {
+      "10": {
+        "first_rank": 2,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 0.5,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 2,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.5,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 2,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.5,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q002": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.7692307692307693,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.8461538461538461,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.8461538461538461,
+        "full_coverage": 0
+      }
+    },
+    "q003": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q004": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q005": {
+      "10": {
+        "first_rank": 5,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 0.8333333333333334,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": 5,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 0.8333333333333334,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": 5,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 0.8333333333333334,
+        "full_coverage": 0
+      }
+    },
+    "q006": {
+      "10": {
+        "first_rank": 5,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 5,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 5,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q007": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.8333333333333334,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.8333333333333334,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q008": {
+      "10": {
+        "first_rank": null,
+        "returned": 10,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": null,
+        "returned": 20,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": 45,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.022222222222222223,
+        "recall": 1.0,
+        "verse_recall": 0.22727272727272727,
+        "full_coverage": 0
+      }
+    },
+    "q009": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q010": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q011": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q012": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q013": {
+      "10": {
+        "first_rank": 5,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 5,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 5,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.2,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q014": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q015": {
+      "10": {
+        "first_rank": 3,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 3,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 3,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q016": {
+      "10": {
+        "first_rank": 3,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 3,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 3,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q017": {
+      "10": {
+        "first_rank": null,
+        "returned": 10,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": null,
+        "returned": 20,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": null,
+        "returned": 50,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      }
+    },
+    "q018": {
+      "10": {
+        "first_rank": null,
+        "returned": 10,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": 12,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.08333333333333333,
+        "recall": 1.0,
+        "verse_recall": 0.08333333333333333,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": 12,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.08333333333333333,
+        "recall": 1.0,
+        "verse_recall": 0.08333333333333333,
+        "full_coverage": 0
+      }
+    },
+    "q019": {
+      "10": {
+        "first_rank": null,
+        "returned": 10,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": null,
+        "returned": 20,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": null,
+        "returned": 50,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      }
+    },
+    "q020": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.46153846153846156,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.6923076923076923,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q021": {
+      "10": {
+        "first_rank": null,
+        "returned": 10,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": 18,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.05555555555555555,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 18,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.05555555555555555,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q022": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q023": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.5294117647058824,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.9705882352941176,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q024": {
+      "10": {
+        "first_rank": 3,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 0.7142857142857143,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": 3,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 0.7142857142857143,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": 3,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 0.3333333333333333,
+        "recall": 1.0,
+        "verse_recall": 0.7142857142857143,
+        "full_coverage": 0
+      }
+    },
+    "q027": {
+      "10": {
+        "first_rank": null,
+        "returned": 10,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "20": {
+        "first_rank": null,
+        "returned": 20,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "50": {
+        "first_rank": null,
+        "returned": 50,
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      }
+    },
+    "q028": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q029": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    },
+    "q030": {
+      "10": {
+        "first_rank": 1,
+        "returned": 10,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "20": {
+        "first_rank": 1,
+        "returned": 20,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "50": {
+        "first_rank": 1,
+        "returned": 50,
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      }
+    }
+  },
+  "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8",
+  "reference": "chunks_5_0_e5_small_dev_20261214_164203_839362.json",
+  "split": "dev",
+  "repeats": 3,
+  "top_k": 5,
+  "candidate_k": 50,
+  "rrf_k": 10,
+  "warmup": 1,
+  "timestamp": "2026-12-14T18:25:26.646482+09:00",
+  "python": "3.12.15",
+  "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "device": "cpu",
+  "tokenizer": "regex",
+  "batch_size": 8,
+  "embedding": "intfloat/multilingual-e5-small",
+  "depths": [
+    10,
+    20,
+    50
+  ],
+  "packages": {
+    "torch": "2.15.0",
+    "sentence-transformers": "6.3.0",
+    "numpy": "2.5.4"
+  }
+}

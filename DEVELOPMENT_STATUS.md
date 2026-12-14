@@ -313,3 +313,29 @@ q015·q024는 3→1→2위, q016은 3→7→4위, q021은 18→Top50 밖→40위
 python -B -m scripts.benchmark_expansion
 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
 ```
+
+## 2026-12-14 — Cross-encoder 재정렬 준비
+
+app/rag/reranker.py, scripts/benchmark_reranker.py, tests/test_reranker.py 추가. 기존 정규식 BM25 + Exact 50/10의 Hybrid 결과 상위 10·20·50개를 CPU mmarco-mMiniLMv2-L12-H384-v1로 각각 재정렬하는 평가기다. 배치 8, Top5 반환, 동점은 기존 순서 유지. 5절 기준 결과의 후보 50 결합 순위를 재집계한 dev 적중 상한은 10개 22/28, 20개 24/28(q018·q021), 50개 25/28(q008 추가)이다. 실제 재정렬 성능과 구분한다.
+
+첫 오프라인 실행은 필수 캐시 누락(LocalEntryNotFoundError)으로 중단됐다. Windows Python 3.12.15 회귀 테스트 115개 통과(신규 5개 포함, 28.00초).
+
+```powershell
+python -B -m scripts.benchmark_reranker
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
+```
+
+## 2026-12-14 — Cross-encoder 로컬 실측 완료
+
+승인 후 공개 cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 리비전 1427fd652930e4ba29e8149678df786c240d8825를 models/mmarco-mMiniLMv2-L12-H384-v1에 내려받았다. 위 평가 명령을 오프라인으로 재실행했다. 결과는 data/evaluation/results/rerank_v3_dev_20261214_182526_646482.json에 기록했다.
+
+Windows Python 3.12.15, CPU 배치 8, E5-small 5절 Exact + 정규식 BM25 50/10/5. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. dev answerable 28문항, 조건별 워밍업 1회와 독립 검색 3회. 기존 Top5 기준 순서 재현, 각 조건 84개 표본에서 반복 순위 변경 0건. 지연은 Hybrid 검색부터 재정렬 완료까지 측정했다.
+
+| 재정렬 후보 수 | Hit@5 | MRR | Range | Verse | Full | 평균/P50/P95 ms |
+|---|---:|---:|---:|---:|---:|---|
+| 기준 | 22/28 | .610714 | .767857 | .641632 | 13/28 | 34.94/34.34/42.24 |
+| 10 | 22/28 | .741071 | .785714 | .719326 | 16/28 | 294.50/288.56/340.49 |
+| 20 | 23/28 | .750000 | .821429 | .733291 | 16/28 | 513.15/504.80/625.93 |
+| 50 | 22/28 | .726190 | .785714 | .708256 | 15/28 | 1154.64/1130.53/1333.90 |
+
+10개는 q003·q006·q022 완전 검색 개선. 20개는 q018 4위와 q021 1위로 신규 적중하고 q013이 탈락했다. 50개는 q018도 탈락했고 q008은 후보에 있어도 Top5 진입에 실패했다. 후보 내 적중은 각각 22·24·25건이다. 20개가 Hit 우선 기준에서 우수하나 평균 지연이 약 14.7배이고 표본이 작아 기본 채택은 보류한다. 다음 작업은 Context Expansion 및 Parent-Child 비교다.
