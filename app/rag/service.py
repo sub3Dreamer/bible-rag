@@ -1,17 +1,33 @@
-from app.rag.hybrid_retriever import HybridRetriever
+from app.rag.hybrid_retriever import (
+    HybridRetriever,
+    DEFAULT_DENSE_BACKEND,
+    DEFAULT_CANDIDATE_K,
+    DEFAULT_RRF_K,
+    DEFAULT_TOP_K,
+)
 from app.rag.generator import BibleGenerator
 
 
 class BibleRAG:
-    def __init__(self):
-        self.retriever = HybridRetriever()
+    def __init__(
+        self,
+        *,
+        dense_backend: str = DEFAULT_DENSE_BACKEND,
+        candidate_k: int = DEFAULT_CANDIDATE_K,
+        rrf_k: int = DEFAULT_RRF_K,
+    ):
+        self.retriever = HybridRetriever(
+            dense_backend=dense_backend,
+            candidate_k=candidate_k,
+            rrf_k=rrf_k,
+        )
         self.generator = BibleGenerator()
 
     def ask(
         self,
         question: str,
         translation_id: str = "krv",
-        k: int = 5,
+        k: int = DEFAULT_TOP_K,
     ) -> dict:
         # 1. 사용자 질문 검증
         if not question.strip():

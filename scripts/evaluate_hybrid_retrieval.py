@@ -14,7 +14,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from app.ingestion.loader import load_jsonl
-from app.rag.hybrid_retriever import HybridRetriever
+from app.rag.hybrid_retriever import (
+    HybridRetriever,
+    DEFAULT_DENSE_BACKEND,
+    DEFAULT_CANDIDATE_K,
+    DEFAULT_RRF_K,
+    DEFAULT_TOP_K,
+)
 from app.rag.evaluator import evaluate_question, normalize_relevant_groups
 
 
@@ -31,9 +37,6 @@ RESULTS_DIR = (
 CANDIDATE_K_VALUES = [10, 20, 50, 100]
 RRF_K_VALUES = [1, 5, 10, 20, 40, 60, 100]
 
-DEFAULT_CANDIDATE_K = 100
-DEFAULT_RRF_K = 20
-DEFAULT_TOP_K = 5
 
 
 # ==================================================
@@ -79,6 +82,13 @@ def parse_args():
     )
 
     parser.add_argument("--dataset", type=Path, default=QUESTIONS_PATH)
+
+    parser.add_argument(
+        "--dense-backend",
+        choices=["ann", "exact"],
+        default=DEFAULT_DENSE_BACKEND,
+        help="Dense 검색 방식 선택",
+    )
 
     args = parser.parse_args()
     args.dataset = (ROOT_DIR / args.dataset).resolve()
@@ -399,6 +409,7 @@ def print_summary(
     top_k = evaluation["top_k"]
 
     print("\n=== Evaluation Result ===")
+    print(f"Dense Backend: {evaluation['dense_backend']}")
 
     print(f"Questions: {summary['count']}")
     print(f"Candidate K: {evaluation['candidate_k']}")
@@ -674,7 +685,7 @@ def save_evaluation_results(
     )
 
     filename = (
-        f"hybrid_{args.dataset.stem}_{args.split}_{mode}_{timestamp}.json"
+        f"hybrid_{args.dense_backend}_{args.dataset.stem}_{args.split}_{mode}_{timestamp}.json"
     )
 
     output_path = RESULTS_DIR / filename
@@ -683,6 +694,7 @@ def save_evaluation_results(
         "timestamp": datetime.now().astimezone().isoformat(),
 
         "retriever": "hybrid",
+        "dense_backend": args.dense_backend,
 
         "mode": mode,
         "split": args.split,
@@ -714,6 +726,7 @@ def save_evaluation_results(
         "total_evaluation_seconds": total_elapsed,
 
         "best_evaluation": {
+            "dense_backend": args.dense_backend,
             "candidate_k":
                 best_evaluation["candidate_k"],
 
@@ -779,6 +792,7 @@ def main():
     print(f"Dataset: {args.dataset}")
 
     print(f"Split: {args.split}")
+    print(f"Dense Backend: {args.dense_backend}")
 
     print(
         f"Mode: "
@@ -799,6 +813,7 @@ def main():
     )
 
     retriever = HybridRetriever(
+        dense_backend=args.dense_backend,
         candidate_k=first_candidate_k,
         rrf_k=first_rrf_k,
     )
@@ -826,6 +841,7 @@ def main():
             top_k=args.top_k,
         )
 
+        evaluation["dense_backend"] = args.dense_backend
         evaluations.append(evaluation)
 
         print_summary(evaluation)
@@ -873,6 +889,7 @@ def main():
     print("\n=== Execution Summary ===")
 
     print(f"Split: {args.split}")
+    print(f"Dense Backend: {args.dense_backend}")
     print(f"Questions: {len(questions)}")
     print(f"Combinations: {len(evaluations)}")
 
