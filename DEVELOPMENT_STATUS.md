@@ -268,3 +268,25 @@ python -B -m scripts.benchmark_routing --quotes-only
 python -B -m scripts.benchmark_routing
 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
 ```
+
+## 2026-12-14 — 사건·개념 태그 및 질문 분해 비교
+
+app/rag/concept_retriever.py, scripts/benchmark_concepts.py, tests/test_concept_retriever.py 추가. ROADMAP.md 갱신. 일반 어휘 규칙 15개와 사건 단서 조합 5개를 사용했다. 질문과 후보 본문에서 동의·관련 표현을 태그로 묶고 공통 태그 수로 정렬한 후보를 RRF에 추가했다. 태그는 검색 시 메모리에서 계산한다. 분해는 따옴표 없는 질문의 연결 표현을 기준으로 2~3개 하위 질의를 만들고 원 질문과 각 하위 질의의 Hybrid 상위 50개를 동등하게 융합했다. 검색 규칙의 입력은 질문과 검색 결과다.
+
+Windows Python 3.12.15 CPU multilingual-e5-small, 5절, Exact + 정규식 BM25 50/10/5, 추가 RRF 10. 기존 dev v3 SHA256 검증, answerable 28문항, 조건별 워밍업 1회 후 3회 독립 검색. 기준 Top5 순서 28/28 재현, 반복 변동 0건. 결과 파일은 data/evaluation/results/concepts_v3_dev_20261214_173405_747765.json이다.
+
+| 조건 | Hit | MRR | Range | Verse | Full | 평균/P50/P95 ms |
+|---|---:|---:|---:|---:|---:|---|
+| 기준 | 22/28 | .610714 | .767857 | .641632 | 13/28 | 36.43/35.41/46.15 |
+| 태그 | 23/28 | .660119 | .803571 | .713060 | 16/28 | 43.09/42.00/53.05 |
+| 분해 | 21/28 | .580952 | .732143 | .592181 | 12/28 | 48.01/40.51/104.75 |
+| 결합 | 22/28 | .633333 | .767857 | .680093 | 15/28 | 49.64/40.79/107.31 |
+
+태그 14건 감지, q021 신규 적중, q003·q021·q022 완전 검색 개선. 사건 단서 감지는 q013 한 건으로 사건별 효과 검증은 제한적이다. 사전은 기존 dev 분석 이후 작성해 독립 검증이 필요하다. 분해 대상 q002·q015·q020·q021 중 복합 근거 유형은 0건이며 q015가 탈락했다. 분해 규칙 채택을 보류하고 태그는 추가 검증 후보로 둔다. 다음 작업은 기존 질의 확장 및 다중 질의 실패 분석이다.
+
+```powershell
+python -B -m scripts.benchmark_concepts
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
+```
+
+회귀 테스트 104개 통과(신규 5개, 27.12초).
