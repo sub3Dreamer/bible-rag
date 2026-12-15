@@ -4,6 +4,10 @@ from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 
 
+class InvalidGeneration(ValueError):
+    """The local model returned an invalid answer schema."""
+
+
 class BibleGenerator:
     def __init__(self, model_name: str = "qwen2.5:3b"):
         self.llm = ChatOllama(
@@ -77,14 +81,26 @@ class BibleGenerator:
 
         self.chain = self.prompt | self.llm
 
-    def generate(self, question: str, context: str) -> dict:
+    def generate(self, question: str, context: str, *, retry: bool = False) -> dict:
+        if retry:
+            context += ("\n\n재검증 지시: answer, source_ids, evidence를 갖춘 JSON 객체만 반환하세요. "
+                        "자료 번호와 source_id를 일치시키고 quote는 해당 자료에서 그대로 복사하세요. "
+                        "근거가 부족하면 두 목록을 비우세요.")
         response = self.chain.invoke({
             "question": question,
             "context": context,
         })
 
+        if not isinstance(response.content, str):
+            raise InvalidGeneration("Invalid response content")
         data = json.loads(response.content)
+        try:
+            return self._validate(data)
+        except ValueError as exc:
+            raise InvalidGeneration(str(exc)) from exc
 
+    @staticmethod
+    def _validate(data):
         if not isinstance(data, dict):
             raise ValueError("LLM 응답이 JSON 객체가 아닙니다.")
 

@@ -1,9 +1,12 @@
-"""Optional single-pass RAG graph with request-local state."""
+"""Optional RAG graph with request-local, bounded retries."""
+from json import JSONDecodeError
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 
+from app.rag.context_expansion import format_context
+from app.rag.generator import InvalidGeneration
 from app.rag.hybrid_retriever import DEFAULT_TOP_K
 from app.rag.query_router import QueryRouter, SearchPlan
 from app.rag.recovery import eligible, recover
@@ -22,6 +25,9 @@ class Result(TypedDict):
 
 
 class State(Request, total=False):
+    searched_again: bool
+    regenerated: bool
+    invalid_generation: bool
     plan: SearchPlan
     route: str
     decision: Decision
@@ -32,8 +38,10 @@ class State(Request, total=False):
 
 class BibleRAGGraph:
     def __init__(self, service: BibleRAG, *, routing: bool = False, check_evidence: bool = False,
-                 recover_quotes: bool = False):
+                 recover_quotes: bool = False, retry: bool = False):
         self.service = service
+        self.retry = retry
+        self.recover_quotes = recover_quotes
         self.router = None
         if routing:
             lexical = service.retriever.bm25_retriever
@@ -48,19 +56,24 @@ class BibleRAGGraph:
             graph.add_edge("classify", "retrieve")
         else:
             graph.add_edge(START, "retrieve")
-        if check_evidence:
+        if retry:
+            graph.add_node("search_again", self._search_again)
+            graph.add_conditional_edges("search_again", lambda state: bool(state["chunks"]),
+                                        {True: "assess", False: END})
+            graph.add_node("regenerate", self._regenerate)
+            graph.add_edge("regenerate", "verify")
+        if check_evidence or retry:
             graph.add_node("assess", self._assess)
-            graph.add_conditional_edges("assess", lambda state: state["decision"] == "sufficient",
-                                        {True: "generate", False: END})
+            graph.add_conditional_edges("assess", self._after_assess,
+                                        ["generate", END] + (["search_again"] if retry else []))
         graph.add_conditional_edges("retrieve", lambda state: bool(state["chunks"]),
-                                    {True: "assess" if check_evidence else "generate", False: END})
+                                    {True: "assess" if check_evidence or retry else "generate", False: END})
         graph.add_edge("generate", "verify")
         if recover_quotes:
             graph.add_node("recover", self._recover)
-            graph.add_conditional_edges("verify", self._needs_recovery, {True: "recover", False: END})
             graph.add_edge("recover", END)
-        else:
-            graph.add_edge("verify", END)
+        exits = [END] + (["recover"] if recover_quotes else []) + (["regenerate"] if retry else [])
+        graph.add_conditional_edges("verify", self._after_verify, exits)
         self._graph = graph.compile()
 
     def _classify(self, state: State) -> dict:
@@ -83,17 +96,57 @@ class BibleRAGGraph:
             return {"decision": decision}
         return {"decision": decision, "response": self.service.abstain(question, chunks)}
 
+    def _after_assess(self, state: State) -> str:
+        if state["decision"] == "sufficient":
+            return "generate"
+        if self.retry and state["decision"] == "insufficient" and not state.get("searched_again"):
+            return "search_again"
+        return END
+
+    def _search_again(self, state: State) -> dict:
+        hybrid = self.service.retriever
+        dense = state["route"] == "hybrid"
+        engine = hybrid.dense_retriever if dense else hybrid
+        chunks = engine.search(question=state["question"], translation_id=state["translation_id"], k=state["k"])
+        previous = {c["chunk_id"] for c in state["chunks"]}
+        if not any(c["chunk_id"] not in previous for c in chunks):
+            # Keep the original abstention and its provenance.
+            return {"searched_again": True, "chunks": []}
+        return {"searched_again": True, "route": "dense" if dense else "hybrid", "chunks": chunks}
+
     def _generate(self, state: State) -> dict:
-        return {"generation": self.service.generate_answer(state["question"], state["chunks"])}
+        try:
+            generation = self.service.generate_answer(state["question"], state["chunks"])
+        except (InvalidGeneration, JSONDecodeError):
+            if not self.retry:
+                raise
+            return {"invalid_generation": True}
+        return {"generation": generation, "invalid_generation": False}
+
+    def _regenerate(self, state: State) -> dict:
+        try:
+            generation = self.service.generator.generate(
+                question=state["question"], context=format_context(state["chunks"]), retry=True)
+        except (InvalidGeneration, JSONDecodeError):
+            return {"regenerated": True, "invalid_generation": True}
+        return {"regenerated": True, "invalid_generation": False, "generation": generation}
 
     def _verify(self, state: State) -> Result:
+        if state.get("invalid_generation"):
+            return {"response": self.service.abstain(state["question"], state["chunks"])}
         return {"response": self.service.verified_response(
             state["question"], state["chunks"], state["generation"]
         )}
 
-    @staticmethod
-    def _needs_recovery(state: State) -> bool:
-        return not state["response"]["sources"] and eligible(state["generation"], state["chunks"])
+    def _after_verify(self, state: State) -> str:
+        if state["response"]["sources"] or state.get("regenerated"):
+            return END
+        if not state.get("invalid_generation"):
+            if not state["generation"]["source_ids"]:
+                return END
+            if self.recover_quotes and eligible(state["generation"], state["chunks"]):
+                return "recover"
+        return "regenerate" if self.retry else END
 
     def _recover(self, state: State) -> Result:
         _, _, response = recover(self.service, state["question"], state["chunks"], state["generation"])
