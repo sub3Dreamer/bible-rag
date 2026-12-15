@@ -339,3 +339,29 @@ Windows Python 3.12.15, CPU 배치 8, E5-small 5절 Exact + 정규식 BM25 50/10
 | 50 | 22/28 | .726190 | .785714 | .708256 | 15/28 | 1154.64/1130.53/1333.90 |
 
 10개는 q003·q006·q022 완전 검색 개선. 20개는 q018 4위와 q021 1위로 신규 적중하고 q013이 탈락했다. 50개는 q018도 탈락했고 q008은 후보에 있어도 Top5 진입에 실패했다. 후보 내 적중은 각각 22·24·25건이다. 20개가 Hit 우선 기준에서 우수하나 평균 지연이 약 14.7배이고 표본이 작아 기본 채택은 보류한다. 다음 작업은 Context Expansion 및 Parent-Child 비교다.
+
+## 2026-12-15 — Context Expansion과 Parent-Child 비교
+
+app/rag/context_expansion.py에 문맥 포맷과 확장 로직을 구현하고 app/rag/service.py에서 같은 포맷 함수를 사용했다. scripts/benchmark_context.py와 tests/test_context_expansion.py 추가, ROADMAP.md 갱신. 서비스에서는 기존 검색 결과를 그대로 포맷한다.
+
+Windows Python 3.12.15 CPU E5-small, KRV 5절, 정규식 BM25 + Exact 50/10/5, v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. dev answerable 28개, 검색 워밍업 1회 후 3회 독립 검색. 기준 Top5 28/28 순서 일치. Hit 22/28, MRR .610714, Range .767857, Verse .641632, Full 13/28. 평균/P50/P95 33.61/32.27/42.89ms.
+
+동일 Top5를 조건별 1회 재구성했다. 검색 순위대로 원본 5절 청크를 우선 배치한 뒤 같은 장에서 인접한 앞뒤 청크 또는 10절 부모를 구성하는 짝 청크를 추가했다. 중복 ID와 예산을 초과하는 청크는 건너뛴다. 출처를 포함한 포맷에 E5 토크나이저를 적용한 대리 예산이다. 서비스 생성 모델의 실제 토큰 수와 답변 품질은 별도 검증 대상이다. 정규화 스키마에 문단 경계가 없어 문단 기반 확장은 보류했다.
+
+| 방식 | 예산 | 평균 토큰 | 평균 고유 절 | Verse Recall | Full | 구성 평균/P50/P95 ms |
+|---|---:|---:|---:|---:|---:|---|
+| Top5 | 1024 | 858.86 | 23.79 | .64163 | 13 | 4.31/4.19/5.45 |
+| Parent | 1024 | 963.50 | 27.11 | .69030 | 16 | 7.69/7.37/11.01 |
+| 인접 | 1024 | 979.54 | 27.50 | .67116 | 15 | 10.23/10.17/12.48 |
+| Top5 | 2048 | 872.07 | 24.14 | .64163 | 13 | 2.37/2.35/2.88 |
+| Parent | 2048 | 1691.50 | 46.14 | .74737 | 19 | 7.80/7.76/9.87 |
+| 인접 | 2048 | 1932.07 | 54.25 | .75423 | 19 | 13.65/13.58/17.83 |
+
+문맥 Hit, MRR, Range는 모두 기준과 동일했다. 1024에서는 2문항의 원 검색 청크 일부가 제외됐고 2048에서는 전부 보존됐다. 2048에서 두 방식 모두 q002·q003·q006·q022·q024를 완전 확보했고 Parent는 q005, 인접은 q007도 개선했다. Parent 2048을 dev 비교 후보로 기록한다. 다음은 dev에서 후보 조합 선택 및 고정이다.
+
+결과 data/evaluation/results/context_v3_dev_20261215_094307_582484.json. contexts 하위 search_ms 계열은 문맥 구성 시간만 나타낸다. 테스트 118개 통과(신규 3개 포함, 26.79초).
+
+```powershell
+python -B -m scripts.benchmark_context
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
+```

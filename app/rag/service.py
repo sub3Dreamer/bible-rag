@@ -1,3 +1,4 @@
+from app.rag.context_expansion import format_context
 from app.rag.hybrid_retriever import (
     HybridRetriever,
     DEFAULT_DENSE_BACKEND,
@@ -57,16 +58,7 @@ class BibleRAG:
             }
 
         # 4. LLM에 전달할 컨텍스트 구성
-        context_parts = []
-
-        for index, chunk in enumerate(chunks, start=1):
-            context_parts.append(
-                f"[자료 {index}]\n"
-                f"출처: {chunk['chunk_id']}\n"
-                f"내용: {chunk['text']}"
-            )
-
-        context = "\n\n".join(context_parts)
+        context = format_context(chunks)
 
         # 5. 로컬 LLM 답변 생성
         generation = self.generator.generate(
