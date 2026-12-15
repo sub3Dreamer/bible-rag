@@ -1,0 +1,454 @@
+{
+  "rows": [
+    {
+      "id": "q001",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 50901.67350000002
+    },
+    {
+      "id": "q002",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 3243.152199999713
+    },
+    {
+      "id": "q003",
+      "answerable": true,
+      "source_ids": [
+        "krv:1CO:13:1-5"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.5,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 1304.998400000386
+    },
+    {
+      "id": "q004",
+      "answerable": true,
+      "source_ids": [
+        "krv:ROM:1:16-20"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "elapsed_ms": 1524.7083999997812
+    },
+    {
+      "id": "q005",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 2188.481799999863
+    },
+    {
+      "id": "q006",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 3311.351900000318
+    },
+    {
+      "id": "q007",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 5001.547800000026
+    },
+    {
+      "id": "q008",
+      "answerable": true,
+      "source_ids": [
+        "krv:LUK:20:16-20"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 1280.1080999997794
+    },
+    {
+      "id": "q009",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 4021.3794000001144
+    },
+    {
+      "id": "q010",
+      "answerable": true,
+      "source_ids": [
+        "krv:ROM:8:26-30"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "elapsed_ms": 1759.924299999966
+    },
+    {
+      "id": "q011",
+      "answerable": true,
+      "source_ids": [
+        "krv:1TH:5:16-20"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "elapsed_ms": 1026.2456000000384
+    },
+    {
+      "id": "q012",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 3033.890799999881
+    },
+    {
+      "id": "q013",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 614.303800000016
+    },
+    {
+      "id": "q014",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 1603.4445999998752
+    },
+    {
+      "id": "q015",
+      "answerable": true,
+      "source_ids": [
+        "krv:PHP:4:6-10"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "elapsed_ms": 1388.440300000184
+    },
+    {
+      "id": "q016",
+      "answerable": true,
+      "source_ids": [
+        "krv:ROM:2:1-5"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 2002.5244999997085
+    },
+    {
+      "id": "q017",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 2656.344999999874
+    },
+    {
+      "id": "q018",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 2039.5024000004014
+    },
+    {
+      "id": "q019",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 653.333400000065
+    },
+    {
+      "id": "q020",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 3212.5042999996367
+    },
+    {
+      "id": "q021",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 1645.4099000002316
+    },
+    {
+      "id": "q022",
+      "answerable": true,
+      "source_ids": [
+        "krv:1CO:15:11-15"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 0.5,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 4410.5234999997265
+    },
+    {
+      "id": "q023",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 3136.2795999998525
+    },
+    {
+      "id": "q024",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 1871.936999999889
+    },
+    {
+      "id": "q025",
+      "answerable": false,
+      "source_ids": [],
+      "status": "abstained",
+      "elapsed_ms": 688.8881999998375
+    },
+    {
+      "id": "q026",
+      "answerable": false,
+      "source_ids": [],
+      "status": "abstained",
+      "elapsed_ms": 631.133299999874
+    },
+    {
+      "id": "q027",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 624.8414000001503
+    },
+    {
+      "id": "q028",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 3238.590099999783
+    },
+    {
+      "id": "q029",
+      "answerable": true,
+      "source_ids": [
+        "krv:PSA:119:101-105"
+      ],
+      "status": "accepted",
+      "gold": {
+        "hit": 1,
+        "reciprocal_rank": 1.0,
+        "recall": 1.0,
+        "verse_recall": 1.0,
+        "full_coverage": 1
+      },
+      "elapsed_ms": 1188.3843000000525
+    },
+    {
+      "id": "q030",
+      "answerable": true,
+      "source_ids": [],
+      "status": "abstained",
+      "gold": {
+        "hit": 0,
+        "reciprocal_rank": 0.0,
+        "recall": 0.0,
+        "verse_recall": 0.0,
+        "full_coverage": 0
+      },
+      "elapsed_ms": 1882.6367000001483
+    }
+  ],
+  "summary": {
+    "True": {
+      "abstained": 19,
+      "accepted": 9
+    },
+    "False": {
+      "abstained": 2
+    },
+    "verified_top5": 28,
+    "gold_hits": 7,
+    "gold_full": 5,
+    "avg_ms": 3736.216149999973,
+    "p50_ms": 1877.2868500000186,
+    "p95_ms": 4735.586864999892
+  },
+  "mode": "ollama",
+  "timestamp": "2026-12-15T10:05:51.132563+09:00",
+  "model": "qwen2.5:3b",
+  "python": "3.12.15",
+  "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8",
+  "reference": "chunks_5_0_e5_small_dev_20261214_164203_839362.json",
+  "repeats": 1,
+  "dense": "exact",
+  "candidate_k": 50,
+  "rrf_k": 10,
+  "top_k": 5
+}

@@ -390,3 +390,20 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 ```
 
 test 재현 시 위에 고정한 dev JSON과 기존 실험용 모델·행렬이 필요하다. dev 재실행은 새 결과 파일을 생성한다.
+
+## 2026-12-15 — 7단계 Exact 서비스 통합 및 모의 생성 회귀
+
+app/rag/service.py에서 디버그 출력을 제거하고 app/rag/generator.py에서 빈 답변 및 공백 답변을 거부하도록 수정했다. scripts/benchmark_service.py, tests/test_service_generation.py 추가 및 ROADMAP.md 갱신. 기본 BibleRAG.ask 경로로 Windows Python 3.12.15, CPU E5-small Exact + 정규식 BM25 50/10/5, 기존 v3 SHA256 검증 후 dev 30문항을 1회 실행했다. 실제 검색부터 서비스 검증까지 사용하고 생성 체인 응답은 첫 청크를 그대로 인용하는 합성 JSON으로 대체했다.
+
+- 답변 가능 28문항의 검색 Top5 순서가 기존 기준과 모두 일치했다. 모의 응답은 30건 모두 형식과 인용 검사를 통과했다. 인용한 첫 청크의 Gold 적중은 15/28, 완전 확보는 8/28이다. 모의 실행 평균/P50/P95는 32.56/31.34/39.14ms이며 검증과 평가 코드 시간을 포함한다.
+- 답변 불가 2건에도 첫 청크 인용이 통과했다. 인용 일치만으로 보류 필요성을 판별할 수 없어 실제 생성 거절률과 답변 의미는 별도 평가한다. 이후 승인된 실제 생성 결과는 아래에 기록했다.
+- 결과 data/evaluation/results/service_mock_dev_20261215_100221_664155.json. 테스트 134개 통과(신규 14개 포함, 27.01초).
+
+```powershell
+python -B -m scripts.benchmark_service
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
+```
+
+### 2026-12-15 로컬 Ollama 실측
+
+승인 후 python -B -m scripts.benchmark_service --ollama 실행. 위와 동일한 기본 서비스와 dev 30문항, qwen2.5:3b, temperature 0, JSON, 1회. 결과 data/evaluation/results/service_ollama_dev_20261215_100551_132563.json. 답변 가능 28건의 Top5 순서 일치. 서비스 출처 검증 통과 9건, 보류 19건. 통과 9건 중 Gold 범위 적중 7건, 완전 확보 5건. q008·q016은 출처 청크와 Gold가 겹치지 않았다. 답변 불가 2건 모두 서비스 보류. JSON 및 스키마 오류 0건. 평균/P50/P95 3736.22/1877.29/4735.59ms(첫 호출 포함). 서비스 보류에는 모델 자체 보류와 근거 검증 실패가 합산된다. Gold 평가는 출처 청크 기준이며 답변 의미 및 인용문 자체의 정답 여부는 추가 평가가 필요하다.

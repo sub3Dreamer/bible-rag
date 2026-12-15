@@ -88,7 +88,7 @@ class BibleGenerator:
         if not isinstance(data, dict):
             raise ValueError("LLM 응답이 JSON 객체가 아닙니다.")
 
-        if not isinstance(data.get("answer"), str):
+        if not isinstance(data.get("answer"), str) or not data["answer"].strip():
             raise ValueError("유효한 answer가 없습니다.")
 
         source_ids = data.get("source_ids")
@@ -98,7 +98,7 @@ class BibleGenerator:
 
         if any(type(source_id) is not int for source_id in source_ids):
             raise ValueError(
-                f"source_ids에 정수가 아닌 값이 포함되었습니다: {source_ids}"
+                "source_ids에 정수가 아닌 값이 포함되었습니다."
             )
 
         evidence = data.get("evidence")

@@ -44,10 +44,6 @@ class BibleRAG:
             k=k,
         )
 
-        # print("\n=== DEBUG: Retrieved Chunks ===")
-        # for index, chunk in enumerate(chunks, start=1):
-        #     print(f"{index}. {chunk['chunk_id']}")
-
         # 3. 검색 결과가 없는 경우
         if not chunks:
             return {
@@ -66,24 +62,13 @@ class BibleRAG:
             context=context,
         )
 
-        print("\n=== DEBUG: Generation ===")
-        print(generation)
-
         answer = generation["answer"]
         source_ids = generation["source_ids"]
-
-        # print("\n=== DEBUG: Source IDs ===")
-        # print(source_ids)
-        # print("Source IDs Type:", type(source_ids))
 
         valid_source_ids = self.validate_evidence(
             generation,
             chunks,
         )
-
-        print("\n=== DEBUG: Evidence Validation ===")
-        print(f"LLM 선택 출처: {source_ids}")
-        print(f"검증 통과 출처: {sorted(valid_source_ids)}")
 
         # 6. 검색 결과 기반 출처 구성
         sources = []
