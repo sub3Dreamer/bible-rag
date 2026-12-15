@@ -1,0 +1,373 @@
+{
+  "results": {
+    "qwen2.5:3b": {
+      "summary": {
+        "counts": {
+          "sufficient": 22,
+          "insufficient": 7,
+          "invalid": 1
+        },
+        "gate": {
+          "n": 20,
+          "tp": 12,
+          "tn": 4,
+          "fp": 2,
+          "fn": 2,
+          "agreement": 0.8,
+          "kappa": 0.5238095238095238
+        },
+        "simulated": {
+          "n": 20,
+          "tp": 7,
+          "tn": 5,
+          "fp": 1,
+          "fn": 7,
+          "agreement": 0.6,
+          "kappa": 0.25925925925925924
+        },
+        "blocked_correct_decisions": [
+          "q013",
+          "q017"
+        ],
+        "blocked_excess": [
+          "q019"
+        ],
+        "avg_ms": 369.2054233330661,
+        "p50_ms": 356.293499999083,
+        "p95_ms": 418.35237000068446,
+        "unanswerable": {
+          "insufficient": 2
+        }
+      },
+      "decisions": {
+        "q001": "sufficient",
+        "q002": "sufficient",
+        "q003": "sufficient",
+        "q004": "sufficient",
+        "q005": "sufficient",
+        "q006": "sufficient",
+        "q007": "sufficient",
+        "q008": "sufficient",
+        "q009": "sufficient",
+        "q010": "sufficient",
+        "q011": "sufficient",
+        "q012": "sufficient",
+        "q013": "insufficient",
+        "q014": "sufficient",
+        "q015": "sufficient",
+        "q016": "sufficient",
+        "q017": "insufficient",
+        "q018": "sufficient",
+        "q019": "insufficient",
+        "q020": "sufficient",
+        "q021": "sufficient",
+        "q022": "sufficient",
+        "q023": "invalid",
+        "q024": "sufficient",
+        "q025": "insufficient",
+        "q026": "insufficient",
+        "q027": "insufficient",
+        "q028": "sufficient",
+        "q029": "sufficient",
+        "q030": "insufficient"
+      },
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    "qwen2.5:7b": {
+      "summary": {
+        "counts": {
+          "sufficient": 21,
+          "insufficient": 9
+        },
+        "gate": {
+          "n": 20,
+          "tp": 12,
+          "tn": 6,
+          "fp": 0,
+          "fn": 2,
+          "agreement": 0.9,
+          "kappa": 0.782608695652174
+        },
+        "simulated": {
+          "n": 20,
+          "tp": 8,
+          "tn": 6,
+          "fp": 0,
+          "fn": 6,
+          "agreement": 0.7,
+          "kappa": 0.4444444444444444
+        },
+        "blocked_correct_decisions": [
+          "q017"
+        ],
+        "blocked_excess": [
+          "q008",
+          "q019"
+        ],
+        "avg_ms": 695.4676600003344,
+        "p50_ms": 698.3604000015475,
+        "p95_ms": 806.6046600020854,
+        "unanswerable": {
+          "insufficient": 2
+        }
+      },
+      "decisions": {
+        "q001": "sufficient",
+        "q002": "sufficient",
+        "q003": "sufficient",
+        "q004": "sufficient",
+        "q005": "sufficient",
+        "q006": "sufficient",
+        "q007": "sufficient",
+        "q008": "insufficient",
+        "q009": "sufficient",
+        "q010": "sufficient",
+        "q011": "sufficient",
+        "q012": "sufficient",
+        "q013": "sufficient",
+        "q014": "sufficient",
+        "q015": "sufficient",
+        "q016": "sufficient",
+        "q017": "insufficient",
+        "q018": "insufficient",
+        "q019": "insufficient",
+        "q020": "sufficient",
+        "q021": "insufficient",
+        "q022": "sufficient",
+        "q023": "insufficient",
+        "q024": "sufficient",
+        "q025": "insufficient",
+        "q026": "insufficient",
+        "q027": "insufficient",
+        "q028": "sufficient",
+        "q029": "sufficient",
+        "q030": "sufficient"
+      },
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    }
+  },
+  "retrieval_ids": {
+    "q001": [
+      "krv:GEN:2:1-5",
+      "krv:GEN:1:1-5",
+      "krv:REV:10:6-10",
+      "krv:JER:10:11-15",
+      "krv:PSA:134:1-3"
+    ],
+    "q002": [
+      "krv:JAS:2:21-25",
+      "krv:1TI:2:11-15",
+      "krv:JAS:2:16-20",
+      "krv:1TI:4:11-15",
+      "krv:GAL:3:6-10"
+    ],
+    "q003": [
+      "krv:1CO:13:1-5",
+      "krv:1JN:4:6-10",
+      "krv:ROM:13:6-10",
+      "krv:1CO:4:21-21",
+      "krv:JAS:5:6-10"
+    ],
+    "q004": [
+      "krv:ROM:1:16-20",
+      "krv:PRO:10:21-25",
+      "krv:PRO:11:6-10",
+      "krv:HAB:2:1-5",
+      "krv:PRO:10:16-20"
+    ],
+    "q005": [
+      "krv:EZK:34:6-10",
+      "krv:PSA:119:46-50",
+      "krv:EXO:33:16-20",
+      "krv:2SA:22:31-35",
+      "krv:PSA:23:1-5"
+    ],
+    "q006": [
+      "krv:GEN:32:1-5",
+      "krv:GEN:33:1-5",
+      "krv:GEN:27:21-25",
+      "krv:GEN:25:31-34",
+      "krv:GEN:32:11-15"
+    ],
+    "q007": [
+      "krv:MAT:14:26-30",
+      "krv:MAT:14:21-25",
+      "krv:ACT:25:16-20",
+      "krv:LUK:8:21-25",
+      "krv:GEN:24:16-20"
+    ],
+    "q008": [
+      "krv:RUT:2:1-5",
+      "krv:LUK:8:11-15",
+      "krv:EST:2:11-15",
+      "krv:LUK:20:16-20",
+      "krv:REV:21:21-25"
+    ],
+    "q009": [
+      "krv:GAL:5:21-25",
+      "krv:EPH:5:6-10",
+      "krv:COL:1:6-10",
+      "krv:EPH:5:16-20",
+      "krv:EPH:4:1-5"
+    ],
+    "q010": [
+      "krv:ROM:8:26-30",
+      "krv:ROM:13:1-5",
+      "krv:ECC:3:11-15",
+      "krv:ROM:2:6-10",
+      "krv:1CO:6:16-20"
+    ],
+    "q011": [
+      "krv:1TH:5:16-20",
+      "krv:ROM:12:11-15",
+      "krv:JHN:6:71-71",
+      "krv:ISA:62:6-10",
+      "krv:1KI:2:6-10"
+    ],
+    "q012": [
+      "krv:PHP:4:11-15",
+      "krv:1CO:4:16-20",
+      "krv:2CO:6:6-10",
+      "krv:1CO:4:1-5",
+      "krv:2CO:13:6-10"
+    ],
+    "q013": [
+      "krv:EXO:20:21-25",
+      "krv:LEV:16:11-15",
+      "krv:EXO:12:21-25",
+      "krv:LEV:4:16-20",
+      "krv:EXO:20:11-15"
+    ],
+    "q014": [
+      "krv:JHN:3:16-20",
+      "krv:EZK:45:1-5",
+      "krv:LUK:3:16-20",
+      "krv:LEV:4:16-20",
+      "krv:JHN:16:16-20"
+    ],
+    "q015": [
+      "krv:2CH:25:6-10",
+      "krv:ECC:2:1-5",
+      "krv:PHP:4:6-10",
+      "krv:2KI:20:1-5",
+      "krv:PSA:50:11-15"
+    ],
+    "q016": [
+      "krv:ECC:8:11-15",
+      "krv:PSA:104:11-15",
+      "krv:MAT:6:11-15",
+      "krv:TIT:1:1-5",
+      "krv:ROM:2:1-5"
+    ],
+    "q017": [
+      "krv:ECC:9:16-18",
+      "krv:ECC:1:16-18",
+      "krv:ECC:2:11-15",
+      "krv:ECC:8:16-17",
+      "krv:ECC:2:1-5"
+    ],
+    "q018": [
+      "krv:2SA:5:6-10",
+      "krv:1CH:14:11-15",
+      "krv:1CH:18:6-10",
+      "krv:1SA:21:6-10",
+      "krv:ACT:25:16-20"
+    ],
+    "q019": [
+      "krv:ACT:8:6-10",
+      "krv:LUK:9:51-55",
+      "krv:ACT:15:11-15",
+      "krv:ACT:8:21-25",
+      "krv:2KI:17:26-30"
+    ],
+    "q020": [
+      "krv:MAT:13:16-20",
+      "krv:1CO:15:36-40",
+      "krv:MAT:13:36-40",
+      "krv:MRK:4:11-15",
+      "krv:AMO:9:11-15"
+    ],
+    "q021": [
+      "krv:COL:1:6-10",
+      "krv:ACT:15:11-15",
+      "krv:ROM:14:16-20",
+      "krv:PRO:1:31-33",
+      "krv:2CO:6:1-5"
+    ],
+    "q022": [
+      "krv:1CO:15:11-15",
+      "krv:JAS:2:26-26",
+      "krv:ROM:10:16-20",
+      "krv:2TH:3:1-5",
+      "krv:MAT:22:21-25"
+    ],
+    "q023": [
+      "krv:GEN:2:1-5",
+      "krv:GEN:1:1-5",
+      "krv:EXO:12:1-5",
+      "krv:1CH:26:1-5",
+      "krv:GEN:1:21-25"
+    ],
+    "q024": [
+      "krv:JHN:15:11-15",
+      "krv:LUK:9:46-50",
+      "krv:MAT:22:36-40",
+      "krv:MIC:7:1-5",
+      "krv:MRK:7:6-10"
+    ],
+    "q025": [
+      "krv:EZK:14:11-15",
+      "krv:NUM:4:26-30",
+      "krv:HOS:4:11-15",
+      "krv:JHN:5:36-40",
+      "krv:JER:25:6-10"
+    ],
+    "q026": [
+      "krv:ACT:20:16-20",
+      "krv:ACT:18:1-5",
+      "krv:ACT:14:11-15",
+      "krv:ACT:25:21-25",
+      "krv:ACT:21:36-40"
+    ],
+    "q027": [
+      "krv:EXO:24:6-10",
+      "krv:2KI:18:6-10",
+      "krv:JOS:13:21-25",
+      "krv:JOS:12:6-10",
+      "krv:NUM:3:46-50"
+    ],
+    "q028": [
+      "krv:JAS:2:1-5",
+      "krv:ROM:2:11-15",
+      "krv:JHN:7:21-25",
+      "krv:ROM:2:1-5",
+      "krv:DEU:16:16-20"
+    ],
+    "q029": [
+      "krv:PSA:119:101-105",
+      "krv:JHN:1:1-5",
+      "krv:PSA:18:26-30",
+      "krv:ZEC:5:1-5",
+      "krv:PSA:119:46-50"
+    ],
+    "q030": [
+      "krv:ROM:12:1-5",
+      "krv:LEV:16:11-15",
+      "krv:TIT:2:11-15",
+      "krv:EZK:45:1-5",
+      "krv:EPH:2:11-15"
+    ]
+  },
+  "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8",
+  "timestamp": "2026-12-15T15:12:22.338561+09:00",
+  "python": "3.12.15",
+  "split": "dev",
+  "reference": "generators_dev_20261215_112328_114817.combined.json",
+  "repeats": 1,
+  "temperature": 0,
+  "top_k": 5,
+  "candidate_k": 50,
+  "rrf_k": 10,
+  "prompt_sha256": "fd9cd8291f90f3dcac90549d15ff0be92df315f63a5d3e6149753a9b91d13d01",
+  "ollama": "0.40.22"
+}

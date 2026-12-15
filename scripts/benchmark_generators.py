@@ -131,16 +131,13 @@ def summarize(rows):
     )
 
 
-def run(compare_selection=False, quality=False, *, review_session=None):
-    if review_session is not None and not quality:
-        raise ValueError("Review requires quality grading")
+def prepare_dev():
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                       HF_HUB_DISABLE_TELEMETRY="1", ANONYMIZED_TELEMETRY="False",
                       LANGCHAIN_TRACING_V2="false", LANGSMITH_TRACING="false",
                       LANGCHAIN_TRACING="false", NO_PROXY="127.0.0.1,localhost",
                       no_proxy="127.0.0.1,localhost")
     from app.rag.service import BibleRAG
-    from app.rag.generator import BibleGenerator
 
     if hashlib.sha256(DATASET.read_bytes()).hexdigest() != BASE_HASH:
         raise ValueError("Dataset changed")
@@ -155,6 +152,14 @@ def run(compare_selection=False, quality=False, *, review_session=None):
     ids = {q["id"]: [p["chunk_id"] for p in chunks] for q, chunks in cached}
     if any(ids[i] != ranked for i, ranked in expected.items()):
         raise ValueError("Top5 mismatch")
+    return rag, cached, ids
+
+
+def run(compare_selection=False, quality=False, *, review_session=None):
+    if review_session is not None and not quality:
+        raise ValueError("Review requires quality grading")
+    rag, cached, ids = prepare_dev()
+    from app.rag.generator import BibleGenerator
 
     results = {}
     pending = [] if quality else None

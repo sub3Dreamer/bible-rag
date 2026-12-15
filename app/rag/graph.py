@@ -7,6 +7,7 @@ from langsmith import tracing_context
 from app.rag.hybrid_retriever import DEFAULT_TOP_K
 from app.rag.query_router import QueryRouter, SearchPlan
 from app.rag.service import BibleRAG
+from app.rag.sufficiency import Decision, assess
 
 
 class Request(TypedDict):
@@ -22,13 +23,14 @@ class Result(TypedDict):
 class State(Request, total=False):
     plan: SearchPlan
     route: str
+    decision: Decision
     chunks: list[dict]
     generation: dict
     response: dict
 
 
 class BibleRAGGraph:
-    def __init__(self, service: BibleRAG, *, routing: bool = False):
+    def __init__(self, service: BibleRAG, *, routing: bool = False, check_evidence: bool = False):
         self.service = service
         self.router = None
         if routing:
@@ -44,8 +46,12 @@ class BibleRAGGraph:
             graph.add_edge("classify", "retrieve")
         else:
             graph.add_edge(START, "retrieve")
+        if check_evidence:
+            graph.add_node("assess", self._assess)
+            graph.add_conditional_edges("assess", lambda state: state["decision"] == "sufficient",
+                                        {True: "generate", False: END})
         graph.add_conditional_edges("retrieve", lambda state: bool(state["chunks"]),
-                                    {True: "generate", False: END})
+                                    {True: "assess" if check_evidence else "generate", False: END})
         graph.add_edge("generate", "verify")
         graph.add_edge("verify", END)
         self._graph = graph.compile()
@@ -62,6 +68,13 @@ class BibleRAGGraph:
         if not chunks:
             return {"route": route, "chunks": [], "response": self.service.answer_from_chunks(state["question"], [])}
         return {"route": route, "chunks": chunks}
+
+    def _assess(self, state: State) -> dict:
+        question, chunks = state["question"], state["chunks"]
+        decision = assess(self.service.generator.llm, question, chunks)
+        if decision == "sufficient":
+            return {"decision": decision}
+        return {"decision": decision, "response": self.service.abstain(question, chunks)}
 
     def _generate(self, state: State) -> dict:
         return {"generation": self.service.generate_answer(state["question"], state["chunks"])}

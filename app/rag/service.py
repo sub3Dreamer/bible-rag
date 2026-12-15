@@ -104,8 +104,7 @@ class BibleRAG:
             })
 
         if not sources or set(source_ids) != valid_source_ids:
-            answer = "제공된 자료에서 답을 확인할 수 없습니다."
-            sources = []
+            return self.abstain(question, chunks)
 
         # 7. 구조화된 결과 반환
         return {
@@ -114,6 +113,11 @@ class BibleRAG:
             "sources": sources,
             "retrieved_chunks": chunks,
         }
+
+    @staticmethod
+    def abstain(question: str, chunks: list[dict]) -> dict:
+        return dict(question=question, answer="제공된 자료에서 답을 확인할 수 없습니다.",
+                    sources=[], retrieved_chunks=chunks)
 
     @staticmethod
     def normalize_text(text: str) -> str:
