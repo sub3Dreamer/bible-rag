@@ -9,12 +9,16 @@ class InvalidGeneration(ValueError):
 
 
 class BibleGenerator:
-    def __init__(self, model_name: str = "qwen2.5:3b"):
+    def __init__(self, model_name: str = "qwen2.5:3b", *, http_timeout: float | None = None):
+        client_options = {} if http_timeout is None else {
+            "client_kwargs": {"timeout": http_timeout, "trust_env": False},
+        }
         self.llm = ChatOllama(
             model=model_name,
             temperature=0,
             base_url="http://127.0.0.1:11434",
             format="json",
+            **client_options,
         )
 
         self.prompt = ChatPromptTemplate.from_messages([

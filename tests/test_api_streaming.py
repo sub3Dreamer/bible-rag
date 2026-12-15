@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api.main import create_app
+from app.api.runtime import LocalRuntime
 from app.api.schemas import Query
 from app.api.streaming import answer_events
 from app.rag.generator import InvalidGeneration
@@ -91,10 +92,14 @@ def test_invalid_before_stream(client, service):
 
 def test_progress_precedes_work_and_can_stop(service):
     async def exercise():
-        stream = answer_events(service, Query(**QUERY))
-        assert "searching" in await anext(stream)
-        service.retriever.search.assert_not_called()
-        assert "generating" in await anext(stream)
-        await stream.aclose()
-        service.generator.generate.assert_not_called()
+        runtime = LocalRuntime()
+        try:
+            stream = answer_events(service, Query(**QUERY), runtime)
+            assert "searching" in await anext(stream)
+            service.retriever.search.assert_not_called()
+            assert "generating" in await anext(stream)
+            await stream.aclose()
+            service.generator.generate.assert_not_called()
+        finally:
+            runtime.close()
     asyncio.run(exercise())

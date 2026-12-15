@@ -31,6 +31,8 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/v1/ask -ContentType 'a
 | 422 | invalid_request | 입력 검증 실패 |
 | 502 | invalid_generation | 생성 결과 형식 오류 |
 | 503 | backend_unavailable | 백엔드 연결 또는 모델 서비스 오류 |
+| 503 | backend_busy | 다른 요청이 로컬 백엔드를 사용 중 |
+| 504 | request_timeout | 요청 처리 시간 30초 초과 |
 | 500 | internal_error | 내부 처리 오류 |
 
 ## 진행 상황 스트리밍
@@ -49,9 +51,17 @@ $body | curl.exe --no-buffer -H "Content-Type: application/json" --data-binary "
 |---|---|---|
 | progress | stage 값 searching, generating, verifying | 해당 단계가 시작됨을 표시한다. |
 | result | /v1/ask와 동일한 JSON | 이 시점에만 답변과 출처를 표시한다. |
-| error | code 값 invalid_generation, backend_unavailable, internal_error | 오류로 종료한다. |
+| error | 위 표의 공개 오류 코드 | 오류로 종료한다. |
 
 검색 결과가 없으면 searching 다음에 no_results 결과가 온다. 검증 실패는 abstained 결과로 처리한다. 입력 오류는 스트림이 시작되기 전 HTTP 422 JSON으로 반환한다. 스트림이 시작된 뒤에는 HTTP 200이 유지되므로 result 또는 error를 확인해야 한다. 둘 다 없이 연결이 끊기면 미완료로 처리한다. 자동 재연결이나 중단 지점 재개는 지원하지 않는다.
+
+## 동시 요청과 검색 캐시
+
+프로세스당 백엔드 작업을 한 번에 하나만 실행한다. 대기열에 쌓지 않고 슬롯이 사용 중이면 backend_busy를 반환한다. SSE에서는 검색·생성·검증 각 단계가 슬롯을 사용할 때 이를 확인한다. 클라이언트는 잠시 기다렸다 새 요청을 보낼 수 있다.
+
+기본 처리 제한은 30초이며 SSE는 모든 단계가 같은 시간 예산을 공유한다. 이 시간이 지나면 JSON은 504, SSE는 request_timeout 이벤트를 반환한다. 이미 실행 중인 동기 작업의 슬롯은 작업이 끝나야 해제된다. API의 Ollama 연결에는 별도로 HTTP 클라이언트 단계별 30초 타임아웃을 적용한다.
+
+/v1/search와 SSE 검색 단계는 정규화한 질문·번역·k별로 검색 결과를 프로세스 메모리에 최대 64개 저장한다. 저장한 결과는 60초 동안 재사용할 수 있다. 성공한 빈 검색 결과도 저장하며 캐시가 가득 차면 가장 오래 전에 사용한 항목을 제거한다. 일반 /v1/ask는 매번 기존 질의 경로로 검색한다. HTTP 응답에는 Cache-Control: no-store를 적용한다.
 
 ## 검증
 

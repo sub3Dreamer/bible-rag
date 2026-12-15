@@ -9,6 +9,7 @@ from langsmith import tracing_context
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.schemas import Answer, Error, Query, SearchResult
+from app.api.runtime import LocalRuntime
 from app.api.streaming import answer_events, error_info, public_answer
 
 
@@ -18,24 +19,28 @@ def local_service():
                       LANGCHAIN_TRACING_V2="false", LANGSMITH_TRACING="false",
                       LANGCHAIN_TRACING="false", NO_PROXY="127.0.0.1,localhost",
                       no_proxy="127.0.0.1,localhost")
+    from app.rag.generator import BibleGenerator
     from app.rag.service import BibleRAG
-    return BibleRAG()
+    return BibleRAG(generator=BibleGenerator(http_timeout=30.0))
 
 
-def create_app(factory=local_service):
+def create_app(factory=local_service, *, runtime_factory=LocalRuntime):
     @asynccontextmanager
     async def lifespan(api):
         try:
             api.state.service = factory()
         except Exception:
             raise RuntimeError("RAG initialization failed") from None
+        api.state.runtime = runtime_factory()
         try:
             yield
         finally:
+            api.state.runtime.close()
+            del api.state.runtime
             del api.state.service
 
     api = FastAPI(title="Bible RAG", lifespan=lifespan, docs_url=None, redoc_url=None,
-                  responses={status: {"model": Error} for status in (422, 500, 502, 503)})
+                  responses={status: {"model": Error} for status in (422, 500, 502, 503, 504)})
     api.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
     @api.exception_handler(RequestValidationError)
@@ -54,18 +59,22 @@ def create_app(factory=local_service):
         return response
 
     @api.post("/v1/search")
-    def search(query: Query, request: Request) -> SearchResult:
-        chunks = request.app.state.service.retriever.search(**query.model_dump())
+    async def search(query: Query, request: Request) -> SearchResult:
+        state = request.app.state
+        chunks = await state.runtime.search(state.service, query, state.runtime.deadline())
         return SearchResult(results=chunks)
 
     @api.post("/v1/ask")
-    def ask(query: Query, request: Request) -> Answer:
-        return public_answer(request.app.state.service.ask(**query.model_dump()))
+    async def ask(query: Query, request: Request) -> Answer:
+        state = request.app.state
+        result = await state.runtime.run(state.runtime.deadline(), state.service.ask, **query.model_dump())
+        return public_answer(result)
 
     @api.post("/v1/ask/stream", response_class=StreamingResponse,
               responses={200: {"content": {"text/event-stream": {"schema": {"type": "string"}}}}})
     async def stream(query: Query, request: Request):
-        return StreamingResponse(answer_events(request.app.state.service, query),
+        state = request.app.state
+        return StreamingResponse(answer_events(state.service, query, state.runtime),
                                  media_type="text/event-stream",
                                  headers={"X-Accel-Buffering": "no"})
 

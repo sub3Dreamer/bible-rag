@@ -16,13 +16,14 @@ class BibleRAG:
         dense_backend: str = DEFAULT_DENSE_BACKEND,
         candidate_k: int = DEFAULT_CANDIDATE_K,
         rrf_k: int = DEFAULT_RRF_K,
+        generator: BibleGenerator | None = None,
     ):
         self.retriever = HybridRetriever(
             dense_backend=dense_backend,
             candidate_k=candidate_k,
             rrf_k=rrf_k,
         )
-        self.generator = BibleGenerator()
+        self.generator = generator if generator is not None else BibleGenerator()
 
     def ask(
         self,
