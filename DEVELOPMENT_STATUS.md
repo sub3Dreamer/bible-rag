@@ -365,3 +365,28 @@ Windows Python 3.12.15 CPU E5-small, KRV 5절, 정규식 BM25 + Exact 50/10/5, v
 python -B -m scripts.benchmark_context
 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
 ```
+
+## 2026-12-15 — dev 전략 선정 및 고정된 test 평가
+
+scripts/benchmark_strategies.py, tests/test_benchmark_strategies.py 추가 및 ROADMAP.md 갱신. Windows Python 3.12.15 CPU E5-small 5절 Exact, BM25, 후보 50, RRF 10, Top5. 기존 v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 검색기별 워밍업 1회, 독립 검색 3회, 동일 Top5로 문맥별 1회 구성. dev 28개, test 17개를 평가하고 unanswerable은 각각 2개, 3개 제외했다.
+
+정규식/한글 bigram, 태그, 라우팅, mMARCO CPU 재정렬 10/20개를 조합한 검색 경로 10개에 Top5 및 Parent 두 문맥을 적용했다. dev에서 검색 Hit, 문맥 Full, 검색 MRR, 문맥 Verse, 검색과 구성 평균 시간 합 순으로 선정했다. 라우팅은 장절 SQLite, 따옴표 인용 bigram BM25, 나머지는 bigram Hybrid 상위 10개 재정렬이다. Parent는 장별 5절 청크 쌍, E5 기준 2048토큰이다. 태그 추가 조합과 Hit 및 문맥 Full이 같고 MRR이 .8464 대 .8226으로 높았다.
+
+data/evaluation/results/strategies_v3_dev_20261215_095239_090662.json의 SHA256 396d65e55b5a43231185aaa889d6c8fb888359ee935ace7035243eaf01d1910d를 test 실행 전에 고정했다. test는 기준과 선정 조합만 실행했다. 결과는 data/evaluation/results/strategies_v3_test_20261215_095342_319765.json이다. test 결과는 튜닝에 사용하지 않는다.
+
+| split 및 전략 | Hit@5 | MRR | Range | Verse | Full@5 | 검색 평균/P50/P95 ms | 문맥 Verse | 문맥 Full | 구성 평균 ms |
+|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| dev 기준 | 22/28 | .6107 | .7679 | .6416 | 13/28 | 31.96/30.66/40.26 | .6416 | 13/28 | 4.07 |
+| dev 선정 | 25/28 | .8464 | .8929 | .7601 | 16/28 | 266.48/284.70/350.97 | .8426 | 22/28 | 8.66 |
+| test 기준 | 13/17 | .5608 | .7647 | .6576 | 9/17 | 33.65/33.08/40.80 | .6576 | 9/17 | 3.47 |
+| test 선정 | 16/17 | .8500 | .9118 | .7513 | 9/17 | 261.79/293.85/336.47 | .8620 | 12/17 | 12.84 |
+
+test에서 선정 문맥 평균 1455.82토큰, 기준 852토큰. Top5 누락 없이 구성했다. 미적중 q037. 검색 평균 약 7.8배, 소표본과 E5 대리 예산을 고려해 서비스 기본값 변경은 별도 승인 대상으로 둔다. 기존 서비스의 생성 회귀와 인용 검증은 7단계에서 진행한다. 회귀 테스트 120개 통과(신규 2개 포함, 26.22초).
+
+```powershell
+python -B -m scripts.benchmark_strategies
+python -B -m scripts.benchmark_strategies --split test
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
+```
+
+test 재현 시 위에 고정한 dev JSON과 기존 실험용 모델·행렬이 필요하다. dev 재실행은 새 결과 파일을 생성한다.
