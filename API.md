@@ -11,7 +11,7 @@ python -m app.api.main
 
 ## 요청
 
-두 엔드포인트 모두 JSON 본문을 받는다. question은 양끝 공백을 제거한 뒤 1~1000자, translation_id는 krv, k는 정수 1~20이다. 기본값은 krv와 5다. 추가 필드는 거부한다. 서버는 대화 이력과 세션을 저장하지 않으며 이전 요청을 참조하지 않는다.
+세 엔드포인트 모두 JSON 본문을 받는다. question은 양끝 공백을 제거한 뒤 1~1000자, translation_id는 krv, k는 정수 1~20이다. 기본값은 krv와 5다. 추가 필드는 거부한다. 서버는 대화 이력과 세션을 저장하지 않으며 이전 요청을 참조하지 않는다.
 
 ```powershell
 $body = @{ question = '요한복음 3장 16절을 설명해 주세요'; k = 5 } | ConvertTo-Json
@@ -32,6 +32,26 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/v1/ask -ContentType 'a
 | 502 | invalid_generation | 생성 결과 형식 오류 |
 | 503 | backend_unavailable | 백엔드 연결 또는 모델 서비스 오류 |
 | 500 | internal_error | 내부 처리 오류 |
+
+## 진행 상황 스트리밍
+
+POST /v1/ask/stream에 동일한 JSON을 보내면 text/event-stream(SSE)으로 진행 상황을 받는다. 기본 서버를 실행하고 PowerShell에서 다음 명령으로 확인할 수 있다.
+
+```powershell
+$body = @{ question = '요한복음 3장 16절을 설명해 주세요' } | ConvertTo-Json -Compress
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$body | curl.exe --no-buffer -H "Content-Type: application/json" --data-binary "@-" http://127.0.0.1:8000/v1/ask/stream
+```
+
+브라우저에서는 POST 본문을 지원하는 fetch로 호출한다. UTF-8을 연속 디코딩하고 빈 줄로 이벤트를 구분한다. 네트워크 청크와 이벤트 경계는 다를 수 있다.
+
+| event | data | 처리 |
+|---|---|---|
+| progress | stage 값 searching, generating, verifying | 해당 단계가 시작됨을 표시한다. |
+| result | /v1/ask와 동일한 JSON | 이 시점에만 답변과 출처를 표시한다. |
+| error | code 값 invalid_generation, backend_unavailable, internal_error | 오류로 종료한다. |
+
+검색 결과가 없으면 searching 다음에 no_results 결과가 온다. 검증 실패는 abstained 결과로 처리한다. 입력 오류는 스트림이 시작되기 전 HTTP 422 JSON으로 반환한다. 스트림이 시작된 뒤에는 HTTP 200이 유지되므로 result 또는 error를 확인해야 한다. 둘 다 없이 연결이 끊기면 미완료로 처리한다. 자동 재연결이나 중단 지점 재개는 지원하지 않는다.
 
 ## 검증
 

@@ -87,4 +87,6 @@ def test_unknown_source_fails_closed(pair):
 def test_host_and_schema(pair):
     client, _ = pair
     assert client.get("/openapi.json", headers={"host": "other.invalid"}).status_code == 400
-    assert set(client.get("/openapi.json").json()["paths"]) == {"/v1/search", "/v1/ask"}
+    paths = client.get("/openapi.json").json()["paths"]
+    assert set(paths) == {"/v1/search", "/v1/ask", "/v1/ask/stream"}
+    assert "text/event-stream" in paths["/v1/ask/stream"]["post"]["responses"]["200"]["content"]

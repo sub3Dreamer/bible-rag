@@ -1,18 +1,15 @@
 """Run from the project root with python -m app.api.main."""
 from contextlib import asynccontextmanager
-from json import JSONDecodeError
 import os
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
-from httpx import RequestError
+from fastapi.responses import JSONResponse, StreamingResponse
 from langsmith import tracing_context
-from ollama import ResponseError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.schemas import Answer, Error, Query, SearchResult
-from app.rag.generator import InvalidGeneration
+from app.api.streaming import answer_events, error_info, public_answer
 
 
 def local_service():
@@ -50,12 +47,9 @@ def create_app(factory=local_service):
         try:
             with tracing_context(enabled=False, parent=False):
                 response = await call_next(request)
-        except (InvalidGeneration, JSONDecodeError):
-            response = JSONResponse({"code": "invalid_generation"}, status_code=502)
-        except (ConnectionError, TimeoutError, RequestError, ResponseError):
-            response = JSONResponse({"code": "backend_unavailable"}, status_code=503)
-        except Exception:
-            response = JSONResponse({"code": "internal_error"}, status_code=500)
+        except Exception as exc:
+            status, code = error_info(exc)
+            response = JSONResponse({"code": code}, status_code=status)
         response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -66,13 +60,14 @@ def create_app(factory=local_service):
 
     @api.post("/v1/ask")
     def ask(query: Query, request: Request) -> Answer:
-        result = request.app.state.service.ask(**query.model_dump())
-        chunks = {c["chunk_id"]: c for c in result["retrieved_chunks"]}
-        if not result["sources"]:
-            return Answer(status="abstained" if chunks else "no_results",
-                          answer=result["answer"], sources=[])
-        cited = [chunks[s["chunk_id"]] for s in result["sources"]]
-        return Answer(status="answered", answer=result["answer"], sources=cited)
+        return public_answer(request.app.state.service.ask(**query.model_dump()))
+
+    @api.post("/v1/ask/stream", response_class=StreamingResponse,
+              responses={200: {"content": {"text/event-stream": {"schema": {"type": "string"}}}}})
+    async def stream(query: Query, request: Request):
+        return StreamingResponse(answer_events(request.app.state.service, query),
+                                 media_type="text/event-stream",
+                                 headers={"X-Accel-Buffering": "no"})
 
     return api
 
