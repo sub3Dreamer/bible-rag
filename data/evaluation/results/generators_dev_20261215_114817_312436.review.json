@@ -1,0 +1,231 @@
+{
+  "header": {
+    "source": "generators_dev_20261215_114817_312436.json",
+    "sha256": "c762b19025b52b83fa9a5acf38cd4836fc2f1162707d52f8c94338264bf50916",
+    "rubric": 1,
+    "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8",
+    "seed": 42,
+    "parent": "generators_dev_20261215_112328_482959.review.jsonl",
+    "parent_sha256": "d022f2d895c7389c314c8e7b0cf5e8d9dbc302cecf6f735e23571bdebe24052a",
+    "remaining": [
+      [
+        "qwen2.5:7b/extractive",
+        "q014"
+      ],
+      [
+        "qwen2.5:3b/extractive",
+        "q011"
+      ],
+      [
+        "qwen2.5:7b",
+        "q018"
+      ],
+      [
+        "qwen2.5:7b/extractive",
+        "q013"
+      ],
+      [
+        "qwen2.5:7b",
+        "q005"
+      ],
+      [
+        "qwen2.5:3b",
+        "q012"
+      ],
+      [
+        "qwen2.5:7b",
+        "q017"
+      ],
+      [
+        "qwen2.5:3b",
+        "q016"
+      ],
+      [
+        "qwen2.5:7b/extractive",
+        "q008"
+      ],
+      [
+        "qwen2.5:3b/extractive",
+        "q015"
+      ],
+      [
+        "qwen2.5:3b/extractive",
+        "q019"
+      ],
+      [
+        "qwen2.5:3b",
+        "q001"
+      ],
+      [
+        "qwen2.5:3b",
+        "q027"
+      ]
+    ]
+  },
+  "metrics": {
+    "qwen2.5:3b": {
+      "cases": 4,
+      "reviewed": 4,
+      "changed_status": 0,
+      "decision": {
+        "n": 4,
+        "tp": 1,
+        "tn": 1,
+        "fp": 0,
+        "fn": 2,
+        "agreement": 0.5,
+        "kappa": 0.2
+      },
+      "relevant": {
+        "n": 1,
+        "tp": 1,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "supported": {
+        "n": 1,
+        "tp": 1,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "complete": {
+        "n": 1,
+        "tp": 1,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      }
+    },
+    "qwen2.5:3b/extractive": {
+      "cases": 3,
+      "reviewed": 3,
+      "changed_status": 0,
+      "decision": {
+        "n": 3,
+        "tp": 2,
+        "tn": 0,
+        "fp": 1,
+        "fn": 0,
+        "agreement": 0.6666666666666666,
+        "kappa": 0.0
+      },
+      "relevant": {
+        "n": 3,
+        "tp": 2,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "supported": {
+        "n": 3,
+        "tp": 0,
+        "tn": 1,
+        "fp": 0,
+        "fn": 2,
+        "agreement": 0.3333333333333333,
+        "kappa": 0.0
+      },
+      "complete": {
+        "n": 3,
+        "tp": 2,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "qwen2.5:7b": {
+      "cases": 3,
+      "reviewed": 3,
+      "changed_status": 0,
+      "decision": {
+        "n": 3,
+        "tp": 2,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "relevant": {
+        "n": 2,
+        "tp": 2,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "supported": {
+        "n": 2,
+        "tp": 2,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "complete": {
+        "n": 2,
+        "tp": 2,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      }
+    },
+    "qwen2.5:7b/extractive": {
+      "cases": 3,
+      "reviewed": 3,
+      "changed_status": 0,
+      "decision": {
+        "n": 3,
+        "tp": 2,
+        "tn": 0,
+        "fp": 1,
+        "fn": 0,
+        "agreement": 0.6666666666666666,
+        "kappa": 0.0
+      },
+      "relevant": {
+        "n": 3,
+        "tp": 1,
+        "tn": 0,
+        "fp": 1,
+        "fn": 1,
+        "agreement": 0.3333333333333333,
+        "kappa": -0.5
+      },
+      "supported": {
+        "n": 3,
+        "tp": 1,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "agreement": 0.6666666666666666,
+        "kappa": 0.4
+      },
+      "complete": {
+        "n": 3,
+        "tp": 2,
+        "tn": 0,
+        "fp": 0,
+        "fn": 1,
+        "agreement": 0.6666666666666666,
+        "kappa": 0.0
+      }
+    }
+  }
+}

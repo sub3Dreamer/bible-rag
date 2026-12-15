@@ -1,0 +1,6 @@
+{"source": "generators_dev_20261215_105104_643287.json", "sha256": "ebfa692b4b8f18ac3ca2ef59602cef142292b18079b08455a150e1081e1dca68", "rubric": 1, "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8", "seed": 42}
+{"condition": "qwen2.5:3b", "id": "q010", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}
+{"condition": "qwen2.5:7b", "id": "q025", "label": {"should_answer": false}}
+{"condition": "qwen2.5:7b/extractive", "id": "q006", "label": {"should_answer": true}}
+{"condition": "qwen2.5:7b/extractive", "id": "q025", "label": {"should_answer": false}}
+{"condition": "qwen2.5:7b/extractive", "id": "q003", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}

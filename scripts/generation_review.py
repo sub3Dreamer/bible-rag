@@ -127,7 +127,9 @@ def choose(text):
             return {"y": True, "n": False, "s": None}[value]
 
 
-def replay(path, cohort):
+def read_review(path, cohort, ancestors=()):
+    if path in ancestors:
+        raise ValueError("Review cycle")
     if not re.fullmatch(r"generators_dev_\d{8}_\d{6}_\d{6}\.review\.jsonl", path):
         raise ValueError("Invalid review name")
     with (RESULTS / path).open(encoding="utf8") as stream:
@@ -141,6 +143,21 @@ def replay(path, cohort):
         if report["dataset_sha256"] != BASE_HASH:
             raise ValueError("Dataset mismatch")
         rows = index_rows(report["results"], cohort)
+        if "parent" in header:
+            if "sample" in header:
+                raise ValueError("Ambiguous review")
+            parent = header["parent"]
+            keys, digest = remaining(parent, cohort, ancestors + (path,))
+            if digest != header["parent_sha256"] or header["remaining"] != [list(k) for k in keys]:
+                raise ValueError("Changed review selection")
+            rows = {key: rows[key] for key in keys}
+        elif "sample" in header:
+            selected = sample_keys(rows)
+            keys = sorted(selected)
+            random.Random(42).shuffle(keys)
+            if header["sample"] != [[*key, selected[key]] for key in keys]:
+                raise ValueError("Sample mismatch")
+            rows = {key: rows[key] for key in keys}
         labels = {}
         for line in stream:
             entry = json.loads(line)
@@ -152,11 +169,91 @@ def replay(path, cohort):
             if key in labels or set(label) != fields or any(type(v) is not bool for v in label.values()):
                 raise ValueError("Invalid label")
             labels[key] = label
+    overrides = (RESULTS / path).with_suffix(".corrections.json")
+    if overrides.exists():
+        apply_corrections(labels, json.loads(overrides.read_bytes()), path, header["sha256"])
+    return rows, labels
+
+
+def apply_corrections(labels, record, path, digest):
+    """Apply explicit reviewer edits only, without changing the append-only log."""
+    if record["source"] != path or record["sha256"] != digest:
+        raise ValueError("Correction source mismatch")
+    seen = set()
+    for edit in record["corrections"]:
+        key = edit["condition"], edit["id"]
+        field = edit["field"]
+        if ((key, field) in seen or field not in labels.get(key, {})
+                or labels[key][field] is not edit["original"]
+                or type(edit["corrected"]) is not bool):
+            raise ValueError("Invalid correction")
+        seen.add((key, field))
+        labels[key][field] = edit["corrected"]
+
+
+def remaining(path, cohort, ancestors=()):
+    rows, labels = read_review(path, cohort, ancestors)
+    keys = [key for key in rows if key not in labels]
+    if not keys:
+        raise ValueError("Review already complete")
+    return keys, hashlib.sha256((RESULTS / path).read_bytes()).hexdigest()
+
+
+def replay(path, cohort):
+    rows, labels = read_review(path, cohort)
     return summarize(rows, labels, cohort)
 
 
+QUOTAS = {"disagreement": 4, "unanswerable": 2, "miss": 4, "partial": 4, "full": 6}
+
+
+def sample_keys(rows):
+    """Select distinct questions with exact strata and five per condition."""
+    rng = random.Random(42)
+    pools = {group: [] for group in QUOTAS}
+    for key, row in sorted(rows.items()):
+        verdict = row.get("verdict")
+        mismatch = (row["answerable"] and verdict and all(verdict.values())
+                    and not row.get("verse_gold", row["gold"])["hit"])
+        pools["disagreement" if mismatch else row["context_gold"]].append(key)
+    for pool in pools.values():
+        rng.shuffle(pool)
+    chosen = {}
+    counts = Counter()
+    used = set()
+    groups = list(QUOTAS)
+
+    def pick(index, start, remaining):
+        if not remaining:
+            if index + 1 == len(groups):
+                return True
+            return pick(index + 1, 0, QUOTAS[groups[index + 1]])
+        group = groups[index]
+        pool = pools[group]
+        if len({q for m, q in pool[start:] if q not in used and counts[m] < 5}) < remaining:
+            return False
+        for pos in range(start, len(pool)):
+            model, qid = key = pool[pos]
+            if qid in used or counts[model] == 5:
+                continue
+            chosen[key] = group
+            counts[model] += 1
+            used.add(qid)
+            if pick(index, pos + 1, remaining - 1):
+                return True
+            del chosen[key]
+            counts[model] -= 1
+            used.remove(qid)
+        return False
+
+    if not pick(0, 0, QUOTAS[groups[0]]):
+        raise ValueError("No balanced sample")
+    return chosen
+
+
 def main(mode, filename=None):
-    if mode == "human" and not (sys.stdin.isatty() and sys.stdout.isatty()):
+    interactive = mode in ("human", "sample", "resume")
+    if interactive and not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ValueError("Interactive terminal required")
     session = Session()
     with open(os.devnull, "w") as sink, redirect_stdout(sink), redirect_stderr(sink):
@@ -166,7 +263,10 @@ def main(mode, filename=None):
                 json.dump(spec, out, ensure_ascii=False, indent=2)
         elif spec != json.loads(MANIFEST.read_text(encoding="utf8")):
             raise ValueError("Manifest mismatch")
-        if mode == "human":
+        if mode == "resume":
+            parent = filename
+            pending_keys, digest = remaining(parent, spec["cases"])
+        if interactive:
             filename, results = run(True, True, review_session=session)
             source = RESULTS / filename
         else:
@@ -179,26 +279,34 @@ def main(mode, filename=None):
         return
     print("dev", len(cohort), "conditions", len(CONDITIONS), "rows", len(rows),
           "accepted", sum(r["status"] == "accepted" for r in rows.values()))
-    if mode != "human":
+    if not interactive:
         return
     labels = {}
-    keys = sorted(rows)
-    random.Random(42).shuffle(keys)
+    sample = sample_keys(rows) if mode == "sample" else None
+    if mode == "resume":
+        keys = pending_keys
+    else:
+        keys = sorted(sample or rows)
+        random.Random(42).shuffle(keys)
     target = source.with_suffix(".review.jsonl")
     header = dict(source=source.name, sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                   rubric=RUBRIC, dataset_sha256=BASE_HASH, seed=42)
+    if sample:
+        header["sample"] = [[*key, sample[key]] for key in keys]
+    if mode == "resume":
+        header.update(parent=parent, parent_sha256=digest, remaining=keys)
     with target.open("x", encoding="utf8") as out:
         print(json.dumps(header), file=out, flush=True)
         try:
             for i, key in enumerate(keys, 1):
-                print(i, "/", len(keys))
+                print(i, "/", len(keys), key[1])
                 label = session.prompt(rows[key])
                 if label:
                     labels[key] = label
                     print(json.dumps(dict(condition=key[0], id=key[1], label=label)), file=out, flush=True)
         except (StopIteration, KeyboardInterrupt, EOFError):
             pass
-    metrics = summarize(rows, labels, cohort)
+    metrics = summarize({key: rows[key] for key in keys}, labels, cohort)
     with target.with_suffix(".json").open("x", encoding="utf8") as out:
         json.dump(dict(header=header, metrics=metrics), out, indent=2)
     print(target.name, json.dumps(metrics))
@@ -207,11 +315,11 @@ def main(mode, filename=None):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("build", "check", "human", "score"))
+    parser.add_argument("mode", choices=("build", "check", "human", "sample", "score", "resume"))
     parser.add_argument("filename", nargs="?")
     args = parser.parse_args()
-    if (args.mode == "score") != bool(args.filename):
-        parser.error("Specify a review filename only for score")
+    if (args.mode in ("score", "resume")) != bool(args.filename):
+        parser.error("Specify a review filename for score or resume")
     try:
         main(args.mode, args.filename)
     except Exception as exc:

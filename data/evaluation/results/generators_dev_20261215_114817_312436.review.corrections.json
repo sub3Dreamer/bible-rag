@@ -1,0 +1,22 @@
+{
+  "source": "generators_dev_20261215_114817_312436.review.jsonl",
+  "sha256": "c762b19025b52b83fa9a5acf38cd4836fc2f1162707d52f8c94338264bf50916",
+  "corrections": [
+    {
+      "condition": "qwen2.5:7b/extractive",
+      "id": "q013",
+      "field": "complete",
+      "original": true,
+      "corrected": false,
+      "reason": "reviewer_confirmed"
+    },
+    {
+      "condition": "qwen2.5:7b/extractive",
+      "id": "q008",
+      "field": "complete",
+      "original": true,
+      "corrected": false,
+      "reason": "reviewer_confirmed"
+    }
+  ]
+}

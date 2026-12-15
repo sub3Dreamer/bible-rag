@@ -1,0 +1,14 @@
+{"source": "generators_dev_20261215_114817_312436.json", "sha256": "c762b19025b52b83fa9a5acf38cd4836fc2f1162707d52f8c94338264bf50916", "rubric": 1, "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8", "seed": 42, "parent": "generators_dev_20261215_112328_482959.review.jsonl", "parent_sha256": "d022f2d895c7389c314c8e7b0cf5e8d9dbc302cecf6f735e23571bdebe24052a", "remaining": [["qwen2.5:7b/extractive", "q014"], ["qwen2.5:3b/extractive", "q011"], ["qwen2.5:7b", "q018"], ["qwen2.5:7b/extractive", "q013"], ["qwen2.5:7b", "q005"], ["qwen2.5:3b", "q012"], ["qwen2.5:7b", "q017"], ["qwen2.5:3b", "q016"], ["qwen2.5:7b/extractive", "q008"], ["qwen2.5:3b/extractive", "q015"], ["qwen2.5:3b/extractive", "q019"], ["qwen2.5:3b", "q001"], ["qwen2.5:3b", "q027"]]}
+{"condition": "qwen2.5:7b/extractive", "id": "q014", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}
+{"condition": "qwen2.5:3b/extractive", "id": "q011", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}
+{"condition": "qwen2.5:7b", "id": "q018", "label": {"should_answer": false}}
+{"condition": "qwen2.5:7b/extractive", "id": "q013", "label": {"should_answer": true, "relevant": true, "supported": false, "complete": true}}
+{"condition": "qwen2.5:7b", "id": "q005", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}
+{"condition": "qwen2.5:3b", "id": "q012", "label": {"should_answer": true}}
+{"condition": "qwen2.5:7b", "id": "q017", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}
+{"condition": "qwen2.5:3b", "id": "q016", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}
+{"condition": "qwen2.5:7b/extractive", "id": "q008", "label": {"should_answer": false, "relevant": false, "supported": false, "complete": true}}
+{"condition": "qwen2.5:3b/extractive", "id": "q015", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}
+{"condition": "qwen2.5:3b/extractive", "id": "q019", "label": {"should_answer": false, "relevant": false, "supported": false, "complete": false}}
+{"condition": "qwen2.5:3b", "id": "q001", "label": {"should_answer": true}}
+{"condition": "qwen2.5:3b", "id": "q027", "label": {"should_answer": false}}

@@ -1,0 +1,8 @@
+{"source": "generators_dev_20261215_112328_482959.json", "sha256": "fa8782b0b1990142c65182c19e8d2a9e993e3b5cc9ba8c30d9089b5bc0116755", "rubric": 1, "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8", "seed": 42, "sample": [["qwen2.5:7b/extractive", "q026", "unanswerable"], ["qwen2.5:3b/extractive", "q003", "partial"], ["qwen2.5:7b", "q021", "miss"], ["qwen2.5:3b", "q028", "full"], ["qwen2.5:3b/extractive", "q025", "unanswerable"], ["qwen2.5:7b", "q020", "partial"], ["qwen2.5:7b/extractive", "q007", "partial"], ["qwen2.5:7b/extractive", "q014", "disagreement"], ["qwen2.5:3b/extractive", "q011", "full"], ["qwen2.5:7b", "q018", "miss"], ["qwen2.5:7b/extractive", "q013", "full"], ["qwen2.5:7b", "q005", "partial"], ["qwen2.5:3b", "q012", "full"], ["qwen2.5:7b", "q017", "disagreement"], ["qwen2.5:3b", "q016", "disagreement"], ["qwen2.5:7b/extractive", "q008", "disagreement"], ["qwen2.5:3b/extractive", "q015", "full"], ["qwen2.5:3b/extractive", "q019", "miss"], ["qwen2.5:3b", "q001", "full"], ["qwen2.5:3b", "q027", "miss"]]}
+{"condition": "qwen2.5:7b/extractive", "id": "q026", "label": {"should_answer": false}}
+{"condition": "qwen2.5:3b/extractive", "id": "q003", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}
+{"condition": "qwen2.5:7b", "id": "q021", "label": {"should_answer": true}}
+{"condition": "qwen2.5:3b", "id": "q028", "label": {"should_answer": true}}
+{"condition": "qwen2.5:3b/extractive", "id": "q025", "label": {"should_answer": true}}
+{"condition": "qwen2.5:7b", "id": "q020", "label": {"should_answer": true}}
+{"condition": "qwen2.5:7b/extractive", "id": "q007", "label": {"should_answer": true, "relevant": true, "supported": true, "complete": true}}

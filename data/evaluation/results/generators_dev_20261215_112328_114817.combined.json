@@ -1,0 +1,267 @@
+{
+  "dataset_sha256": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8",
+  "rubric": 1,
+  "files": {
+    "generators_dev_20261215_112328_482959.review.jsonl": "d022f2d895c7389c314c8e7b0cf5e8d9dbc302cecf6f735e23571bdebe24052a",
+    "generators_dev_20261215_114817_312436.review.jsonl": "4c0a19c7481327dd3d3e94198edac9c2f6c9b243d33d64a49679cb3b5c18ef80",
+    "generators_dev_20261215_112328_482959.review.corrected.json": "8a3e20cee2e3b57130e6302868494f0d9c3c582e79c22038228d30773d6ac2ae",
+    "generators_dev_20261215_114817_312436.review.corrections.json": "681998a08333ff0ffd14c7030c5c7ff80de68e0f9db870a1b82de375171b2ed0"
+  },
+  "pooled": {
+    "decision": {
+      "n": 20,
+      "tp": 9,
+      "tn": 4,
+      "fp": 2,
+      "fn": 5,
+      "agreement": 0.65,
+      "kappa": 0.2708333333333333
+    },
+    "joint": {
+      "n": 11,
+      "tp": 6,
+      "tn": 2,
+      "fp": 1,
+      "fn": 2,
+      "agreement": 0.7272727272727273,
+      "kappa": 0.37735849056603776
+    },
+    "relevant": {
+      "n": 11,
+      "tp": 8,
+      "tn": 1,
+      "fp": 1,
+      "fn": 1,
+      "agreement": 0.8181818181818182,
+      "kappa": 0.3888888888888889
+    },
+    "supported": {
+      "n": 11,
+      "tp": 6,
+      "tn": 2,
+      "fp": 1,
+      "fn": 2,
+      "agreement": 0.7272727272727273,
+      "kappa": 0.37735849056603776
+    },
+    "complete": {
+      "n": 11,
+      "tp": 8,
+      "tn": 2,
+      "fp": 1,
+      "fn": 0,
+      "agreement": 0.9090909090909091,
+      "kappa": 0.7441860465116279
+    }
+  },
+  "conditions": {
+    "qwen2.5:3b": {
+      "cases": 5,
+      "reviewed": 5,
+      "changed_status": 0,
+      "decision": {
+        "n": 5,
+        "tp": 1,
+        "tn": 1,
+        "fp": 0,
+        "fn": 3,
+        "agreement": 0.4,
+        "kappa": 0.11764705882352941
+      },
+      "relevant": {
+        "n": 1,
+        "tp": 1,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "supported": {
+        "n": 1,
+        "tp": 1,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "complete": {
+        "n": 1,
+        "tp": 1,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      }
+    },
+    "qwen2.5:3b/extractive": {
+      "cases": 5,
+      "reviewed": 5,
+      "changed_status": 0,
+      "decision": {
+        "n": 5,
+        "tp": 3,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "agreement": 0.8,
+        "kappa": 0.5454545454545454
+      },
+      "relevant": {
+        "n": 4,
+        "tp": 3,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "supported": {
+        "n": 4,
+        "tp": 1,
+        "tn": 1,
+        "fp": 0,
+        "fn": 2,
+        "agreement": 0.5,
+        "kappa": 0.2
+      },
+      "complete": {
+        "n": 4,
+        "tp": 3,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "qwen2.5:7b": {
+      "cases": 5,
+      "reviewed": 5,
+      "changed_status": 0,
+      "decision": {
+        "n": 5,
+        "tp": 2,
+        "tn": 1,
+        "fp": 0,
+        "fn": 2,
+        "agreement": 0.6,
+        "kappa": 0.2857142857142857
+      },
+      "relevant": {
+        "n": 2,
+        "tp": 2,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "supported": {
+        "n": 2,
+        "tp": 2,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "complete": {
+        "n": 2,
+        "tp": 2,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "agreement": 1.0,
+        "kappa": null
+      }
+    },
+    "qwen2.5:7b/extractive": {
+      "cases": 5,
+      "reviewed": 5,
+      "changed_status": 0,
+      "decision": {
+        "n": 5,
+        "tp": 3,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "agreement": 0.8,
+        "kappa": 0.5454545454545454
+      },
+      "relevant": {
+        "n": 4,
+        "tp": 2,
+        "tn": 0,
+        "fp": 1,
+        "fn": 1,
+        "agreement": 0.5,
+        "kappa": -0.3333333333333333
+      },
+      "supported": {
+        "n": 4,
+        "tp": 2,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "agreement": 0.75,
+        "kappa": 0.5
+      },
+      "complete": {
+        "n": 4,
+        "tp": 2,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "agreement": 0.75,
+        "kappa": 0.5
+      }
+    }
+  },
+  "by_session": {
+    "generators_dev_20261215_112328_482959.review.jsonl": [
+      "q003",
+      "q007",
+      "q020",
+      "q021",
+      "q025",
+      "q026",
+      "q028"
+    ],
+    "generators_dev_20261215_114817_312436.review.jsonl": [
+      "q001",
+      "q005",
+      "q008",
+      "q011",
+      "q012",
+      "q013",
+      "q014",
+      "q015",
+      "q016",
+      "q017",
+      "q018",
+      "q019",
+      "q027"
+    ]
+  },
+  "over_answered": [
+    "q008",
+    "q019"
+  ],
+  "over_abstained": [
+    "q001",
+    "q012",
+    "q020",
+    "q021",
+    "q028"
+  ],
+  "judge_overrated": [
+    "q008"
+  ],
+  "judge_underrated": [
+    "q011",
+    "q015"
+  ]
+}
