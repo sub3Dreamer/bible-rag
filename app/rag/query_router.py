@@ -1,6 +1,8 @@
 """Rule-based routing for the KRV retrieval experiment."""
 from collections import defaultdict
 from contextlib import closing
+from dataclasses import dataclass
+from typing import Literal
 import re
 import sqlite3
 
@@ -27,6 +29,13 @@ def literal_spans(text):
     return {compact[i:i+8] for i in range(len(compact)-7)}
 
 
+@dataclass(frozen=True)
+class SearchPlan:
+    strategy: Literal["sqlite", "lexical", "literal", "hybrid", "empty"]
+    selected: tuple[dict, ...] = ()
+    phrase: str = ""
+
+
 class QueryRouter:
     def __init__(self, hybrid, lexical, chunks, *, lookup=read_chunk, detect_literal=False):
         self.hybrid = hybrid
@@ -50,8 +59,12 @@ class QueryRouter:
         return self.routed_search(question, translation_id, k)[1]
 
     def routed_search(self, question, translation_id="krv", k=5):
+        plan = self.classify(question, translation_id, k)
+        return self.execute(plan, question, translation_id, k)
+
+    def classify(self, question, translation_id="krv", k=5) -> SearchPlan:
         if k < 1:
-            return "empty", []
+            return SearchPlan("empty")
         refs = list(self.reference.finditer(question))
         quotes = list(QUOTE.finditer(question))
         if len(refs) == 1 and not re.search(r"비교|부터|까지|[,，]|(?:장|편|:)\s*\d+\s*절?\s*[-~–]\s*\d+\s*:", question):
@@ -65,19 +78,25 @@ class QueryRouter:
             if (0 < start <= end and 0 < len(selected) <= k
                     and selected[0]["start_verse"] <= start and selected[-1]["end_verse"] >= end
                     and all(a["end_verse"] + 1 == b["start_verse"] for a, b in zip(selected, selected[1:]))):
-                results = [self.lookup(c) for c in selected]
-                if all(results):
-                    return "sqlite", results
+                return SearchPlan("sqlite", selected=tuple(selected))
         if not refs and len(quotes) == 1:
             phrase = next(t for t in quotes[0].groups() if t is not None).strip()
             if len(re.sub(r"\s", "", phrase)) >= 4:
-                results = self.lexical.search(phrase, translation_id=translation_id, k=k)
-                if results:
-                    return "lexical", results
-        if self.detect_literal and not refs and not quotes:
-            spans = literal_spans(question)
-            if spans:
-                results = self.lexical.search(question, translation_id=translation_id, k=k)
-                if results and spans.intersection(literal_spans(results[0]["text"])):
-                    return "lexical", results
+                return SearchPlan("lexical", phrase=phrase)
+        if self.detect_literal and not refs and not quotes and literal_spans(question):
+            return SearchPlan("literal", phrase=question)
+        return SearchPlan("hybrid")
+
+    def execute(self, plan: SearchPlan, question, translation_id="krv", k=5):
+        if plan.strategy == "empty":
+            return "empty", []
+        if plan.strategy == "sqlite":
+            results = [self.lookup(c) for c in plan.selected]
+            if results and all(results):
+                return "sqlite", results
+        elif plan.strategy in ("lexical", "literal"):
+            results = self.lexical.search(plan.phrase, translation_id=translation_id, k=k)
+            if results and (plan.strategy == "lexical" or
+                            literal_spans(question).intersection(literal_spans(results[0]["text"]))):
+                return "lexical", results
         return "hybrid", self.hybrid.search(question, translation_id=translation_id, k=k)

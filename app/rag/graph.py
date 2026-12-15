@@ -5,6 +5,7 @@ from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 
 from app.rag.hybrid_retriever import DEFAULT_TOP_K
+from app.rag.query_router import QueryRouter, SearchPlan
 from app.rag.service import BibleRAG
 
 
@@ -19,32 +20,48 @@ class Result(TypedDict):
 
 
 class State(Request, total=False):
+    plan: SearchPlan
+    route: str
     chunks: list[dict]
     generation: dict
     response: dict
 
 
 class BibleRAGGraph:
-    def __init__(self, service: BibleRAG):
+    def __init__(self, service: BibleRAG, *, routing: bool = False):
         self.service = service
+        self.router = None
+        if routing:
+            lexical = service.retriever.bm25_retriever
+            self.router = QueryRouter(service.retriever, lexical, lexical.chunks)
         graph = StateGraph(State, input_schema=Request, output_schema=Result)
         graph.add_node("retrieve", self._retrieve)
         graph.add_node("generate", self._generate)
         graph.add_node("verify", self._verify)
-        graph.add_edge(START, "retrieve")
+        if routing:
+            graph.add_node("classify", self._classify)
+            graph.add_edge(START, "classify")
+            graph.add_edge("classify", "retrieve")
+        else:
+            graph.add_edge(START, "retrieve")
         graph.add_conditional_edges("retrieve", lambda state: bool(state["chunks"]),
                                     {True: "generate", False: END})
         graph.add_edge("generate", "verify")
         graph.add_edge("verify", END)
         self._graph = graph.compile()
 
+    def _classify(self, state: State) -> dict:
+        return {"plan": self.router.classify(state["question"], state["translation_id"], state["k"])}
+
     def _retrieve(self, state: State) -> dict:
-        chunks = self.service.retriever.search(
-            question=state["question"], translation_id=state["translation_id"], k=state["k"]
-        )
+        args = dict(question=state["question"], translation_id=state["translation_id"], k=state["k"])
+        if self.router is None:
+            route, chunks = "hybrid", self.service.retriever.search(**args)
+        else:
+            route, chunks = self.router.execute(state["plan"], **args)
         if not chunks:
-            return {"chunks": [], "response": self.service.answer_from_chunks(state["question"], [])}
-        return {"chunks": chunks}
+            return {"route": route, "chunks": [], "response": self.service.answer_from_chunks(state["question"], [])}
+        return {"route": route, "chunks": chunks}
 
     def _generate(self, state: State) -> dict:
         return {"generation": self.service.generate_answer(state["question"], state["chunks"])}

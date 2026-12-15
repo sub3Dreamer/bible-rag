@@ -545,3 +545,19 @@ Windows Conda bible-rag Python 3.12.15에 LangGraph 1.3.3 및 필수 의존성 5
 ```powershell
 python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no
 ```
+
+## 8-2 질문 분류와 검색 라우팅
+
+`BibleRAGGraph(service, routing=True)`에서만 분류 노드를 사용한다. QueryRouter의 분류와 실행을 분리해 기존 실험과 규칙을 공유한다. 유효한 단일 장절 범위는 읽기 전용 SQLite, 명시적 인용은 BM25, 나머지는 Hybrid로 검색한다. 참조 범위가 불완전하거나 전용 검색 결과가 없으면 원 질문으로 Hybrid를 사용한다. DB 예외는 전파한다. 실제 사용 경로는 요청 상태에만 기록한다. 기본 서비스, 그래프 기본값, 검증 기준은 유지했다.
+
+`python -B -m scripts.benchmark_routing --compare-graph` 실행. Windows Conda Python 3.12.15, LangGraph 1.3.3, v3 dev 답변 가능 28건, 기존 로컬 E5-small Exact·기본 BM25·RRF 50/10·Top5. 경로별 준비 1회 후 3회 실검색했다. 그래프만 모의 생성 및 검증 시간을 포함한다.
+
+| 경로 | MRR@5 | 평균/P50/P95 ms |
+|---|---:|---:|
+| Hybrid | 0.6107 | 43.74/43.34/53.82 |
+| 독립 라우터 | 0.6393 | 42.75/43.61/55.07 |
+| 그래프 라우터 | 0.6393 | 43.68/44.58/53.97 |
+
+세 경로 모두 Hit 22/28, Range Recall 0.7679, Verse Recall 0.6416, Full 13/28이다. 라우터와 그래프의 반환 ID 순서가 전 문항에서 일치했다. SQLite 3건 중 q013만 첫 정답이 5→1위로 바뀌었다. 나머지 25건은 Hybrid였다. BM25 단독 분기는 모의 테스트로만 확인했다. 실제 생성 품질과 전체 응답 지연은 미측정이다.
+
+결과와 데이터셋 해시는 `data/evaluation/results/graph_routing_v3_dev_20261215_150448_049011.json`에 저장했다. 신규 테스트 5개 포함 전체 200개 통과(31.19초).
