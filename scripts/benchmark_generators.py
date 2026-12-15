@@ -14,6 +14,7 @@ from unittest.mock import patch
 from app.ingestion.loader import load_jsonl
 from app.rag.evaluator import evaluate_question
 from app.rag.verse_selection import InvalidReference, select_verses
+from scripts.answer_quality import quality_summary, queue_review, review
 from scripts.benchmark_bm25_tokenizers import RESULTS, REFERENCE
 from scripts.evaluate_retriever_comparison import BASE_HASH, DATASET, gold_for
 from scripts.retrieval_evaluation_common import calculate_percentile
@@ -55,7 +56,7 @@ def evidence_errors(generation, chunks, normalize):
     return sorted(errors)
 
 
-def evaluate_selection(rag, item, chunks):
+def evaluate_selection(rag, item, chunks, pending=None):
     row = dict(id=item["id"], answerable=item["answerable"])
     selected = []
     start = perf_counter()
@@ -76,10 +77,13 @@ def evaluate_selection(rag, item, chunks):
         cited = [c for c in chunks if c["chunk_id"] in row["source_ids"]]
         row["gold"] = evaluate_question(cited, **gold_for(item))
         row["verse_gold"] = evaluate_question(selected, **gold_for(item))
+    if pending is not None:
+        quotes = [v["quote"] for v in selected]
+        queue_review(pending, row, item, chunks, "\n".join(quotes), quotes)
     return row
 
 
-def evaluate_one(rag, item, chunks):
+def evaluate_one(rag, item, chunks, pending=None):
     row = dict(id=item["id"], answerable=item["answerable"], source_ids=[])
     with patch.object(rag, "validate_evidence", wraps=rag.validate_evidence) as validate:
         start = perf_counter()
@@ -101,6 +105,10 @@ def evaluate_one(rag, item, chunks):
             else:
                 row["status"] = "no_sources"
         row["elapsed_ms"] = (perf_counter() - start) * 1000
+        if pending is not None:
+            accepted = row["status"] == "accepted"
+            quotes = [e["quote"] for e in validate.call_args.args[0]["evidence"]] if accepted else []
+            queue_review(pending, row, item, chunks, response["answer"] if accepted else "", quotes)
     if item["answerable"]:
         cited = [c for c in chunks if c["chunk_id"] in row["source_ids"]]
         row["gold"] = evaluate_question(cited, **gold_for(item))
@@ -123,7 +131,7 @@ def summarize(rows):
     )
 
 
-def run(compare_selection=False):
+def run(compare_selection=False, quality=False):
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                       HF_HUB_DISABLE_TELEMETRY="1", ANONYMIZED_TELEMETRY="False",
                       LANGCHAIN_TRACING_V2="false", LANGSMITH_TRACING="false",
@@ -147,21 +155,26 @@ def run(compare_selection=False):
         raise ValueError("Top5 mismatch")
 
     results = {}
+    pending = [] if quality else None
     for name in MODELS:
         rag.generator = BibleGenerator(model_name=name)
         start = perf_counter()
         local_api("/api/generate", {"model": name, "stream": False, "prompt": ""})
         load_ms = (perf_counter() - start) * 1000
         info = next(m for m in local_api("/api/ps")["models"] if m["name"] == name)
-        rows = [evaluate_one(rag, q, chunks) for q, chunks in cached]
+        rows = [evaluate_one(rag, q, chunks, pending) for q, chunks in cached]
         results[name] = dict(rows=rows, summary=summarize(rows), digest=info["digest"],
                              quantization=info["details"]["quantization_level"],
                              bytes_loaded=info["size"], vram_bytes=info["size_vram"],
                              context_length=info.get("context_length"), preload_ms=load_ms)
         if compare_selection:
-            selected = [evaluate_selection(rag, q, chunks) for q, chunks in cached]
+            selected = [evaluate_selection(rag, q, chunks, pending) for q, chunks in cached]
             results[name + "/extractive"] = dict(rows=selected, summary=summarize(selected),
                                                   model=name)
+    if quality:
+        review(local_api, pending)
+        for data in results.values():
+            data["summary"]["quality"] = quality_summary(data["rows"])
     now = datetime.now().astimezone()
     target = RESULTS / f"generators_dev_{now:%Y%m%d_%H%M%S_%f}.json"
     with target.open("x", encoding="utf8") as f:
@@ -176,10 +189,11 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--compare-selection", action="store_true")
+    parser.add_argument("--quality", action="store_true", help="Grade accepted answers locally with 7B")
     args = parser.parse_args()
     try:
         with open(os.devnull, "w") as sink, redirect_stdout(sink), redirect_stderr(sink):
-            filename, results = run(args.compare_selection)
+            filename, results = run(args.compare_selection, args.quality)
     except Exception as exc:
         raise SystemExit(f"Generator benchmark failed ({type(exc).__name__})") from None
     print(filename)
