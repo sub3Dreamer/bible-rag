@@ -6,6 +6,7 @@ from langsmith import tracing_context
 
 from app.rag.hybrid_retriever import DEFAULT_TOP_K
 from app.rag.query_router import QueryRouter, SearchPlan
+from app.rag.recovery import eligible, recover
 from app.rag.service import BibleRAG
 from app.rag.sufficiency import Decision, assess
 
@@ -30,7 +31,8 @@ class State(Request, total=False):
 
 
 class BibleRAGGraph:
-    def __init__(self, service: BibleRAG, *, routing: bool = False, check_evidence: bool = False):
+    def __init__(self, service: BibleRAG, *, routing: bool = False, check_evidence: bool = False,
+                 recover_quotes: bool = False):
         self.service = service
         self.router = None
         if routing:
@@ -53,7 +55,12 @@ class BibleRAGGraph:
         graph.add_conditional_edges("retrieve", lambda state: bool(state["chunks"]),
                                     {True: "assess" if check_evidence else "generate", False: END})
         graph.add_edge("generate", "verify")
-        graph.add_edge("verify", END)
+        if recover_quotes:
+            graph.add_node("recover", self._recover)
+            graph.add_conditional_edges("verify", self._needs_recovery, {True: "recover", False: END})
+            graph.add_edge("recover", END)
+        else:
+            graph.add_edge("verify", END)
         self._graph = graph.compile()
 
     def _classify(self, state: State) -> dict:
@@ -83,6 +90,14 @@ class BibleRAGGraph:
         return {"response": self.service.verified_response(
             state["question"], state["chunks"], state["generation"]
         )}
+
+    @staticmethod
+    def _needs_recovery(state: State) -> bool:
+        return not state["response"]["sources"] and eligible(state["generation"], state["chunks"])
+
+    def _recover(self, state: State) -> Result:
+        _, _, response = recover(self.service, state["question"], state["chunks"], state["generation"])
+        return {"response": response or state["response"]}
 
     def ask(self, question: str, translation_id: str = "krv", k: int = DEFAULT_TOP_K) -> dict:
         self.service.validate_request(question, k)

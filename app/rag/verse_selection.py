@@ -36,6 +36,8 @@ def select_verses(llm, question, chunks):
          '충분하면 {"ids":[정수,...]} 형태의 JSON만 출력하세요.'),
         ("human", f"자료\n{context}\n질문\n{question}"),
     ])
+    if not isinstance(response.content, str):
+        raise ValueError("Invalid selection content")
     data = json.loads(response.content)
     if not isinstance(data, dict) or set(data) != {"ids"} or not isinstance(data["ids"], list):
         raise ValueError("Invalid selection schema")
