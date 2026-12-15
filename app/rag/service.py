@@ -30,12 +30,7 @@ class BibleRAG:
         translation_id: str = "krv",
         k: int = DEFAULT_TOP_K,
     ) -> dict:
-        # 1. 사용자 질문 검증
-        if not question.strip():
-            raise ValueError("질문이 비어 있습니다.")
-
-        if k < 1:
-            raise ValueError("k는 1 이상이어야 합니다.")
+        self.validate_request(question, k)
 
         # 2. Hybrid Search
         chunks = self.retriever.search(
@@ -45,6 +40,13 @@ class BibleRAG:
         )
 
         return self.answer_from_chunks(question, chunks)
+
+    @staticmethod
+    def validate_request(question: str, k: int) -> None:
+        if not question.strip():
+            raise ValueError("질문이 비어 있습니다.")
+        if k < 1:
+            raise ValueError("k는 1 이상이어야 합니다.")
 
     def answer_from_chunks(self, question: str, chunks: list[dict]) -> dict:
         """이미 검색한 청크를 사용해 답변을 생성하고 근거를 검증한다."""
@@ -57,15 +59,16 @@ class BibleRAG:
                 "retrieved_chunks": [],
             }
 
-        # 4. LLM에 전달할 컨텍스트 구성
-        context = format_context(chunks)
+        generation = self.generate_answer(question, chunks)
+        return self.verified_response(question, chunks, generation)
 
-        # 5. 로컬 LLM 답변 생성
-        generation = self.generator.generate(
+    def generate_answer(self, question: str, chunks: list[dict]) -> dict:
+        return self.generator.generate(
             question=question,
-            context=context,
+            context=format_context(chunks),
         )
 
+    def verified_response(self, question: str, chunks: list[dict], generation: dict) -> dict:
         answer = generation["answer"]
         source_ids = generation["source_ids"]
 

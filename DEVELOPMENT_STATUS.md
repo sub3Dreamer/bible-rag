@@ -533,3 +533,15 @@ python -B -m scripts.generation_review score generators_dev_20261215_114817_3124
 답변 가능 14건 중 9건에 응답했다. q001·q012·q020·q021·q028은 인용 불일치로 차단됐다. 근거 부족 6건 중 4건은 보류했고 q008·q019에는 응답했다. 실제 응답 11건 중 사람 기준 8건이 세 항목을 모두 충족했다. 자동 판정은 q008을 과대평가하고 q011·q015를 과소평가했다.
 
 불일치를 우선 포함한 탐색 표본이며 조건별 질문도 달라 모델 순위나 전체 정확도를 추론하지 않는다. 기존 결과만 재집계했다. 검토 모듈 테스트 18개 통과(0.56초), 조건별 혼동행렬 합과 통합 집계 일치 확인. 서비스 기본값 유지.
+
+## 8-1 LangGraph 기본 경로
+
+Windows Conda bible-rag Python 3.12.15에 LangGraph 1.3.3 및 필수 의존성 5개를 추가했다. 기존 설치 버전 변경 0건, pip check 통과. requirements.txt의 UTF-16과 기존 항목을 보존했다.
+
+`app.rag.graph.BibleRAGGraph(service).ask(question)`로 명시적으로 선택한다. 기존 BibleRAG의 입력 검증·생성·근거 검증 코드를 공유한다. 요청마다 상태를 새로 구성하고 체크포인트 없이 실행하며 LangSmith 추적을 끈다. 빈 검색은 생성 없이 종료하고 정상 경로는 검증 후 응답만 반환한다. 기존 ask와 answer_from_chunks 및 기본 검색 설정을 유지했다.
+
+실제 그래프 런타임에 모의 검색기·생성기를 연결했다. 정상 응답, 잘못된 인용, 출처 미제시, 요청 간 상태 분리와 빈 검색, 입력 오류, 생성 오류 전파를 확인했다. 전체 195개 통과(신규 7개, 33.36초). 실검색·Ollama 통합 품질과 지연은 미측정이다. 라우팅과 재시도는 후속 단계다.
+
+```powershell
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no
+```
