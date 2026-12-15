@@ -1,6 +1,6 @@
 """Bound local backend work and cache successful searches within one process."""
 import asyncio
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
 from functools import partial
@@ -23,6 +23,7 @@ class LocalRuntime:
         self.cache_size = cache_size
         self.cache_ttl = cache_ttl
         self.cache = OrderedDict()
+        self.cache_counts = Counter()
         self.executor = ThreadPoolExecutor(max_workers=1)
         self.active = None
 
@@ -66,8 +67,10 @@ class LocalRuntime:
         if key in self.cache:
             expires, chunks = self.cache.pop(key)
             if expires > monotonic():
+                self.cache_counts["hit"] += 1
                 self.cache[key] = expires, chunks
                 return [dict(chunk) for chunk in chunks]
+        self.cache_counts["miss"] += 1
         chunks = await self.run(deadline, service.retriever.search, **query.model_dump())
         if self.cache_size and self.cache_ttl:
             self.cache[key] = monotonic() + self.cache_ttl, [dict(chunk) for chunk in chunks]

@@ -90,6 +90,19 @@ def test_invalid_before_stream(client, service):
     service.retriever.search.assert_not_called()
 
 
+def test_metrics_include_terminal_errors_without_content(client, service):
+    events(client)
+    service.generator.generate.side_effect = ConnectionError("private detail")
+    events(client)
+    response = client.get("/v1/metrics")
+    assert "private" not in response.text and "draft" not in response.text
+    metrics = response.json()
+    assert metrics["active"] == 0
+    assert metrics["cache"] == {"hit": 1, "miss": 1}
+    assert {row["outcome"] for row in metrics["requests"]} == {"answered", "backend_unavailable"}
+    assert all(row["status"] == 200 and row["count"] == 1 for row in metrics["requests"])
+
+
 def test_progress_precedes_work_and_can_stop(service):
     async def exercise():
         runtime = LocalRuntime()

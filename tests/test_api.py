@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.api.main import create_app
 from app.rag.generator import InvalidGeneration
+from scripts.check_api import LocalSocketAudit
 
 
 HOST = "http://127.0.0.1"
@@ -88,5 +89,30 @@ def test_host_and_schema(pair):
     client, _ = pair
     assert client.get("/openapi.json", headers={"host": "other.invalid"}).status_code == 400
     paths = client.get("/openapi.json").json()["paths"]
-    assert set(paths) == {"/v1/search", "/v1/ask", "/v1/ask/stream"}
+    assert set(paths) == {"/v1/search", "/v1/ask", "/v1/ask/stream", "/v1/metrics"}
     assert "text/event-stream" in paths["/v1/ask/stream"]["post"]["responses"]["200"]["content"]
+
+
+def test_metrics_exclude_unknown_paths_and_request_content(pair):
+    client, _ = pair
+    client.post("/v1/ask", json={"question": "private question"})
+    client.get("/private")
+    client.post("/v1/search", json={"question": " "})
+    result = client.get("/v1/metrics")
+    assert "private" not in result.text
+    rows = result.json()["requests"]
+    assert {(r["path"], r["status"]) for r in rows} == {("/v1/ask", 200), ("/v1/search", 422)}
+    assert all(r["mean_ms"] >= 0 for r in rows)
+
+
+@pytest.mark.parametrize("event,args", [
+    ("socket.connect", (None, ("192.0.2.1", 80))),
+    ("socket.sendto", (None, ("2001:db8::1", 123))),
+    ("socket.getaddrinfo", ("example.invalid", 443)),
+])
+def test_network_check_rejects_nonlocal_attempts(event, args):
+    audit = LocalSocketAudit()
+    audit("socket.connect", (None, ("127.0.0.1", 11434)))
+    with pytest.raises(PermissionError):
+        audit(event, args)
+    assert audit.counts == {"socket.connect": 1, "blocked": 1}

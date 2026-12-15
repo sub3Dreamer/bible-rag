@@ -10,6 +10,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.schemas import Answer, Error, Query, SearchResult
 from app.api.runtime import LocalRuntime
+from app.api.metrics import Metrics, ObserveRequests
 from app.api.streaming import answer_events, error_info, public_answer
 
 
@@ -32,6 +33,8 @@ def create_app(factory=local_service, *, runtime_factory=LocalRuntime):
         except Exception:
             raise RuntimeError("RAG initialization failed") from None
         api.state.runtime = runtime_factory()
+        api.state.metrics = Metrics()
+        api.state.runtime.cache_counts = api.state.metrics.cache
         try:
             yield
         finally:
@@ -54,9 +57,16 @@ def create_app(factory=local_service, *, runtime_factory=LocalRuntime):
                 response = await call_next(request)
         except Exception as exc:
             status, code = error_info(exc)
+            request.state.outcome = code
             response = JSONResponse({"code": code}, status_code=status)
         response.headers["Cache-Control"] = "no-store"
         return response
+
+    api.add_middleware(ObserveRequests)
+
+    @api.get("/v1/metrics")
+    async def metrics(request: Request):
+        return request.app.state.metrics.snapshot()
 
     @api.post("/v1/search")
     async def search(query: Query, request: Request) -> SearchResult:
@@ -68,13 +78,15 @@ def create_app(factory=local_service, *, runtime_factory=LocalRuntime):
     async def ask(query: Query, request: Request) -> Answer:
         state = request.app.state
         result = await state.runtime.run(state.runtime.deadline(), state.service.ask, **query.model_dump())
-        return public_answer(result)
+        answer = public_answer(result)
+        request.state.outcome = answer.status
+        return answer
 
     @api.post("/v1/ask/stream", response_class=StreamingResponse,
               responses={200: {"content": {"text/event-stream": {"schema": {"type": "string"}}}}})
     async def stream(query: Query, request: Request):
         state = request.app.state
-        return StreamingResponse(answer_events(state.service, query, state.runtime),
+        return StreamingResponse(answer_events(state.service, query, state.runtime, request.state),
                                  media_type="text/event-stream",
                                  headers={"X-Accel-Buffering": "no"})
 

@@ -63,6 +63,10 @@ $body | curl.exe --no-buffer -H "Content-Type: application/json" --data-binary "
 
 /v1/search와 SSE 검색 단계는 정규화한 질문·번역·k별로 검색 결과를 프로세스 메모리에 최대 64개 저장한다. 저장한 결과는 60초 동안 재사용할 수 있다. 성공한 빈 검색 결과도 저장하며 캐시가 가득 차면 가장 오래 전에 사용한 항목을 제거한다. 일반 /v1/ask는 매번 기존 질의 경로로 검색한다. HTTP 응답에는 Cache-Control: no-store를 적용한다.
 
+## 운영 지표
+
+GET /v1/metrics는 현재 프로세스 시작 이후의 집계를 반환한다. active는 진행 중인 API 요청 수이고 cache의 hit와 miss는 검색 캐시 조회 횟수다. 기록이 없는 카운터는 0으로 해석한다. requests에는 경로·HTTP 상태·처리 결과별 count와 평균 처리 시간 mean_ms를 담는다. SSE는 마지막 본문을 전송할 때까지 측정하며 HTTP 200에서도 outcome에 오류 코드가 올 수 있다. interrupted는 전송 중단을 뜻한다. 질문·본문·요청별 식별자는 지표에서 제외한다.
+
 ## 검증
 
-`python -B -m scripts.check_api`로 dev q003·q025를 로컬에서 실행한다. 검색 및 응답 형식을 검사하고 ID, 검색 건수, 상태, 출처 개수만 출력한다. 모델의 의미 정확도를 판정하는 테스트는 아니다.
+`python -B -m scripts.check_api`로 dev q003·q025의 검색·일반 응답·SSE와 지표를 로컬에서 검사한다. 점검 프로세스에서 Python 감사 훅으로 소켓 연결·주소 조회·데이터그램 전송 이벤트를 검사한다. 루프백 IP 이외의 대상은 차단하고 점검을 실패 처리한다. 출력은 ID·상태·건수로 제한한다. 이 검사의 범위는 Python 감사 이벤트이며 별도 Ollama 프로세스와 네이티브 라이브러리의 직접 통신은 운영체제 수준에서 별도 검증해야 한다.

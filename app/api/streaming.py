@@ -34,7 +34,7 @@ def event(name: str, data: dict) -> str:
     return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-async def answer_events(service, query: Query, runtime):
+async def answer_events(service, query: Query, runtime, state=None):
     deadline = runtime.deadline()
     try:
         yield event("progress", {"stage": "searching"})
@@ -46,8 +46,13 @@ async def answer_events(service, query: Query, runtime):
             result = await runtime.run(deadline, service.verified_response, query.question, chunks, draft)
         else:
             result = service.answer_from_chunks(query.question, [])
-        final = event("result", public_answer(result).model_dump())
+        answer = public_answer(result)
+        final = event("result", answer.model_dump())
+        outcome = answer.status
     except Exception as exc:
         _, code = error_info(exc)
         final = event("error", {"code": code})
+        outcome = code
+    if state is not None:
+        state.outcome = outcome
     yield final
