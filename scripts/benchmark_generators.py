@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 from app.ingestion.loader import load_jsonl
 from app.rag.evaluator import evaluate_question
+from app.rag.verse_selection import InvalidReference, select_verses
 from scripts.benchmark_bm25_tokenizers import RESULTS, REFERENCE
 from scripts.evaluate_retriever_comparison import BASE_HASH, DATASET, gold_for
 from scripts.retrieval_evaluation_common import calculate_percentile
@@ -35,6 +36,49 @@ def local_api(path, body=None):
         conn.close()
 
 
+def evidence_errors(generation, chunks, normalize):
+    errors = set()
+    ids = set(generation["source_ids"])
+    evidence = generation["evidence"]
+    if ids - {e["source_id"] for e in evidence}:
+        errors.add("missing_evidence")
+    if any(not 1 <= i <= len(chunks) for i in ids):
+        errors.add("unknown_source")
+    for entry in evidence:
+        i = entry["source_id"]
+        if i not in ids:
+            errors.add("undeclared_source")
+        if not 1 <= i <= len(chunks):
+            errors.add("unknown_source")
+        elif normalize(entry["quote"]) not in normalize(chunks[i - 1]["text"]):
+            errors.add("quote_mismatch")
+    return sorted(errors)
+
+
+def evaluate_selection(rag, item, chunks):
+    row = dict(id=item["id"], answerable=item["answerable"])
+    selected = []
+    start = perf_counter()
+    try:
+        selected = select_verses(rag.generator.llm, item["question"], chunks)
+    except json.JSONDecodeError:
+        row["status"] = "invalid_json"
+    except InvalidReference:
+        row["status"] = "invalid_reference"
+    except ValueError:
+        row["status"] = "invalid_schema"
+    else:
+        row["status"] = "accepted" if selected else ("no_sources" if chunks else "empty_retrieval")
+    row["elapsed_ms"] = (perf_counter() - start) * 1000
+    row["source_ids"] = list(dict.fromkeys(v["chunk_id"] for v in selected))
+    row["verse_ids"] = [(v["chunk_id"], v["start_verse"]) for v in selected]
+    if item["answerable"]:
+        cited = [c for c in chunks if c["chunk_id"] in row["source_ids"]]
+        row["gold"] = evaluate_question(cited, **gold_for(item))
+        row["verse_gold"] = evaluate_question(selected, **gold_for(item))
+    return row
+
+
 def evaluate_one(rag, item, chunks):
     row = dict(id=item["id"], answerable=item["answerable"], source_ids=[])
     with patch.object(rag, "validate_evidence", wraps=rag.validate_evidence) as validate:
@@ -53,6 +97,7 @@ def evaluate_one(rag, item, chunks):
                 row["status"] = "accepted"
             elif validate.call_args.args[0]["source_ids"]:
                 row["status"] = "rejected_evidence"
+                row["errors"] = evidence_errors(validate.call_args.args[0], chunks, rag.normalize_text)
             else:
                 row["status"] = "no_sources"
         row["elapsed_ms"] = (perf_counter() - start) * 1000
@@ -70,12 +115,15 @@ def summarize(rows):
         unanswerable=Counter(r["status"] for r in rows if not r["answerable"]),
         gold_hits=sum(r["gold"]["hit"] for r in answerable),
         gold_full=sum(r["gold"]["full_coverage"] for r in answerable),
+        errors=Counter(e for r in rows for e in r.get("errors", [])),
+        verse_metrics={key: mean(r["verse_gold"][key] for r in answerable)
+                       for key in answerable[0]["verse_gold"]} if answerable and "verse_gold" in answerable[0] else {},
         avg_ms=mean(times), p50_ms=calculate_percentile(times, 50),
         p95_ms=calculate_percentile(times, 95),
     )
 
 
-def run():
+def run(compare_selection=False):
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                       HF_HUB_DISABLE_TELEMETRY="1", ANONYMIZED_TELEMETRY="False",
                       LANGCHAIN_TRACING_V2="false", LANGSMITH_TRACING="false",
@@ -110,6 +158,10 @@ def run():
                              quantization=info["details"]["quantization_level"],
                              bytes_loaded=info["size"], vram_bytes=info["size_vram"],
                              context_length=info.get("context_length"), preload_ms=load_ms)
+        if compare_selection:
+            selected = [evaluate_selection(rag, q, chunks) for q, chunks in cached]
+            results[name + "/extractive"] = dict(rows=selected, summary=summarize(selected),
+                                                  model=name)
     now = datetime.now().astimezone()
     target = RESULTS / f"generators_dev_{now:%Y%m%d_%H%M%S_%f}.json"
     with target.open("x", encoding="utf8") as f:
@@ -121,12 +173,15 @@ def run():
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--compare-selection", action="store_true")
+    args = parser.parse_args()
     try:
         with open(os.devnull, "w") as sink, redirect_stdout(sink), redirect_stderr(sink):
-            filename, results = run()
+            filename, results = run(args.compare_selection)
     except Exception as exc:
         raise SystemExit(f"Generator benchmark failed ({type(exc).__name__})") from None
     print(filename)
     for model, data in results.items():
-        print(model, data["quantization"], data["bytes_loaded"], data["vram_bytes"],
-              data["context_length"], data["summary"])
+        print(model, data["summary"])

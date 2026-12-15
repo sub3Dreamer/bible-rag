@@ -425,3 +425,25 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 python -B -m scripts.benchmark_generators
 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
 ```
+
+## 2026-12-15 절 ID 선택과 인용 검증 실험
+
+`python -B -m scripts.benchmark_generators --compare-selection` 실행. Windows Conda Python 3.12.15, 로컬 Qwen2.5 Q4_K_M 3B·7B, 온도 0. v3 해시와 dev 답변 가능 28건의 Top5 순서를 검증하고 dev 30건의 기본 검색 결과를 메모리에서 공유했다. 조건별 1회. 검색·사전 적재 제외, 시간은 30건 기준 ms.
+
+| 모델·방식 | 유효 출처 /28 | 청크 Hit/Full | 평균/P50/P95 |
+|---|---:|---:|---:|
+| 3B 기존 | 9 | 7/5 | 2008/1792/3669 |
+| 3B 추출 | 26 | 18/12 | 623/355/917 |
+| 7B 기존 | 12 | 11/6 | 4047/3392/9153 |
+| 7B 추출 | 25 | 20/12 | 755/713/1057 |
+
+기존 근거 거절 16·12건 모두 인용 불일치가 있었고 3B 한 건은 범위 밖 출처도 포함했다. 추출 방식은 요청별 ID 목록만 받아 Python이 해당 절과 참조를 구성한다. 잘못된 참조는 전체 거절(3B 2건, 7B 1건), 7B는 추가로 2건 미선택. 답변 불가 2건은 네 조건 모두 보류했다.
+
+| 선택 절 기준 /28 | Hit | MRR | Range Recall | Verse Recall | Full |
+|---|---:|---:|---:|---:|---:|
+| 3B | 17 | 0.5714 | 0.5893 | 0.4093 | 9 |
+| 7B | 18 | 0.5250 | 0.6250 | 0.4300 | 9 |
+
+청크는 검색순, 선택 절은 모델 반환순으로 평가했다. 유효 선택 중 9·7건은 Gold 절과 겹치지 않았다. 추출은 자유 서술을 생략하므로 시간 차이와 구조 통과 증가를 답변 품질 개선으로 해석할 수 없다. 기본 서비스 유지. 다음은 관련성·주장 근거성·완전성과 보류 적절성 평가다.
+
+결과 `data/evaluation/results/generators_dev_20261215_102517_263192.json`에 해시, 설정, ID, 지표를 저장했다. 기존 회귀 범위에 신규 17개를 포함해 155개 통과(30.53초).
