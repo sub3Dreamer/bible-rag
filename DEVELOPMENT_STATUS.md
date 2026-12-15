@@ -407,3 +407,21 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 ### 2026-12-15 로컬 Ollama 실측
 
 승인 후 python -B -m scripts.benchmark_service --ollama 실행. 위와 동일한 기본 서비스와 dev 30문항, qwen2.5:3b, temperature 0, JSON, 1회. 결과 data/evaluation/results/service_ollama_dev_20261215_100551_132563.json. 답변 가능 28건의 Top5 순서 일치. 서비스 출처 검증 통과 9건, 보류 19건. 통과 9건 중 Gold 범위 적중 7건, 완전 확보 5건. q008·q016은 출처 청크와 Gold가 겹치지 않았다. 답변 불가 2건 모두 서비스 보류. JSON 및 스키마 오류 0건. 평균/P50/P95 3736.22/1877.29/4735.59ms(첫 호출 포함). 서비스 보류에는 모델 자체 보류와 근거 검증 실패가 합산된다. Gold 평가는 출처 청크 기준이며 답변 의미 및 인용문 자체의 정답 여부는 추가 평가가 필요하다.
+
+## 2026-12-15 — 로컬 Qwen2.5 3B/7B 비교
+
+승인 후 Ollama 저장소에 qwen2.5:7b를 다운로드했다. app/rag/service.py에서 answer_from_chunks를 분리해 ask와 평가가 동일 검증을 사용한다. scripts/benchmark_generators.py 및 tests/test_generator_comparison.py 추가, ROADMAP.md 갱신. Windows Python 3.12.15, Ollama 0.40.22, Q4_K_M, 4096 컨텍스트, GPU 적재 100%, temperature 0, JSON. 기존 v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8 확인. E5-small Exact + 정규식 BM25 50/10/5, 5절. dev 30건을 한 번 검색하고 두 모델에 같은 결과를 제공했다. 답변 가능 28건의 순서는 이전 기준과 모두 일치했다. 3B 다음 7B 순으로 사전 로딩 후 문항별 1회 생성했다.
+
+| 모델 및 digest 앞 12자 | 출처 통과 | 근거 검증 거절 | 출처 미제시 | Gold 적중/완전 | 평균/P50/P95 ms | 적재 VRAM GB |
+|---|---:|---:|---:|---|---|---:|
+| 3B 357c53fb659c | 9 | 16 | 3 | 7/5 | 1996.67/1773.84/3662.79 | 2.16 |
+| 7B 845dbda0ea48 | 12 | 12 | 4 | 11/6 | 4006.25/3361.61/9050.09 | 4.76 |
+
+답변 가능 28건 기준. 답변 불가 2건은 각 모델 모두 출처 미제시로 보류했다. JSON/스키마 오류는 0건이다. 지연은 30건 전체 생성과 검증 시간이며 검색과 모델 사전 로딩은 제외했다. VRAM은 Ollama /api/ps의 적재 시점 값이다. 통과했으나 Gold에 겹치지 않는 출처는 3B q008·q016, 7B q017이었다. Gold는 인용된 청크 범위 기준이다. 의미 정확성과 일반화에는 별도 평가가 필요하다. 7B는 평균 지연 약 2배로 후보로 두고 다음 단계에서 인용 검증 실패를 진단한다.
+
+결과 data/evaluation/results/generators_dev_20261215_101423_744478.json. 회귀 테스트 138개 통과(신규 4개 포함, 27.32초).
+
+```powershell
+python -B -m scripts.benchmark_generators
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short
+```

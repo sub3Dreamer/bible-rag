@@ -44,6 +44,10 @@ class BibleRAG:
             k=k,
         )
 
+        return self.answer_from_chunks(question, chunks)
+
+    def answer_from_chunks(self, question: str, chunks: list[dict]) -> dict:
+        """이미 검색한 청크를 사용해 답변을 생성하고 근거를 검증한다."""
         # 3. 검색 결과가 없는 경우
         if not chunks:
             return {
