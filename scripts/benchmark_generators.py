@@ -131,7 +131,9 @@ def summarize(rows):
     )
 
 
-def run(compare_selection=False, quality=False):
+def run(compare_selection=False, quality=False, *, review_session=None):
+    if review_session is not None and not quality:
+        raise ValueError("Review requires quality grading")
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                       HF_HUB_DISABLE_TELEMETRY="1", ANONYMIZED_TELEMETRY="False",
                       LANGCHAIN_TRACING_V2="false", LANGSMITH_TRACING="false",
@@ -172,6 +174,8 @@ def run(compare_selection=False, quality=False):
             results[name + "/extractive"] = dict(rows=selected, summary=summarize(selected),
                                                   model=name)
     if quality:
+        if review_session is not None:
+            review_session.capture(cached, pending)
         review(local_api, pending)
         for data in results.values():
             data["summary"]["quality"] = quality_summary(data["rows"])
