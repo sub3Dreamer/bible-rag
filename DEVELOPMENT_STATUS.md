@@ -685,3 +685,11 @@ Windows Conda에서 Python 테스트 289개 통과(34.00초). 로컬 HTML과 모
 브라우저의 질문 요청을 POST /v1/ask/stream으로 연결했다. UTF-8 디코더와 이벤트 경계 버퍼를 사용해 검색·생성·검증 진행 상태를 알리고 최종 result에서 답변과 출처를 표시한다. error와 완료 이벤트 없는 연결 종료는 재시도 가능한 상태로 표시한다. 구절 검색은 기존 JSON API를 사용한다. 상태 알림, 입력 필드 설명, 키보드 포커스 표시를 보강했다.
 
 Python 테스트 289개 통과(38.31초). Chrome 모의 스트림에서 한글 바이트 분할, 검증 전 답변 미표시, 연결 종료와 시간 초과, 500px 화면을 확인했다. 실제 로컬 ASGI 점검에서 q003은 출처 1건과 함께 응답하고 q025는 보류했다. 브라우저와 실제 백엔드를 동시에 연결한 검증에서는 완료 신호를 받지 못했다. 해당 E2E 확인은 11단계에 남겨 뒀다. 성능 비교는 수행하지 않았다.
+
+## 2026-12-16 11-1 브라우저 E2E
+
+Windows Conda bible-rag Python 3.12.15에서 로컬 Ollama를 실행한 상태로 python -B -m scripts.check_browser를 실행한다. scripts/check_browser.py는 임시 포트에서 Uvicorn을 시작하고 별도 프로필의 헤드리스 Chrome을 DevTools로 제어한다. 고정 시간 대기 대신 화면의 요청 상태와 결과를 확인한다. 제품 코드와 기본 검색·생성 설정은 유지했다.
+
+Gold Standard v3 SHA-256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 첫 실행은 샌드박스에서 페이지 확인 단계 중 PermissionError로 종료됐다. 승인된 샌드박스 외부 실행 1회에서 dev q003 검색 5건, SSE 답변 인용 1건, q025 보류 및 인용 0건을 확인했다. 검색과 인용 링크에서 구절 창 열기·닫기 및 포커스 복귀를 확인했다. API 요청은 총 3건이다. Python 소켓 감사에서 차단은 없었으며 Chrome 및 Ollama 프로세스의 통신은 감사 범위 밖이다.
+
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 결과 289개 통과(32.64초). 두 사례의 연결 검증으로 답변 정확도나 성능 변화는 판단하지 않는다. 다음 작업은 dev 검색·생성 품질 회귀 점검이다.
