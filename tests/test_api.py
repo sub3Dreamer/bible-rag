@@ -25,6 +25,42 @@ def pair():
     factory.assert_called_once_with()
 
 
+@pytest.mark.parametrize("path", ["/v1/search", "/v1/ask", "/v1/ask/stream", "/v1/metrics"])
+@pytest.mark.parametrize("origin", ["https://other.invalid", "null", HOST + ":8080", "https://127.0.0.1"])
+def test_foreign_origin_stops_before_backend(pair, path, origin):
+    client, service = pair
+    headers = {"Origin": origin}
+    if path == "/v1/metrics":
+        response = client.get(path, headers=headers)
+    else:
+        response = client.post(path, json={"question": "private"}, headers=headers)
+    assert response.status_code == 403
+    assert response.json() == {"code": "forbidden_origin"}
+    assert response.headers["cache-control"] == "no-store"
+    assert not service.mock_calls
+
+
+def test_duplicate_origin_rejected(pair):
+    client, service = pair
+    response = client.get("/v1/metrics", headers=[("Origin", HOST), ("Origin", HOST)])
+    assert response.status_code == 403
+    assert not service.mock_calls
+
+
+@pytest.mark.parametrize("origin", [HOST, "http://localhost:8000"])
+def test_same_origin_browser_and_security_headers(pair, origin):
+    client, _ = pair
+    response = client.post(origin + "/v1/ask", headers={"Origin": origin},
+                           json={"question": "private"})
+    assert response.status_code == 200
+    for result in (response, client.get("/"), client.get("/assets/app.js"),
+                   client.get("/v1/metrics"), client.post("/v1/ask", json={})):
+        assert result.headers["x-content-type-options"] == "nosniff"
+        assert result.headers["cross-origin-resource-policy"] == "same-origin"
+        assert result.headers["cache-control"] == "no-store"
+        assert "access-control-allow-origin" not in result.headers
+
+
 def test_search_defaults_and_metadata(pair):
     client, service = pair
     result = client.post("/v1/search", json={"question": "  query  "})

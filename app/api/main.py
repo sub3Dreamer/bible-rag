@@ -54,14 +54,21 @@ def create_app(factory=local_service, *, runtime_factory=LocalRuntime):
 
     @api.middleware("http")
     async def protect_response(request, call_next):
-        try:
-            with tracing_context(enabled=False, parent=False):
-                response = await call_next(request)
-        except Exception as exc:
-            status, code = error_info(exc)
-            request.state.outcome = code
-            response = JSONResponse({"code": code}, status_code=status)
+        origins = request.headers.getlist("origin")
+        expected = f"{request.scope['scheme']}://{request.headers.get('host', '')}"
+        if origins and origins != [expected]:
+            response = JSONResponse({"code": "forbidden_origin"}, status_code=403)
+        else:
+            try:
+                with tracing_context(enabled=False, parent=False):
+                    response = await call_next(request)
+            except Exception as exc:
+                status, code = error_info(exc)
+                request.state.outcome = code
+                response = JSONResponse({"code": code}, status_code=status)
         response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
         return response
 
     api.add_middleware(ObserveRequests)

@@ -739,3 +739,9 @@ scripts/diagnose_reproducibility.py 및 tests/test_diagnose_reproducibility.py �
 작업 집합은 Windows Get-Process, 장치 전체 VRAM은 nvidia-smi로 채취했다. 수집 간격은 한 표본의 수집 시간에 1초 대기를 더한 값이다. 실행별 주기 표본은 46/42/48개이며 짧은 피크는 놓칠 수 있다. Ollama 작업 집합은 이름이 ollama로 시작하는 프로세스의 합계이며 공유 메모리 중복 및 프로세스명의 영향을 받는다. 장치 VRAM에는 다른 앱이 포함되고 실행별 시작값이 달랐다. Ollama 모델 VRAM은 /api/ps의 size_vram으로 기록했다. 세 번째 실행은 기존 모델의 자연 만료 후 시작했다. 적재 후 30건의 Ollama load_duration 평균/P50/P95는 2차 15.32/13.87/26.60ms, 3차 14.79/13.04/28.31ms였다. 생성이 전체 지연의 대부분을 차지했다. 11-2는 서비스 직접 호출이므로 ASGI 경로와 실행 조건이 다르다. 이번 지연은 운영 용량이나 품질 회귀 판정에 사용하지 않았다.
 
 pytest 기존 명령으로 301개 통과(31.51초). 최초 시도의 Windows PowerShell 실행 파일 경로 오류는 시스템 디렉터리에서 찾도록 수정했다.
+
+## 2026-12-16 11-4 로컬 API 보안 회귀 테스트
+
+app/api/main.py에서 Origin이 있으면 요청 스킴과 Host로 만든 출처 하나와 정확히 일치해야 한다. 외부 출처, 다른 포트·스킴, null 및 중복 Origin은 백엔드 실행 전에 403으로 거부한다. Origin이 없는 로컬 클라이언트는 기존 Host 검사를 거친다. 응답에 X-Content-Type-Options nosniff와 Cross-Origin-Resource-Policy same-origin을 적용했다. 배포 범위는 루프백 단일 출처이며 이 검사는 클라이언트 신원을 인증하지 않는다.
+
+tests/test_api.py에 합성 입력 기반 19건을 추가했다. 변경 전 19건 실패, 변경 후 해당 파일 41건 통과. Windows Conda Python 3.12.15에서 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short 결과 320건 통과(31.62초). 기존 오류·통계 비식별, SSE 및 소켓 감사 테스트 포함. python -B -m scripts.check_browser 실제 Chrome → FastAPI → Ollama 1회 통과. q003 검색 5건과 인용 1건, q025 보류와 인용 0건 확인. Python 소켓 감사 범위 밖인 별도 프로세스의 통신 및 운영체제 로그는 미검증이다. 성능 재측정은 생략했다. 다음 작업은 실행 환경 재현성 점검과 Docker 검토다.
