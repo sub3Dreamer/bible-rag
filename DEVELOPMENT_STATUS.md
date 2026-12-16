@@ -757,3 +757,9 @@ scripts/check_environment.py와 tests/test_check_environment.py를 추가했다.
 README를 로컬 실행, 현재 서비스 기능, v3 dev 검색 기준선 및 테스트 진입점 중심으로 정리했다. docs/architecture.md에 데이터 준비, Exact Dense·BM25·RRF, 생성·인용 검증, API·SSE·캐시, 선택형 LangGraph 경로를 기록했다. 검색 지표는 11-2, 지연은 11-3의 값을 인용했다. 이번에는 재측정 없이 코드와 기존 기록을 대조했다.
 
 문서의 로컬 링크 13개와 Python 모듈 참조 8개를 확인했다. Windows Conda Python 3.12.15에서 기존 pytest 명령으로 325개 통과(31.08초). 다음 작업은 실험 보고서 작성이다.
+
+## 2026-12-16 11-7 실험 보고서
+
+docs/experiments.md에 기본 검색 기준선, 후보 누락과 결합 순위 실패, dev 선정과 고정 test 비교, 생성·인용 검증, 사람·자동 채점 한계, 지연·자원 사용량을 정리했다. README와 ROADMAP.md에서 보고서 및 다음 단계로 연결했다. 기존 비식별 집계와 평가 코드를 근거로 작성했고 모델이나 평가를 재실행하지 않았다.
+
+Windows Conda Python에서 보고서와 README의 로컬 링크 15개, 후보 실패 분해 및 test 지연 비율을 확인했다. git diff --check 통과. 문서 변경이므로 전체 pytest는 재실행하지 않았다. 다음 작업은 라이선스 확인이다.
