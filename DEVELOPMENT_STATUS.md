@@ -751,3 +751,9 @@ tests/test_api.py에 합성 입력 기반 19건을 추가했다. 변경 전 19�
 Windows Native Conda bible-rag Python 3.12.15, pip 26.2.2에서 python -B -m scripts.check_environment 실행. requirements.txt의 138개 고정 버전이 모두 일치하고 pip 제외 추가 패키지 0개, pip check 통과. UTF-16을 UTF-8로 변환하고 Git 기준본과 줄별 내용 일치를 확인했다. python -B -m pip --isolated --disable-pip-version-check install --dry-run --no-index --no-cache-dir -r requirements.txt 성공. 기존 환경의 설치 충족 여부를 확인했으며 새 환경 설치는 미검증이다.
 
 scripts/check_environment.py와 tests/test_check_environment.py를 추가했다. 11-4와 같은 pytest 명령으로 325건 통과(30.60초). README 실행 절차 및 docs/environment.md에 준비 조건을 기록했다. Docker CLI가 PATH에 없어 정적 검토만 수행했다. Windows 설치 메타데이터의 Linux 조건부 의존성 후보 7개, 루프백 통신과 자산 마운트 제약을 확인해 Windows를 기준 환경으로 유지한다. 검색·생성 성능은 이번 점검 대상에서 제외했다. 다음 작업은 README와 아키텍처 문서 최신화다.
+
+## 2026-12-16 11-6 README 및 아키텍처 문서 최신화
+
+README를 로컬 실행, 현재 서비스 기능, v3 dev 검색 기준선 및 테스트 진입점 중심으로 정리했다. docs/architecture.md에 데이터 준비, Exact Dense·BM25·RRF, 생성·인용 검증, API·SSE·캐시, 선택형 LangGraph 경로를 기록했다. 검색 지표는 11-2, 지연은 11-3의 값을 인용했다. 이번에는 재측정 없이 코드와 기존 기록을 대조했다.
+
+문서의 로컬 링크 13개와 Python 모듈 참조 8개를 확인했다. Windows Conda Python 3.12.15에서 기존 pytest 명령으로 325개 통과(31.08초). 다음 작업은 실험 보고서 작성이다.
