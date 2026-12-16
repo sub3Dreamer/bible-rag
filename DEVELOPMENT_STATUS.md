@@ -745,3 +745,9 @@ pytest 기존 명령으로 301개 통과(31.51초). 최초 시도의 Windows Pow
 app/api/main.py에서 Origin이 있으면 요청 스킴과 Host로 만든 출처 하나와 정확히 일치해야 한다. 외부 출처, 다른 포트·스킴, null 및 중복 Origin은 백엔드 실행 전에 403으로 거부한다. Origin이 없는 로컬 클라이언트는 기존 Host 검사를 거친다. 응답에 X-Content-Type-Options nosniff와 Cross-Origin-Resource-Policy same-origin을 적용했다. 배포 범위는 루프백 단일 출처이며 이 검사는 클라이언트 신원을 인증하지 않는다.
 
 tests/test_api.py에 합성 입력 기반 19건을 추가했다. 변경 전 19건 실패, 변경 후 해당 파일 41건 통과. Windows Conda Python 3.12.15에서 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=short 결과 320건 통과(31.62초). 기존 오류·통계 비식별, SSE 및 소켓 감사 테스트 포함. python -B -m scripts.check_browser 실제 Chrome → FastAPI → Ollama 1회 통과. q003 검색 5건과 인용 1건, q025 보류와 인용 0건 확인. Python 소켓 감사 범위 밖인 별도 프로세스의 통신 및 운영체제 로그는 미검증이다. 성능 재측정은 생략했다. 다음 작업은 실행 환경 재현성 점검과 Docker 검토다.
+
+## 2026-12-16 11-5 실행 환경 및 Docker 검토
+
+Windows Native Conda bible-rag Python 3.12.15, pip 26.2.2에서 python -B -m scripts.check_environment 실행. requirements.txt의 138개 고정 버전이 모두 일치하고 pip 제외 추가 패키지 0개, pip check 통과. UTF-16을 UTF-8로 변환하고 Git 기준본과 줄별 내용 일치를 확인했다. python -B -m pip --isolated --disable-pip-version-check install --dry-run --no-index --no-cache-dir -r requirements.txt 성공. 기존 환경의 설치 충족 여부를 확인했으며 새 환경 설치는 미검증이다.
+
+scripts/check_environment.py와 tests/test_check_environment.py를 추가했다. 11-4와 같은 pytest 명령으로 325건 통과(30.60초). README 실행 절차 및 docs/environment.md에 준비 조건을 기록했다. Docker CLI가 PATH에 없어 정적 검토만 수행했다. Windows 설치 메타데이터의 Linux 조건부 의존성 후보 7개, 루프백 통신과 자산 마운트 제약을 확인해 Windows를 기준 환경으로 유지한다. 검색·생성 성능은 이번 점검 대상에서 제외했다. 다음 작업은 README와 아키텍처 문서 최신화다.

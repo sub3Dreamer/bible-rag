@@ -235,12 +235,13 @@ python -m scripts.test_hybrid_candidate_depth
 ### 6.1 개발 환경 구성
 
 ```bash
-conda create -n bible-rag python=3.12
+conda create -n bible-rag python=3.12.15
 conda activate bible-rag
 python -m pip install -r requirements.txt
+python -B -m scripts.check_environment
 ```
 
-프로젝트 루트의 `.env.example`을 참고하여 `.env`를 구성합니다. 로컬 경로로 실행하더라도 외부 추적 설정과 API 사용 여부를 확인해야 합니다.
+기본 FastAPI 실행에 필요한 모델과 로컬 데이터 경로, 오프라인 검사 및 Docker 적용 조건은 [실행 환경 문서](docs/environment.md)를 참고하세요. 인덱싱 스크립트는 별도로 환경 설정을 불러오므로 실행 전 외부 추적과 API 사용 여부를 확인하세요.
 
 ### 6.2 데이터 준비 및 인덱싱
 
