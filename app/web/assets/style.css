@@ -19,14 +19,21 @@ textarea {display:block;padding:10px 0;width:100%;border:0;outline:none;resize:v
 button {font:inherit;color:white;background:#205844;padding:10px 18px;border:none;border-radius:24px;cursor:pointer}
 button:hover {background:#32735b}
 button:disabled {opacity:.55;cursor:wait}
-button:focus-visible,summary:focus-visible {outline:3px solid #bd7024;outline-offset:3px}
+button:focus-visible,a:focus-visible {outline:3px solid #bd7024;outline-offset:3px}
 #examples {flex-wrap:wrap;justify-content:center;margin-top:18px}
 #examples button {font-size:14px;background:transparent;border:1px solid #cbd5c9;color:inherit;padding:7px 12px}
-#examples button:hover,details[open] {background:#edf3ec}
+#examples button:hover {background:#edf3ec}
 #notice {text-align:center;margin-top:10px}
 h2 {font-size:20px;margin:0 0 14px}
 article p {white-space:pre-wrap;color:#253d36}
-details {border-top:1px solid #dbe3da;padding:12px}
-summary {cursor:pointer;font-weight:bold}
-details p {margin-top:12px}
-@media(max-width:520px){main{padding-inline:14px} form,article{padding:16px} .bar button{flex-shrink:0} small{max-width:150px}}
+.actions {display:flex;flex-wrap:wrap;gap:8px}
+.secondary {background:#edf3ec;color:#205844;border:1px solid #cbd5c9}
+.secondary:hover {background:#e0ebe1}
+.passages {padding-inline-start:24px}
+.passages li {padding:6px 0}
+.passages a {color:#205844;font-weight:bold;text-underline-offset:3px}
+dialog {width:min(640px,calc(100% - 28px));max-height:85vh;border:1px solid #cbd5c9;border-radius:20px;padding:22px;color:inherit;overflow:auto}
+dialog::backdrop {background:#183f3580}
+dialog h2 {margin:0}
+#verse-text {white-space:pre-wrap;margin-top:16px}
+@media(max-width:520px){main{padding-inline:14px} form,article{padding:16px} form .bar{align-items:flex-start;flex-direction:column}}
