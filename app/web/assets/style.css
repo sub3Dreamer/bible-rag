@@ -19,7 +19,7 @@ textarea {display:block;padding:10px 0;width:100%;border:0;outline:none;resize:v
 button {font:inherit;color:white;background:#205844;padding:10px 18px;border:none;border-radius:24px;cursor:pointer}
 button:hover {background:#32735b}
 button:disabled {opacity:.55;cursor:wait}
-button:focus-visible,a:focus-visible {outline:3px solid #bd7024;outline-offset:3px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,article:focus-visible {outline:3px solid #a65c17;outline-offset:3px}
 #examples {flex-wrap:wrap;justify-content:center;margin-top:18px}
 #examples button {font-size:14px;background:transparent;border:1px solid #cbd5c9;color:inherit;padding:7px 12px}
 #examples button:hover {background:#edf3ec}

@@ -9,6 +9,57 @@ const closeViewer = document.querySelector("#close-viewer");
 let busy = false;
 let viewerTrigger;
 
+const stageMessages = new Map([
+  ["searching", "관련 구절을 찾고 있습니다…"],
+  ["generating", "답변을 작성하고 있습니다…"],
+  ["verifying", "답변과 인용 구절을 검증하고 있습니다…"],
+]);
+const errors = new Map([
+  ["backend_busy", "다른 요청을 처리 중입니다. 잠시 후 다시 시도하세요."],
+  ["request_timeout", "처리 시간이 초과됐습니다. 다시 시도하세요."],
+  ["backend_unavailable", "로컬 모델 연결을 확인해 주세요."],
+  ["invalid_generation", "답변 형식을 검증하지 못했습니다. 다시 시도하세요."],
+]);
+
+async function readAnswer(response) {
+  if (!response.headers.get("content-type")?.startsWith("text/event-stream") || !response.body) {
+    throw new Error("Expected event stream");
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder("utf-8", {fatal: true});
+  let buffer = "";
+  try {
+    while (true) {
+      const {done, value} = await reader.read();
+      buffer += decoder.decode(value, {stream: !done});
+      // The local API sends LF-terminated event frames.
+      let boundary;
+      while ((boundary = buffer.indexOf("\n\n")) !== -1) {
+        const frame = buffer.slice(0, boundary);
+        buffer = buffer.slice(boundary + 2);
+        const lines = frame.split("\n");
+        const kind = lines.find(line => line.startsWith("event: "))?.slice(7);
+        if (!["progress", "result", "error"].includes(kind)) continue;
+        const payload = JSON.parse(lines.filter(line => line.startsWith("data: "))
+          .map(line => line.slice(6)).join("\n"));
+        if (kind === "result") {
+          if (!["answered", "abstained", "no_results"].includes(payload.status)
+              || typeof payload.answer !== "string" || !Array.isArray(payload.sources)) {
+            throw new Error("Invalid result");
+          }
+          return {result: payload};
+        }
+        if (kind === "error") return {code: payload.code};
+        if (stageMessages.has(payload.stage)) notice.textContent = stageMessages.get(payload.stage);
+      }
+      if (done) throw new Error("Stream ended before final event");
+    }
+  } finally {
+    reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
 function append(parent, tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -87,30 +138,31 @@ form.addEventListener("submit", async event => {
   }
   const isSearch = event.submitter?.value === "search";
   busy = question.readOnly = true;
+  form.setAttribute("aria-busy", "true");
   submitButtons.forEach(button => { button.disabled = true; });
-  notice.textContent = isSearch ? "관련 구절을 찾고 있습니다…" : "구절을 찾고 답변을 검증하고 있습니다…";
+  notice.textContent = isSearch ? stageMessages.get("searching") : "질문을 보내고 있습니다…";
   try {
-    const response = await fetch(isSearch ? "/v1/search" : "/v1/ask", {
+    const response = await fetch(isSearch ? "/v1/search" : "/v1/ask/stream", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({question: query}),
     });
-    const result = await response.json();
-    if (!response.ok) {
-      notice.textContent = ({
-        backend_busy: "다른 질문을 처리 중입니다. 잠시 후 다시 시도하세요.",
-        request_timeout: "처리 시간이 초과됐습니다. 다시 시도하세요.",
-        backend_unavailable: "로컬 모델 연결을 확인해 주세요.",
-      })[result.code] || "질문을 처리하지 못했습니다. 다시 시도하세요.";
+    const outcome = !response.ok ? {code: (await response.json()).code}
+      : isSearch ? {result: await response.json()} : await readAnswer(response);
+    if (!outcome.result) {
+      notice.textContent = errors.get(outcome.code) || "요청을 처리하지 못했습니다. 다시 시도하세요.";
+      if (document.activeElement === document.body) question.focus();
       return;
     }
-    display(query, result, isSearch);
+    display(query, outcome.result, isSearch);
     notice.textContent = isSearch ? "구절 검색이 완료되었습니다." : "처리가 완료되었습니다.";
     if (!isSearch) question.value = "";
   } catch {
     notice.textContent = "응답을 받지 못했습니다. 서버 연결을 확인해 주세요.";
+    if (document.activeElement === document.body) question.focus();
   } finally {
     busy = question.readOnly = false;
+    form.setAttribute("aria-busy", "false");
     submitButtons.forEach(button => { button.disabled = false; });
   }
 });

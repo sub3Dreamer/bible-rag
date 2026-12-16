@@ -26,13 +26,13 @@
     <div id="history"></div>
     <form>
       <label for="question">성경 질문</label>
-      <textarea id="question" rows="3" maxlength="1000" required placeholder="궁금한 인물, 사건, 구절을 입력하세요"></textarea>
-      <div class="bar"><small>각 요청은 독립적으로 처리됩니다.</small><div class="actions">
+      <textarea id="question" rows="3" maxlength="1000" required aria-describedby="question-help" placeholder="궁금한 인물, 사건, 구절을 입력하세요"></textarea>
+      <div class="bar"><small id="question-help">각 요청은 독립적으로 처리됩니다.</small><div class="actions">
         <button type="submit" value="ask">질문하기 <span aria-hidden="true">↑</span></button>
         <button type="submit" value="search" class="secondary">구절 검색</button>
       </div></div>
     </form>
-    <p id="notice" role="status"></p>
+    <p id="notice" role="status" aria-atomic="true"></p>
     <div id="examples">
       <button>모세는 어떤 일을 했나요?</button>
       <button>요한복음 3장 16절을 설명해 주세요</button>
