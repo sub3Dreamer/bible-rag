@@ -1,10 +1,12 @@
 """Run from the project root with python -m app.api.main."""
 from contextlib import asynccontextmanager
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from langsmith import tracing_context
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -63,6 +65,16 @@ def create_app(factory=local_service, *, runtime_factory=LocalRuntime):
         return response
 
     api.add_middleware(ObserveRequests)
+
+    web = Path(__file__).resolve().parents[1] / "web"
+    api.mount("/assets", StaticFiles(directory=web / "assets"), name="assets")
+
+    @api.get("/", include_in_schema=False)
+    async def home():
+        return FileResponse(web / "index.html", headers={
+            "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+            "Referrer-Policy": "no-referrer",
+        })
 
     @api.get("/v1/metrics")
     async def metrics(request: Request):

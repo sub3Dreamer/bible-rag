@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>성경 탐색실 · Bible RAG</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6Q10 4 16 9Q22 4 29 6V25Q22 23 16 28Q10 23 3 25Z M16 9V28 M7 11L12 13 M20 13L25 11"/></svg>Bible RAG</strong>
+    <span>개역한글 · KRV</span>
+  </header>
+  <main>
+    <section id="intro">
+      <svg viewBox="0 0 200 80" aria-hidden="true">
+        <circle cx="100" cy="36" r="23" fill="#e4ae62" stroke="none"/>
+        <path fill="#d7dfcf" d="M5 50 Q45 23 100 53 T195 50 Q150 80 100 69 T5 50"/>
+        <path fill="#7da18a" d="M20 61 Q58 68 105 48 T191 55 Q145 54 100 70 Q50 71 20 61"/>
+        <path d="M10 47 Q50 20 100 55 T190 50 M25 60 Q60 70 100 53 T180 42 M100 8V1 M68 33H60 M132 33H140 M78 16L72 10 M122 16L128 10"/>
+      </svg>
+      <h1>성경에서 무엇을 찾고 싶으세요?</h1>
+      <p>질문에 대한 답변과 근거가 된 구절을 함께 확인하세요.</p>
+    </section>
+    <div id="history"></div>
+    <form>
+      <label for="question">성경 질문</label>
+      <textarea id="question" rows="3" maxlength="1000" required placeholder="궁금한 인물, 사건, 구절을 입력하세요"></textarea>
+      <div class="bar"><small>각 질문은 독립적으로 처리됩니다.</small><button type="submit">질문하기 <span aria-hidden="true">↑</span></button></div>
+    </form>
+    <p id="notice" role="status"></p>
+    <div id="examples">
+      <button>모세는 어떤 일을 했나요?</button>
+      <button>요한복음 3장 16절을 설명해 주세요</button>
+      <button>선한 사마리아인 비유를 알려 주세요</button>
+    </div>
+  </main>
+</body>
+</html>

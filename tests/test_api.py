@@ -93,6 +93,19 @@ def test_host_and_schema(pair):
     assert "text/event-stream" in paths["/v1/ask/stream"]["post"]["responses"]["200"]["content"]
 
 
+def test_local_web_entrypoint(pair):
+    client, service = pair
+    page = client.get("/")
+    assert page.status_code == 200 and 'lang="ko"' in page.text
+    assert "default-src 'self'" in page.headers["content-security-policy"]
+    for path in ("/assets/style.css", "/assets/app.js"):
+        assert path in page.text
+        assert client.get(path).status_code == 200
+    assert client.get("/assets/%2e%2e/index.html").status_code == 404
+    assert client.get("/assets/main.py").status_code == 404
+    service.ask.assert_not_called()
+
+
 def test_metrics_exclude_unknown_paths_and_request_content(pair):
     client, _ = pair
     client.post("/v1/ask", json={"question": "private question"})

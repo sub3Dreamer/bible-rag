@@ -1,0 +1,32 @@
+:root {background:#f8f7f1;color:#183f35;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+* {box-sizing:border-box}
+body,h1,p {margin:0}
+header,strong,.bar,#examples {display:flex;align-items:center;gap:10px}
+header,.bar {justify-content:space-between}
+header {padding:18px 5vw;border-bottom:1px solid #d9ded4;font-size:14px}
+strong {font: bold 23px Georgia,serif}
+svg {width:32px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+main {max-width:820px;margin:auto;padding:0 20px 48px}
+#intro {text-align:center;margin:clamp(32px,11vh,130px) auto 36px}
+#intro svg {width:190px;stroke-width:1.2}
+h1 {font: bold clamp(26px,4vw,39px)/1.4 "Batang",serif;letter-spacing:-.05em;margin:12px 0}
+p,small {color:#52675f}
+form,article {background:white;border:1px solid #d0dacf;border-radius:20px;padding:22px;margin-top:24px}
+form {box-shadow:0 10px 32px #29402e0b}
+form:focus-within {border-color:#377760}
+label,h3 {font-size:14px;font-weight:bold}
+textarea {display:block;padding:10px 0;width:100%;border:0;outline:none;resize:vertical;font:inherit;color:inherit}
+button {font:inherit;color:white;background:#205844;padding:10px 18px;border:none;border-radius:24px;cursor:pointer}
+button:hover {background:#32735b}
+button:disabled {opacity:.55;cursor:wait}
+button:focus-visible,summary:focus-visible {outline:3px solid #bd7024;outline-offset:3px}
+#examples {flex-wrap:wrap;justify-content:center;margin-top:18px}
+#examples button {font-size:14px;background:transparent;border:1px solid #cbd5c9;color:inherit;padding:7px 12px}
+#examples button:hover,details[open] {background:#edf3ec}
+#notice {text-align:center;margin-top:10px}
+h2 {font-size:20px;margin:0 0 14px}
+article p {white-space:pre-wrap;color:#253d36}
+details {border-top:1px solid #dbe3da;padding:12px}
+summary {cursor:pointer;font-weight:bold}
+details p {margin-top:12px}
+@media(max-width:520px){main{padding-inline:14px} form,article{padding:16px} .bar button{flex-shrink:0} small{max-width:150px}}
