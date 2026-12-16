@@ -693,3 +693,14 @@ Windows Conda bible-rag Python 3.12.15에서 로컬 Ollama를 실행한 상태�
 Gold Standard v3 SHA-256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 첫 실행은 샌드박스에서 페이지 확인 단계 중 PermissionError로 종료됐다. 승인된 샌드박스 외부 실행 1회에서 dev q003 검색 5건, SSE 답변 인용 1건, q025 보류 및 인용 0건을 확인했다. 검색과 인용 링크에서 구절 창 열기·닫기 및 포커스 복귀를 확인했다. API 요청은 총 3건이다. Python 소켓 감사에서 차단은 없었으며 Chrome 및 Ollama 프로세스의 통신은 감사 범위 밖이다.
 
 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 결과 289개 통과(32.64초). 두 사례의 연결 검증으로 답변 정확도나 성능 변화는 판단하지 않는다. 다음 작업은 dev 검색·생성 품질 회귀 점검이다.
+
+## 2026-12-16 11-2 기본 경로 품질 회귀 점검
+
+scripts/check_quality_regression.py와 tests/test_quality_regression.py 추가. Windows Conda bible-rag Python 3.12.15, Gold Standard v3 SHA-256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. python -B -m scripts.check_quality_regression 2회. 8-6 integrated_dev_20261215_154408_230833.json의 baseline과 동일한 모델 digest의 Qwen2.5 3B, 온도 0, Exact E5-small + BM25 + RRF 50/10 Top5. 7B 사후 자동 채점. prepare_dev로 순위 확인 후 매회 답변 가능 28건 별도 실검색, dev 30건 BibleRAG.ask 재검색·생성. 과거 8-6은 그래프와 교대 실행했고 이번에는 기본 경로만 실행했다. 비교에 필요한 비식별 기준 파일은 로컬에 있어야 한다.
+
+두 실행 모두 기준 대비 차이를 감지해 종료 코드 1. Top5 ID와 순서는 30/30 동일했다. 답변 가능 28건 Hit@5 .785714, MRR@5 .610714, Range Recall .767857, Verse Recall .641632, Full Coverage .464286으로 모두 변화 없음. 출처 통과 10→9, 인용 청크 Hit 8→7, Full 5→5. q024만 응답에서 보류로 바뀌었다. 답변 불가 2/2 보류 및 생성 형식 오류 0건 유지. 7B 관련성·근거·완전성 동시 통과 6/10→4/9. q003·q010 판정 변경, q024 채점 제외. 자동 판정은 사람 평가와 다를 수 있다.
+
+평균/P50/P95 ms 기준 검색은 이전 Hybrid 비교 36.74/35.79/45.73, 이번 37.44/36.81/46.46 및 35.30/34.69/41.72. 검색 포함 ask는 8-6 2006/1641/3805, 이번 2311/1851/4644 및 2080/1853/3767. 실행 순서와 부하 차이로 지연 변화의 원인을 단정하지 않는다.
+
+별도 prepare_dev 검색 후 q024만 benchmark_generators.evaluate_one으로 같은 청크에 2회 생성한 결과 모두 accepted. 전체 실행의 보류 원인은 미확정이다. 후속 실험에서 전체 순서와 단독 실행을 대조하고 생성 시 출처 미제시와 검증 탈락을 구분한다. q003·q010은 생성과 채점 변동을 분리해 확인한다. 기본값 유지.
+python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 결과 295개 통과(30.92초).
