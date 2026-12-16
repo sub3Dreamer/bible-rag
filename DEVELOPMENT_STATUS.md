@@ -704,3 +704,15 @@ scripts/check_quality_regression.py와 tests/test_quality_regression.py 추가. 
 
 별도 prepare_dev 검색 후 q024만 benchmark_generators.evaluate_one으로 같은 청크에 2회 생성한 결과 모두 accepted. 전체 실행의 보류 원인은 미확정이다. 후속 실험에서 전체 순서와 단독 실행을 대조하고 생성 시 출처 미제시와 검증 탈락을 구분한다. q003·q010은 생성과 채점 변동을 분리해 확인한다. 기본값 유지.
 python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 결과 295개 통과(30.92초).
+
+## 2026-12-16 11-2 후속 생성·채점 재현성
+
+scripts/diagnose_reproducibility.py 및 tests/test_diagnose_reproducibility.py 추가. Windows Conda bible-rag Python 3.12.15에서 python -B -m scripts.diagnose_reproducibility 1회 완료. 위 11-2와 동일한 v3 해시와 기본 검색 설정, 8-6 기록과 3B·7B 모델 digest 일치, 온도 0. dev 30건 기본 순차 1회, 8-6의 3B 기본·그래프 교대 1회, q024·q010·q003 순서로 문항별 기본 경로 연속 2회. 기본 경로 66회 모두 실검색 Top5 ID와 순서가 기준과 일치했다. 검증 통과한 대상 답변은 7B 최초 채점 후 같은 입력으로 1회 재채점했다. 생성 객체와 채점 입력은 메모리에서만 비교했다.
+
+세 문항 모두 4회에서 생성 객체가 각각 2종이었다. 판정 코드는 관련성·근거 지지·완전성 순으로 1이 통과다.
+
+- q024는 4/4 출처를 제시했으나 정규화 후 인용문이 지정 청크와 일치하지 않아 보류했다. 이전 별도 실행 2회 통과와 차이가 있다. 이번 연속 실행은 모델을 초기화하지 않았다.
+- q010은 4/4 기존 출처를 유지했다. 최초·재채점 4쌍 중 2쌍에서 동일 입력의 근거 지지가 111→101로 바뀌었다. 나머지 2쌍은 101 유지. 8-6은 111이었다.
+- q003은 4/4 기존 출처를 유지했고 채점 입력 2종에서 8회 모두 010이었다. 8-6은 001이었다. 당시 생성 원문이 없어 차이의 원인은 특정할 수 없다.
+
+8-6의 7B 생성 경로 및 전체 채점 순서는 재현하지 않았다. 실행 순서와 모델 상태의 인과관계는 미확정이다. 자동 채점 단일 결과로 품질 하락을 확정하지 않으며 인용 검증과 서비스 기본값을 유지한다. 위 pytest 명령으로 298개 통과(35.21초). 테스트와 실험이 일부 겹쳤으며 성능 비교는 하지 않았다. 다음 작업은 기본 경로 자원과 지연 측정이다.
