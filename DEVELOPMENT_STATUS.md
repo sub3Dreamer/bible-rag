@@ -763,3 +763,9 @@ README를 로컬 실행, 현재 서비스 기능, v3 dev 검색 기준선 및 �
 docs/experiments.md에 기본 검색 기준선, 후보 누락과 결합 순위 실패, dev 선정과 고정 test 비교, 생성·인용 검증, 사람·자동 채점 한계, 지연·자원 사용량을 정리했다. README와 ROADMAP.md에서 보고서 및 다음 단계로 연결했다. 기존 비식별 집계와 평가 코드를 근거로 작성했고 모델이나 평가를 재실행하지 않았다.
 
 Windows Conda Python에서 보고서와 README의 로컬 링크 15개, 후보 실패 분해 및 test 지연 비율을 확인했다. git diff --check 통과. 문서 변경이므로 전체 pytest는 재실행하지 않았다. 다음 작업은 라이선스 확인이다.
+
+## 2026-12-16 11-8 라이선스 1차 확인
+
+공개 자료 조회 승인 후 대한성서공회, crizin/bible-db NOTICE, Ollama 및 모델 카드·약관을 대조했다. docs/licenses.md와 docs/python-licenses.csv를 추가하고 README 출처 및 ROADMAP을 갱신했다. 기본 3B는 연구·평가 목적의 Qwen Research License다. Git 파일명 기준 KRV 원자료 경로 5개, 평가 경로 65개가 추적 중이다. 내용·이력·원격 공개 여부는 미검증이다.
+
+Windows Conda Python에서 목록 138개와 requirements.txt의 이름·버전·순서 일치, SPDX 해석 114개, 분류만 19개, 추가 확인 5개 및 문서 로컬 링크를 검증했다. 문서 작업으로 pytest와 모델 평가는 생략했다. 자체 코드 라이선스와 공개 대상은 권리자 결정이 필요하다.

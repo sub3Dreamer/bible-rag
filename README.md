@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python -B -m scripts.check_environment
 ```
 
-성경 원문과 생성된 인덱스는 별도로 준비합니다. 서비스는 BM25용 청크 파일, 같은 청크로 구성한 Chroma 컬렉션, 캐시된 E5-small 모델, 로컬 Ollama의 `qwen2.5:3b`를 사용합니다. 준비 경로와 의존성 확인 방법은 [실행 환경 문서](docs/environment.md)에 있습니다.
+서비스는 BM25용 청크 파일, 같은 청크로 구성한 Chroma 컬렉션, 캐시된 E5-small 모델, 로컬 Ollama의 `qwen2.5:3b`를 사용합니다. 준비 경로와 의존성 확인 방법은 [실행 환경 문서](docs/environment.md)에 있습니다.
 
 로컬 Ollama를 실행한 뒤 FastAPI를 시작합니다.
 
@@ -51,4 +51,4 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 
 ## 데이터 출처와 이용 조건
 
-개역한글판(KRV) 데이터의 출처는 [crizin/bible-db](https://github.com/crizin/bible-db)입니다. 성경 본문, 데이터 변환 코드, 모델 및 이 프로젝트 소스코드의 이용 조건은 각각 확인해야 합니다. 라이선스 검토와 실험 보고서는 [로드맵](ROADMAP.md)에 기록되어 있습니다.
+**성경전서 개역한글판 (대한성서공회)** · 데이터 제공 [crizin/bible-db](https://github.com/crizin/bible-db). 기본 생성 모델 Qwen2.5 3B의 사용 범위는 연구·평가이며 상업적 사용에는 별도 라이선스 요청이 필요합니다. [라이선스 점검과 배포 전 확인 사항](docs/licenses.md)
