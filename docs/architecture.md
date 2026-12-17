@@ -46,4 +46,4 @@ flowchart TD
 
 ## 선택형 실험 경로
 
-`BibleRAGGraph`는 질문 유형 분류 및 검색 라우팅, 생성 전 근거 충분성 판단, 실패 시 제한된 재검색·재생성과 인용 복구를 평가할 수 있는 LangGraph 경로다. 기본 FastAPI는 기존 `BibleRAG`를 구성한다. 경로 비교는 8-6 실험 기록을 참고한다. [그래프](../app/rag/graph.py) · [실험 이력](../DEVELOPMENT_STATUS.md)
+`BibleRAGGraph`는 질문 유형 분류 및 검색 라우팅, 생성 전 근거 충분성 판단, 실패 시 제한된 재검색·재생성과 인용 복구를 평가할 수 있는 LangGraph 경로다. 기본 FastAPI는 기존 `BibleRAG`를 구성한다. [그래프](../app/rag/graph.py) · [실험 보고서](experiments.md)

@@ -4,7 +4,7 @@
 
 ## 평가 기준
 
-Gold Standard v3를 사용했다. 검색은 dev 28건과 test 17건의 답변 가능 질문을 평가했다. 답변 불가 질문은 각각 2건과 3건이며 생성·보류 평가에서 별도로 집계한다. 전략은 dev에서 선택하고 test 전에 고정했다. v3 데이터 SHA-256과 모델·설정·반복 횟수는 [개발 기록](../DEVELOPMENT_STATUS.md)에 있다.
+Gold Standard v3를 사용했다. 검색은 dev 28건과 test 17건의 답변 가능 질문을 평가했다. 답변 불가 질문은 각각 2건과 3건이며 생성·보류 평가에서 별도로 집계한다. 전략은 dev에서 선택하고 test 전에 고정했다. 고정 v3 입력의 SHA-256은 `5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8`이다. 고정 전략 비교는 검색기별 워밍업 1회, 독립 검색 3회, 동일 Top 5로 문맥 구성 1회로 진행했다.
 
 Hit은 허용된 정답 구절과 하나라도 겹친 문항, MRR은 첫 적중 순위의 역수 평균이다. Range Recall과 Verse Recall은 각각 범위와 고유 절에 대한 커버리지를 계산한다. Full Coverage는 허용된 정답 그룹 중 하나를 완전히 포함한 문항이다.
 
@@ -56,4 +56,4 @@ test에서 검색 적중과 생성 문맥의 전체 커버리지가 각각 3건 
 
 Windows Python 3.12.15, Ollama 0.40.22, RTX 4060에서 FastAPI ASGI 순차 질의를 3회 측정했다. 모델 미적재 첫 응답은 5.27초와 8.27초였고, 후자의 Ollama 보고 적재 시간은 6.62초였다. 적재 후 dev 30건 전체 P95는 3.50~4.75초, 검색 P95는 39.48~43.00ms였다. Python/Ollama 작업 집합 표본 최대는 1,399/85MiB, Ollama 보고 모델 VRAM은 2,063MiB였다. 이 측정은 동시 부하나 브라우저 지연을 포함하지 않는다. [자원 벤치마크](../scripts/benchmark_service_resources.py)
 
-재실행에 필요한 로컬 자산은 [실행 환경 문서](environment.md)를 참고한다. 고정 test 비교에는 당시의 dev 선정 결과와 별도 실험 자산이 필요하다. 보고서는 기존 집계와 문항 ID만 인용한다. 원문과 생성 문장은 로컬 평가 과정에서만 처리한다. [실행 명령 및 반복별 기록](../DEVELOPMENT_STATUS.md)
+재실행에 필요한 로컬 자산은 [실행 환경 문서](environment.md)를 참고한다. 고정 test 비교에는 당시의 dev 선정 결과와 별도 실험 자산이 필요하다. 준비된 로컬 환경에서 `python -B -m scripts.benchmark_strategies`와 `python -B -m scripts.benchmark_strategies --split test`를 사용한다. 보고서는 기존 집계와 문항 ID만 인용한다. 원문과 생성 문장은 로컬 평가 과정에서 처리한다.
