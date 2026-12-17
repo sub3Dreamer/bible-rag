@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python -B -m scripts.check_environment
 ```
 
-서비스는 BM25용 청크 파일, 같은 청크로 구성한 Chroma 컬렉션, 캐시된 E5-small 모델, 로컬 Ollama의 `qwen2.5:3b`를 사용합니다. 준비 경로와 의존성 확인 방법은 [실행 환경 문서](docs/environment.md)에 있습니다.
+새로 복제한 저장소에서 웹 데모를 실행하려면 개역한글 원자료와 모델을 로컬에 준비하고, 같은 원자료에서 BM25 청크와 Chroma 인덱스를 생성해야 합니다. 현재 GitHub 브랜치에는 원자료 JSONL과 인덱스가 포함되지 않습니다. 이미 준비된 자산이 있다면 그대로 사용할 수 있습니다. [첫 실행 준비 절차](docs/environment.md#새-복제본에서-첫-실행)
 
 로컬 Ollama를 실행한 뒤 FastAPI를 시작합니다.
 

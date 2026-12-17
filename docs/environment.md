@@ -32,6 +32,26 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 
 승인된 로컬 자산을 준비한 뒤 `python -B -m scripts.check_api`로 검색과 JSON·SSE 응답을 확인한다. 서비스는 `python -B -m app.api.main`으로 시작하고 브라우저에서 `http://127.0.0.1:8000/`을 연다. 종료는 Ctrl+C다. 8-6 비교용 비식별 결과 파일은 품질 회귀 검사에서 별도로 사용한다.
 
+### 새 복제본에서 첫 실행
+
+1. [데이터 출처와 이용 조건](licenses.md)을 확인하고 프로젝트가 사용하는 개역한글 JSONL을 로컬 `data/raw/krv/krv_holybible.jsonl`에 준비한다. GitHub의 현재 브랜치에는 이 입력 파일이 없다.
+2. `intfloat/multilingual-e5-small`과 Ollama의 `qwen2.5:3b`를 로컬에 준비한다. 인덱스 생성 전에 E5 모델 캐시가 준비됐는지 확인한다.
+3. 저장소 루트에서 아래 앞 두 명령으로 정규화와 검증을 실행한다. 검증 출력에서 오류 0건과 예상 구절 수 31,101개를 확인한 뒤 나머지 두 명령으로 청크와 로컬 인덱스를 만든다. 검증 도구는 오류와 구절 수 차이를 출력한다.
+
+```powershell
+$env:HF_HUB_OFFLINE = "1"
+$env:TRANSFORMERS_OFFLINE = "1"
+$env:ANONYMIZED_TELEMETRY = "False"
+python -B -m scripts.normalize_data
+python -B -m scripts.validate_data
+python -B -m scripts.build_chunks
+python -B -m scripts.build_local_vector_store
+```
+
+위 절차는 새 로컬 데이터 경로에서 한 번 실행하는 기준이다. 기존 인덱스는 저장된 ID를 건너뛰므로, 다른 버전의 청크로 바꿀 경우 기존 컬렉션과 섞이지 않도록 별도 준비가 필요하다.
+
+4. 로컬 Ollama가 실행 중인 상태에서 `python -B -m app.api.main`을 실행하고 `http://127.0.0.1:8000/`에서 검색과 답변을 확인한다. 검색·생성 벤치마크를 재현하려면 별도로 고정 평가 자산을 준비한다.
+
 ## Docker 적용 판단
 
 현재 지원 기준은 Windows Native로 유지한다. 이 환경에서 Docker CLI를 찾지 못해 Linux 이미지 빌드와 실행은 미검증이다. 컨테이너 도입 전 확인할 사항은 다음과 같다.
