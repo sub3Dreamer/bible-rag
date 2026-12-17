@@ -30,6 +30,8 @@ data/chroma_local/
 
 # Bible source data
 data/processed/
+/data/raw/krv/krv_bskorea.jsonl
+/data/raw/krv/krv_holybible.jsonl
 
 # Downloaded local models
 models/
