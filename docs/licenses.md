@@ -26,3 +26,5 @@
 [패키지 점검표](python-licenses.csv)는 requirements.txt의 버전과 설치된 배포 메타데이터를 대조한 결과다. License-Expression 또는 License 필드를 packaging으로 해석한 114개는 SPDX, 분류 정보만 확인한 19개는 classifier로 표시했다. overrides, protobuf, rank-bm25, tiktoken, transformers 등 5개는 review다. 분류 정보만으로는 세부 버전과 예외를 확정하기 어렵다. 휠이나 컨테이너를 배포할 때는 실제 포함한 패키지와 번들 구성 요소의 LICENSE 및 NOTICE를 대조한다.
 
 프로젝트 자체 코드의 라이선스 선택은 권리자 결정 사항이다. 현재 Git 추적 목록에서 루트 LICENSE를 확인하지 못했다. 서드파티 표기와 별도로 자체 코드의 사용·수정·재배포 범위를 정해야 한다.
+
+현재 결정한 공개 후보와 이력 점검 범위는 [포트폴리오 공개 범위](publication.md)에 있다.
