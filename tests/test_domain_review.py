@@ -39,7 +39,7 @@ def test_history_export_and_reopen(session):
     assert edit(item, form(item)) == item
     view = passage(item, session.database)
     assert view.count("[문맥]") == 2 and "excluded" not in view and "synthetic-5" not in view
-    decide(session, "draft", title="edited", license="internal",
+    decide(session, "draft", title="edited",
            passage_ranges="TST12:1-2, TST 12:4-5")
     assert len(session.items["a"].passage_ranges) == 2
     decide(session, "reviewed")
@@ -47,6 +47,7 @@ def test_history_export_and_reopen(session):
     assert resumed.items["a"].version == 3
     out = resumed.export().read_bytes()
     assert load_entries(out) == [resumed.items["a"]]
+    assert resumed.items["a"].license == "공개 조건 미확인"
     assert b"synthetic" not in out and b"synthetic" not in resumed.history.read_bytes()
     decide(resumed, "rejected")
     with pytest.raises(ValueError):
@@ -58,10 +59,10 @@ def test_history_export_and_reopen(session):
 
 def test_approval_guards(session):
     with pytest.raises(ValueError, match="이용 조건"):
-        decide(session, "reviewed")
+        decide(session, "draft", license="internal")
     with pytest.raises(ValueError, match="수정 저장"):
-        decide(session, "reviewed", license="internal")
-    decide(session, "draft", license="internal")
+        decide(session, "reviewed", title="edited")
+    decide(session, "draft", title="edited")
     with pytest.raises(ValueError, match="표시된"):
         session.save("a", form(session.items["a"]), "reviewed", "stale")
     decide(session, "reviewed")
@@ -80,7 +81,7 @@ def test_invalid_ranges(session, invalid):
 
 def test_concurrent_edit_and_changed_source(session):
     other = reopen(session)
-    decide(session, "draft", license="internal")
+    decide(session, "draft", title="edited")
     with pytest.raises(sqlite3.IntegrityError):
         decide(other, "rejected")
     session.source.write_bytes(session.source.read_bytes() + b"\n")
@@ -101,13 +102,26 @@ def test_hidden_window(session, monkeypatch):
         monkeypatch.setattr(messagebox, "showerror", lambda *args: pytest.fail("Unexpected error"))
         window = Window(root, session)
         assert window.fields() == form(session.items["a"])
-        window.inputs["license"].delete(0, "end")
-        window.inputs["license"].insert(0, "internal")
-        window.save("draft")
+        assert window.inputs["license"].instate(["readonly"])
+        assert window.inputs["license"].get() == "공개 조건 미확인"
         window.save("reviewed")
-        window.next_draft()
+        assert session.items["a"].review_status == "reviewed"
+        assert window.inputs["license"].get() == "공개 조건 미확인"
         assert window.index == 1
+        assert window.fields() == form(session.items["b"])
         window.save("rejected")
+        assert window.index == 1
         assert [e.review_status for e in reopen(session).items.values()] == ["reviewed", "rejected"]
+        window.save("draft")
+        window.move(0)
+        window.save("draft")
+        window.move(1)
+        window.save("reviewed")
+        assert window.index == 0
+        notices = []
+        monkeypatch.setattr(messagebox, "showinfo", lambda title, text: notices.append(title))
+        window.save("reviewed")
+        assert window.index == 0
+        assert notices == ["검토 완료"]
     finally:
         root.destroy()

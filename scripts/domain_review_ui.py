@@ -18,7 +18,7 @@ class Window:
         self.root, self.review = root, review
         self.keys = list(review.items)
         self.index = next((i for i, e in enumerate(review.items.values()) if e.review_status == "draft"), 0)
-        root.title("KRV  ·  사건과 개념 검토")
+        root.title("KRV  ·  본문 검토  ·  승인 후 자동 이동")
         root.geometry("1120x720")
         root.minsize(820, 600)
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -34,7 +34,7 @@ class Window:
         self.count.pack(side="right")
         footer = ttk.Frame(root, padding=12)
         footer.pack(side="bottom", fill="x")
-        for status, title in (("draft", "수정 저장 / 재검토"), ("rejected", "반려"), ("reviewed", "승인")):
+        for status, title in (("draft", "수정 저장 / 재검토"), ("rejected", "반려"), ("reviewed", "본문 승인")):
             ttk.Button(footer, text=title, command=lambda s=status: self.save(s)).pack(side="left", padx=3)
         ttk.Button(footer, text="승인본 내보내기", command=self.export).pack(side="right")
         left = ttk.Frame(root, padding=12)
@@ -55,7 +55,8 @@ class Window:
             self.inputs[name] = widget
         ttk.Label(left, text="별칭·주제·범위는 쉼표로 구분합니다.\n"
                   "범위 예시  LUK 10:25-37, MAT 5:1-3\n"
-                  "수정 저장 시 초안으로 돌아갑니다. 원문은 입력하지 마세요.").grid(
+                  "수정 저장 시 초안으로 돌아갑니다. 원문은 입력하지 마세요.\n"
+                  "이용 조건은 읽기 전용이며 본문 승인과 별도로 확인합니다.").grid(
                       row=9, columnspan=2, sticky="w", pady=12)
         ttk.Label(root, text="KRV 본문   ·   [문맥]은 선택 범위 밖의 절입니다.").pack(pady=8)
         self.viewer = ScrolledText(root, wrap="word", width=54, padx=12, pady=8, spacing3=7)
@@ -82,9 +83,13 @@ class Window:
             if isinstance(w, ttk.Combobox):
                 w.set(value)
             else:
+                if name == "license":
+                    w.configure(state="normal")
                 start = "1.0" if isinstance(w, tk.Text) else 0
                 w.delete(start, "end")
                 w.insert(start, value)
+                if name == "license":
+                    w.configure(state="readonly")
         self.viewer.config(state="normal")
         self.viewer.delete("1.0", "end")
         self.viewer.insert("1.0", shown)
@@ -104,19 +109,25 @@ class Window:
             self.index = index
             self.refresh()
 
-    def next_draft(self):
+    def next_draft_index(self):
         for step in range(1, len(self.keys)):
             index = (self.index + step) % len(self.keys)
             if self.review.items[self.keys[index]].review_status == "draft":
-                self.move(index)
-                return
-        messagebox.showinfo("검토 진행", "다른 초안이 없습니다.")
+                return index
+        return None
+
+    def next_draft(self):
+        index = self.next_draft_index()
+        if index is None:
+            return messagebox.showinfo("검토 진행", "다른 초안이 없습니다.")
+        self.move(index)
 
     def save(self, status):
         if status != "draft" and self.fields() != self.original:
             return messagebox.showwarning("수정 중", "수정 저장 후 새 본문을 검토하세요.")
         if status == "reviewed" and not messagebox.askyesno(
-                "승인 확인", "모든 범위와 제목·별칭·요약을 대조하고 출처와 이용 조건을 확인했나요?"):
+                "본문 승인", "제목·별칭·주제·요약이 본문과 맞고 모든 범위가 정확한가요?\n"
+                "이 승인은 내용 검토만 기록합니다. 공개 여부는 별도로 확인하세요."):
             return
         if status == "rejected" and not messagebox.askyesno("반려 확인", "이 항목을 반려할까요?"):
             return
@@ -128,6 +139,12 @@ class Window:
             return messagebox.showerror("저장 실패", str(exc))
         except sqlite3.IntegrityError:
             return messagebox.showerror("저장 실패", "다른 창에서 변경되었습니다. 다시 시작하세요.")
+        if status == "reviewed":
+            index = self.next_draft_index()
+            if index is None:
+                self.refresh()
+                return messagebox.showinfo("검토 완료", "모든 항목의 검토가 끝났습니다.")
+            self.index = index
         self.refresh()
 
     def export(self):

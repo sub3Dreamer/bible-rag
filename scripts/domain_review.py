@@ -98,8 +98,8 @@ class Review:
         candidate = edit(old, fields)
         if status != "draft" and candidate != old:
             raise ValueError("수정 저장 후 본문을 다시 검토하세요.")
-        if status == "reviewed" and any(word in candidate.license for word in ("미확인", "확인 전")):
-            raise ValueError("이용 조건 확인 결과를 먼저 기록하세요.")
+        if candidate.license != old.license:
+            raise ValueError("본문 검토에서는 이용 조건을 변경할 수 없습니다.")
         if status == old.review_status and candidate == old:
             raise ValueError("변경 사항이 없습니다.")
         new = DomainEntry(**(candidate.model_dump() | dict(review_status=status, version=old.version+1)))

@@ -856,3 +856,17 @@ python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mo
 python -B -m scripts.domain_review 실행. scripts/domain_review.py와 scripts/domain_review_ui.py에 KRV 읽기 전용 범위 조회, 같은 장 앞뒤 한 절 표시, 수정·재검토·승인·반려, 초안 이동, 버전별 이력 복원과 승인 항목 JSONL 내보내기를 구현했다. 원본 초안 해시별 별도 SQLite와 승인본은 .gitignore의 data/domain/reviews/에 둔다. 원본 초안과 서비스는 자동 변경하지 않는다. docs/domain_catalog_v1.md에 절차 기록.
 
 Windows Conda bible-rag Python 3.12.15. tests/test_domain_review.py 신규 8개 통과. 합성 SQLite와 숨긴 Tk 창에서 수정·승인·반려 동작 검증. 원본 78건 편집 양식 왕복 78/78 일치. python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 363개 통과(33.14초). 실제 KRV를 표시하는 대화형 검토와 의미·권리 판정은 미실행. 승인 0건 유지. 검색 성능 미측정. 원본 바이트 변경 시 검토 이력 자동 이전 없음.
+
+## 2026-12-18 12-3 본문 승인 차단 수정
+
+scripts/domain_review.py와 scripts/domain_review_ui.py에서 이용 조건을 읽기 전용으로 유지하고 본문 승인과 공개 조건 확인을 분리했다. 기존 초안과 이력 형식 유지. 내보낸 reviewed는 본문 검토 결과이며 공개 허가는 별도 확인한다. docs/domain_catalog_v1.md와 docs/domain_metadata.md에 반영.
+tests/test_domain_review.py 8개 통과. 합성 Tk 창에서 공개 조건 미확인 그대로 승인하고 이력 및 내보내기에서 값 보존을 확인했다. Windows Conda Python 3.12.15 전체 363개 통과(31.54초). 새 검토 창 실행 및 응답 확인. 실제 항목 자동 승인 없음. 검색 변경 없음.
+
+## 2026-12-18 12-3 승인 후 자동 이동
+
+scripts/domain_review_ui.py에서 본문 승인 저장 성공 시 다음 초안으로 순환 이동한다. 초안이 없으면 완료 안내 후 현재 항목 유지. 반려·수정 저장 동작 유지. docs/domain_catalog_v1.md 갱신. Python 3.12.15 tests/test_domain_review.py 8개 통과(1.35초). 합성 Tk 창으로 순방향·처음으로 순환·완료 안내 확인. 새 창 응답 확인. 전체 회귀와 검색 평가는 이번 변경에서 미실행.
+
+## 2026-12-18 12-3 초안 78건 한정 상용 LLM 예비 검토
+
+사용자가 허용한 초기 78건에 한해 현재 Codex 대화에서 메타데이터·장절 검토 1회. docs/domain_review_v1_78.md에 해시, 판정 기준과 항목별 제안 기록. 수정 권고 3, 확인 권고 14, 잠정 적합 61. 원문 및 검색 문맥 외부 전송 없음. 초안 작성 대화와 동일하여 독립 검증이 아니며 원문 의미와 경계는 사람이 확인한다. 별도 외부 API 호출·자동 승인·정책 변경 없음.
+Python 3.12.15 scripts.check_domain_catalog 재실행으로 66권 86범위 확인. 보고서 ID·제목·범위 원본 대조 78/78 일치 및 중복 0. 이번 변경은 문서만 해당하며 pytest 및 검색 성능 평가는 미실행.
