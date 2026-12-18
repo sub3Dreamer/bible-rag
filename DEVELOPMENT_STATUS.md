@@ -809,3 +809,30 @@ Git 경로 집계에서 원자료 JSONL 2개, 부속 파일 3개, 평가 입력�
 ### 공개 저장소 첫 실행 문서 정리
 
 README에서 새 복제본의 데이터·모델 준비 절차로 연결했다. docs/environment.md에 정규화, 구절 수 검사, 청크·인덱스 생성, FastAPI 실행 순서를 추가했다. docs/licenses.md와 docs/publication.md의 현재 추적 상태를 원자료 제외 이후에 맞췄다. 로컬 링크 10개와 첫 실행 명령에서 참조하는 Python 모듈 5개를 확인했다. Windows Conda Python 3.12.15에서 기존 pytest 명령으로 325개 통과(30.83초). 새 환경 설치, 모델 다운로드, 데이터·인덱스 재생성 및 성능 재측정은 이번 문서 검증에 포함하지 않았다.
+
+## 2026-12-18 12-1 서비스와 고정 조합 재진단
+
+FastAPI main의 /v1/search 및 SSE는 runtime.search 캐시를 거쳐 service.retriever.search를 사용한다. JSON ask는 BibleRAG.ask 내부에서 직접 검색한다. 기본 Exact E5-small + 정규식 BM25 + RRF 50/10/5, format_context 그대로다. 8단계 그래프는 별도 선택 경로다. 6단계 benchmark_strategies의 routed_ce10은 장절 SQLite, 따옴표 인용 bigram BM25, 나머지 bigram Hybrid → CE10이다. 태그는 제외됐다.
+
+Windows Conda Python 3.12.15 CPU. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 비식별 결과 data/evaluation/results/trace12_dev_20261218_101032_375266.json SHA256 C4772F21D23082F9E92576B3A40776FDD6E0C2F01D4E7360010D1793E2E177E9.
+일회성 로컬 호출로 benchmark_bm25_tokenizers.load_benchmark_inputs(REFERENCE)의 검증된 5절 행렬과 benchmark_strategies의 baseline, routed_ce10 구성을 재사용했다. CE는 로컬 mMARCO mMiniLMv2 L12 H384 v1 배치 8. dev answerable 28개에 evaluate_retriever_comparison.benchmark 워밍업 1회, 독립 검색 3회. 반복 순서 변화 0건, 기존 기준 순서 28/28 일치. 별도 진단 검색의 Top5도 각 경로와 일치. 동일 결과로 ContextBuilder Parent E5 2048 대리 토큰 1회 평가, 원 청크 누락 0건. HTTP·Chroma 실서비스와 생성은 미실행. 과거 6단계 대비 두 경로 모두 품질 지표 동일.
+
+|경로|Hit@5|MRR|Range|Verse|Full@5|검색 평균/P50/P95 ms|Parent Verse 및 Full|구성 평균/P50/P95 ms|
+|---|---|---|---|---|---|---|---|---|
+|기본|22/28|.6107|.7679|.6416|13/28|34.94/34.07/45.12|.7474, 19/28|9.59/9.03/13.37|
+|고정|25/28|.8464|.8929|.7601|16/28|265.19/286.08/356.47|.8426, 22/28|9.57/9.54/17.01|
+
+기본의 Parent는 비교용이다. 별도 probe01 입력은 선한 사마리아인의 비유(따옴표 없음), 눅 10:25–37, 1회 추적만 하고 집계에서 제외했다. D/B는 각각 50개, R은 이 두 목록의 전체 RRF 합집합, CE는 상위 10개 재정렬 후 첫 관련 순위다. –는 해당 목록 내 미적중이다. P는 고정 조합 Parent의 Verse Recall이다.
+
+|ID|D|기본 B/R|bigram B/R/CE|P|
+|---|---|---|---|---|
+|probe01|–|–/–|9/22/–|0|
+|q008|41|–/45|–/78/–|0|
+|q017|–|–/–|1/5/1|1|
+|q018|3|–/12|–/10/5|.0833|
+|q019|–|–/–|14/31/–|0|
+|q021|9|–/18|10/2/2|1|
+|q027|–|–/–|–/–/–|0|
+
+probe01에서 bigram의 유일한 목표 청크는 krv:LUK:10:31-35다. Parent 짝은 36–40으로 25–30을 복원할 수 없다. 고정 조합의 Parent 후 부분 확보는 q007, q018, q023이다. 전체 단계별 ID와 지표는 결과의 paths → regex/bigram → trace에 저장했다. T는 최종 Top5, P는 비교용 확장이다. 라우터가 우회한 경우 D/B/R은 비교용이다.
+다음 제안은 기존 태그 규칙을 검토해 평가 정답과 독립된 사건·개념 범위 스키마를 설계하는 것이다. 12-2 구현 및 서비스 변경은 보류한다.
