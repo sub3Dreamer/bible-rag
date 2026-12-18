@@ -836,3 +836,9 @@ Windows Conda Python 3.12.15 CPU. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea872
 
 probe01에서 bigram의 유일한 목표 청크는 krv:LUK:10:31-35다. Parent 짝은 36–40으로 25–30을 복원할 수 없다. 고정 조합의 Parent 후 부분 확보는 q007, q018, q023이다. 전체 단계별 ID와 지표는 결과의 paths → regex/bigram → trace에 저장했다. T는 최종 Top5, P는 비교용 확장이다. 라우터가 우회한 경우 D/B/R은 비교용이다.
 다음 제안은 기존 태그 규칙을 검토해 평가 정답과 독립된 사건·개념 범위 스키마를 설계하는 것이다. 12-2 구현 및 서비스 변경은 보류한다.
+
+## 2026-12-18 12-2 사건·개념 메타데이터 스키마
+
+app/rag/domain_metadata.py, docs/domain_metadata.md, tests/test_domain_metadata.py 추가. 기존 Pydantic과 sqlite3를 사용한다. 역본 독립 event_id와 장별 복수 범위를 저장하고 검증 시 KRV를 지정한다. 기존 개념 규칙 15개와 사건 단서 5개는 필드별 검토용 태그로 재사용한다. SQLite mode=ro에서 범위별 절 수와 고유 절 수를 대조한다. 동일 항목 내 중첩과 ID 중복은 오류로 처리하고 항목 간 동일 범위와 이름 충돌은 검토 목록에 남긴다. reviewed만 별도 반환한다.
+
+Windows Conda bible-rag Python 3.12.15. 신규 합성 테스트 25개와 기존 태그 5개 통과. 오프라인 환경에서 python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 350개 통과(30.56초). 실제 KRV DB 및 메타데이터 의미·권리 검토는 미실행. 검색 기본값·평가셋·인덱스 변경 없음. 검색 성능 미측정. 다음 12-3에서 항목 수록 기준 및 본문 대조 필요.
