@@ -842,3 +842,11 @@ probe01에서 bigram의 유일한 목표 청크는 krv:LUK:10:31-35다. Parent �
 app/rag/domain_metadata.py, docs/domain_metadata.md, tests/test_domain_metadata.py 추가. 기존 Pydantic과 sqlite3를 사용한다. 역본 독립 event_id와 장별 복수 범위를 저장하고 검증 시 KRV를 지정한다. 기존 개념 규칙 15개와 사건 단서 5개는 필드별 검토용 태그로 재사용한다. SQLite mode=ro에서 범위별 절 수와 고유 절 수를 대조한다. 동일 항목 내 중첩과 ID 중복은 오류로 처리하고 항목 간 동일 범위와 이름 충돌은 검토 목록에 남긴다. reviewed만 별도 반환한다.
 
 Windows Conda bible-rag Python 3.12.15. 신규 합성 테스트 25개와 기존 태그 5개 통과. 오프라인 환경에서 python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 350개 통과(30.56초). 실제 KRV DB 및 메타데이터 의미·권리 검토는 미실행. 검색 기본값·평가셋·인덱스 변경 없음. 검색 성능 미측정. 다음 12-3에서 항목 수록 기준 및 본문 대조 필요.
+
+## 2026-12-18 12-3 KRV 메타데이터 초안과 로컬 대조
+
+data/domain/krv_v1.jsonl 78건(사건 26, 비유 12, 개념 40), docs/domain_catalog_v1.md 수록 기준·목록, scripts/check_domain_catalog.py 및 tests/test_domain_catalog.py 추가. 각 권 최소 1건의 첫 표본이다. 기존 태그 추천이 있는 항목 48건. 외부 자료 및 평가 정답 파일을 생성 입력으로 사용하지 않았다. 작업 파일 SHA256 369432368821d27027818096155ef69dec4feffd44d4f7eb016b04d453ec7eb4.
+
+Windows Conda bible-rag Python 3.12.15. python -B -m scripts.check_domain_catalog 1회. 로컬 SQLite 읽기 전용으로 66권 86개 범위 검사 통과. 누락 권·동일 이름 충돌·완전 동일 범위 공유 0건. 두 글자 단서 불일치 범위 수는 제목 11, 별칭 14, 요약 0으로 필드 간 중복 가능. 본문 의미와 경계 검증을 대신하지 않는다. 전부 draft, reviewed 0건. 로컬 사람 검토와 이용 조건 확인 전 12-3 완료 처리 보류.
+
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 355개 통과(31.09초). 서비스·인덱스·평가셋 변경 없음. 검색 품질 미측정.
