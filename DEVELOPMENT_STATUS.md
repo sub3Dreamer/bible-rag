@@ -850,3 +850,9 @@ data/domain/krv_v1.jsonl 78건(사건 26, 비유 12, 개념 40), docs/domain_cat
 Windows Conda bible-rag Python 3.12.15. python -B -m scripts.check_domain_catalog 1회. 로컬 SQLite 읽기 전용으로 66권 86개 범위 검사 통과. 누락 권·동일 이름 충돌·완전 동일 범위 공유 0건. 두 글자 단서 불일치 범위 수는 제목 11, 별칭 14, 요약 0으로 필드 간 중복 가능. 본문 의미와 경계 검증을 대신하지 않는다. 전부 draft, reviewed 0건. 로컬 사람 검토와 이용 조건 확인 전 12-3 완료 처리 보류.
 
 python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 355개 통과(31.09초). 서비스·인덱스·평가셋 변경 없음. 검색 품질 미측정.
+
+## 2026-12-18 12-3 로컬 검토 도구
+
+python -B -m scripts.domain_review 실행. scripts/domain_review.py와 scripts/domain_review_ui.py에 KRV 읽기 전용 범위 조회, 같은 장 앞뒤 한 절 표시, 수정·재검토·승인·반려, 초안 이동, 버전별 이력 복원과 승인 항목 JSONL 내보내기를 구현했다. 원본 초안 해시별 별도 SQLite와 승인본은 .gitignore의 data/domain/reviews/에 둔다. 원본 초안과 서비스는 자동 변경하지 않는다. docs/domain_catalog_v1.md에 절차 기록.
+
+Windows Conda bible-rag Python 3.12.15. tests/test_domain_review.py 신규 8개 통과. 합성 SQLite와 숨긴 Tk 창에서 수정·승인·반려 동작 검증. 원본 78건 편집 양식 왕복 78/78 일치. python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 363개 통과(33.14초). 실제 KRV를 표시하는 대화형 검토와 의미·권리 판정은 미실행. 승인 0건 유지. 검색 성능 미측정. 원본 바이트 변경 시 검토 이력 자동 이전 없음.

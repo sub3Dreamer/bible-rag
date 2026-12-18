@@ -20,6 +20,7 @@ env/
 .idea/
 
 # Local databases
+/data/domain/reviews/
 *.db
 *.sqlite
 *.sqlite3
