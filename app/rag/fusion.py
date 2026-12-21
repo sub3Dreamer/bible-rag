@@ -1,10 +1,13 @@
 from collections import defaultdict
+from math import isfinite
 
 
 def reciprocal_rank_fusion(
     result_lists: list[list[dict]],
     k: int = 5,
     rrf_k: int = 60,
+    *,
+    weights: tuple[float, ...] | None = None,
 ) -> list[dict]:
     """여러 검색 결과를 RRF 방식으로 결합한다."""
 
@@ -17,7 +20,11 @@ def reciprocal_rank_fusion(
     scores = defaultdict(float)
     documents = {}
 
-    for results in result_lists:
+    if weights is None:
+        weights = (1.0,) * len(result_lists)
+    if len(weights) != len(result_lists) or any(not isfinite(w) or w <= 0 for w in weights):
+        raise ValueError("Expected one positive finite weight per result list")
+    for results, weight in zip(result_lists, weights, strict=True):
         seen = set()
 
         for rank, document in enumerate(results, start=1):
@@ -29,7 +36,7 @@ def reciprocal_rank_fusion(
 
             seen.add(chunk_id)
 
-            scores[chunk_id] += 1.0 / (rrf_k + rank)
+            scores[chunk_id] += weight / (rrf_k + rank)
 
             if chunk_id not in documents:
                 documents[chunk_id] = document
