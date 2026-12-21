@@ -892,3 +892,20 @@ Windows CPU Python 3.12.15, E5-small, 한글 bigram BM25, Top5. 1차 events_2026
 
 서술형 naaman 양쪽 2위, faith BM25 2위 Dense 5위, prayer BM25 2위. 모호한 6건에서 후보 반환 0/5/6, 복수 사건 2건 0/2/2, 무관 3건 0/0/3. 후보 반환은 최종 채택과 구별한다. 미수록 samaritan 질문은 이름 일치 보류, BM25 risen, Dense sheep 1위로 두 방식 모두 잘못 연결될 위험. 미검토 항목을 검색기에 넣지 않았다. 독립 검증과 오탐 방지 검토 후에만 통합을 검토한다.
 python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 368개 통과(33.44초). 기존 인덱스와 서비스, 평가셋 변경 없음.
+
+## 2026-12-21 12-4C 미수록 사건 오탐과 선택적 라우팅
+
+app/rag/event_retriever.py에 policy 옵션을 추가했다. 기본 name은 기존 고유 이름 일치다. phrasing은 질문 끝의 제한된 요청 표현만 제거해 다시 고유 이름을 찾는다. agreement는 추가로 단일 어절·복수 의도 단서 등을 제외하고 BM25와 Dense의 양수 단독 1위가 같을 때 선택한다. margin은 여기에 BM25 (1위-2위)/1위 ≥ 0.30, Dense 1위-2위 ≥ 0.03을 요구한다. 실험용 고정값이며 신뢰 확률이 아니다. 미선택 시 원 질문으로 폴백한다. 서비스 미연결, 기본값 유지.
+
+python -B -m scripts.benchmark_event_routing 실행. 직전 승인본 SHA256 948e7b7718e5c27a58f8071e435458b338073e440b2b6fc89f2627787927a213, 동일 16건만 사용. Windows Conda Python 3.12.15 CPU E5-small 및 bigram BM25. 기존 76개 입력과 승인 사건을 하나씩 제외한 15개 목록 크기의 검색기 16개에서 해당 사건의 제목·별칭·제목 포함 문장·서술형을 다시 검색한 64건이다. 방식별 워밍업 1회, 140건 독립 검색 3회, 선택 변동 0건. 결과 data/domain/reviews/routing_20261221_160406_278161.json에 재현용 코드 해시와 ID 기록. 폴백은 빈 결과로 대체했고 지연은 초기화 및 Hybrid를 제외한 라우팅만 측정했다.
+
+|방식|수록 정답 선택 /64|서술형 정답 /16|정답 제거 오탐 /64|전체 보류 /140|평균/P50/P95 ms|
+|---|---|---|---|---|---|
+|name|32|0|0|108|.0013/.0013/.0018|
+|phrasing|48|0|0|92|.0028/.0022/.0039|
+|agreement|56|8|11|73|2.329/.009/9.4252|
+|margin|49|1|1|90|1.1673/.0068/8.0649|
+
+수록 오선택은 모두 0건. 모호 6, 복수 2, 무관 3, 미수록 선한 사마리아인 1은 네 방식 모두 단일 사건 선택 보류. margin 오탐은 mutual을 제외한 별칭 입력에서 shema를 선택한 경우다. phrasing 개선 16건은 같은 정형 문구 반복이므로 일반화하지 않는다. 두 검색기 합의만으로 자동 연결하기 어렵다. 다음 비교 후보는 phrasing이며 독립 입력 검증과 정량 기준 합의 전 채택하지 않는다. v3 dev/test와 본문 검색·생성은 사용하지 않아 구절 단위 품질 변화는 미측정이다.
+
+tests/test_event_retriever.py에 폴백·동점·점수 차이·비정상값·집계 테스트 추가. python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 377개 통과(31.37초).
