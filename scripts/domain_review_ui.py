@@ -15,13 +15,16 @@ STATES = dict(draft="검토 중", reviewed="승인", rejected="반려")
 
 
 class Window:
-    def __init__(self, root, review):
+    def __init__(self, root, review, *, rejected=False):
         self.root, self.review = root, review
         self.notes = load_notes(review.key)
         self.keys = sorted(review.items, key=lambda k: LEVELS.index(self.notes[k].level)
                            if k in self.notes else len(LEVELS))
         self.index = next((i for i, k in enumerate(self.keys) if review.items[k].review_status == "draft"), 0)
-        root.title("KRV  ·  본문 검토  ·  AI 검토 의견")
+        if rejected:
+            self.index = next((i for i, k in enumerate(self.keys)
+                               if review.items[k].review_status == "rejected"), self.index)
+        root.title("KRV  ·  본문 검토  ·  반려 항목 정정" if rejected else "KRV  ·  본문 검토  ·  AI 검토 의견")
         root.geometry("1120x720")
         root.minsize(820, 600)
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -33,6 +36,7 @@ class Window:
         for title, step in (("이전", -1), ("다음", 1)):
             ttk.Button(header, text=title, command=lambda n=step: self.move(self.index+n)).pack(side="left")
         ttk.Button(header, text="다음 초안", command=self.next_draft).pack(side="left")
+        ttk.Button(header, text="반려 항목", command=self.next_rejected).pack(side="left")
         self.count = ttk.Label(header)
         self.count.pack(side="right")
         footer = ttk.Frame(root, padding=12)
@@ -133,6 +137,9 @@ class Window:
         self.viewer.insert("1.0", shown)
         self.viewer.yview_moveto(0)
         self.viewer.config(state="disabled")
+        if item.review_status == "rejected":
+            self.info.config(text=f"{item.event_id} · v{item.version} · 반려 · 수정 저장 후 본문 승인")
+            self.inputs["summary"].focus_set()
 
     def discard(self):
         return self.fields() == self.original or messagebox.askyesno("확인", "저장하지 않은 수정을 버릴까요?")
@@ -159,6 +166,17 @@ class Window:
         if index is None:
             return messagebox.showinfo("검토 진행", "다른 초안이 없습니다.")
         self.move(index)
+
+    def next_rejected(self):
+        for step in range(1, len(self.keys) + 1):
+            index = (self.index + step) % len(self.keys)
+            if self.review.items[self.keys[index]].review_status == "rejected":
+                if index == self.index:
+                    self.inputs["summary"].focus_set()
+                else:
+                    self.move(index)
+                return
+        messagebox.showinfo("반려 항목", "현재 반려된 항목이 없습니다.")
 
     def save(self, status):
         if status != "draft" and self.fields() != self.original:
@@ -195,7 +213,7 @@ class Window:
         messagebox.showinfo("승인본 저장 완료", str(target))
 
 
-def launch(review):
+def launch(review, *, rejected=False):
     root = tk.Tk()
 
     def failure(*_):
@@ -203,5 +221,5 @@ def launch(review):
         root.destroy()
 
     root.report_callback_exception = failure
-    Window(root, review)
+    Window(root, review, rejected=rejected)
     root.mainloop()

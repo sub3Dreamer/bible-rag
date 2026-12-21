@@ -132,8 +132,12 @@ class Review:
 
 
 if __name__ == "__main__":
+    import argparse
     from scripts.domain_review_ui import launch
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rejected", action="store_true", help="반려 항목부터 검토")
+    args = parser.parse_args()
     try:
-        launch(Review())
+        launch(Review(), rejected=args.rejected)
     except (OSError, sqlite3.Error, ValueError, KeyError) as exc:
         raise SystemExit(f"검토 도구 시작 실패 ({type(exc).__name__})") from None

@@ -1,10 +1,13 @@
-<details id="comparison">
-  <summary>실험실 · 검색 결과 비교</summary>
-  <p><small>같은 질문으로 두 검색 결과를 비교합니다. 답변 생성에는 사용하지 않습니다.</small></p>
-  <label class="draft-toggle"><input id="include-drafts" type="checkbox" autocomplete="off">
-    미검토 61건 포함 <small>기본 승인 16건 · 선택 시 총 77건</small>
-  </label>
+<section id="comparison" aria-labelledby="experiment-title">
+  <h3 id="experiment-title">실험실 · 사건 검색과 답변</h3>
+  <p><small>아래 설정은 검색 비교와 실험 답변에만 적용됩니다. 위쪽 버튼은 기본 Hybrid를 사용합니다.</small></p>
   <div class="bar">
+    <label>검색 목록
+      <select id="scope" autocomplete="off">
+        <option value="all">전체 (미검토 포함)</option>
+        <option value="reviewed">검토 승인만</option>
+      </select>
+    </label>
     <label>실험 방식
       <select id="strategy">
         <option value="route">사건 직접 연결</option>
@@ -13,6 +16,9 @@
         <option value="expand">별칭 확장</option>
       </select>
     </label>
-    <button type="submit" value="compare">검색 비교</button>
   </div>
-</details>
+  <div class="actions">
+    <button type="submit" value="compare" class="secondary">검색 비교</button>
+    <button type="submit" value="experiment">실험 답변 받기</button>
+  </div>
+</section>

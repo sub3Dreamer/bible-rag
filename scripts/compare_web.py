@@ -6,7 +6,8 @@ from fastapi import Request
 from pydantic import BaseModel
 
 from app.api.main import create_app, local_service
-from app.api.schemas import Passage, Query
+from app.api.schemas import Answer, Passage, Query
+from app.api.streaming import public_answer
 from app.rag.event_hybrid import EventChunks, EventHybrid
 from app.rag.domain_metadata import name_key
 from app.rag.event_retriever import EventHit, REQUEST_END
@@ -14,16 +15,25 @@ from app.rag.event_retriever import EventHit, REQUEST_END
 
 class ComparisonQuery(Query):
     strategy: Literal["route", "weighted", "rrf", "expand"]
-    include_drafts: bool = False
+    include_drafts: bool = True
 
 
-class Comparison(BaseModel):
-    baseline: list[Passage]
-    experiment: list[Passage]
+class Selection(BaseModel):
     matched: bool
     draft_match: bool
     catalog_size: int
     applied: bool
+
+
+class Comparison(Selection):
+    baseline: list[Passage]
+    experiment: list[Passage]
+
+
+class ExperimentAnswer(Selection):
+    verified: Answer
+    retrieved: list[Passage]
+    reason: Literal["no_citations", "citation_rejected"] | None = None
 
 
 class ComparisonIndex:
@@ -58,30 +68,75 @@ class ComparisonIndex:
         return EventChunks.alternative(self, key, question)
 
 
-def build_mapping(hybrid):
-    from scripts.benchmark_events import EXPORT, Review, cohort, load_notes, LEVELS
+def current_mappings(review, chunks, notes, previous):
+    from app.rag.domain_metadata import validate_catalog
+    from scripts.domain_review import digest, passage
+    from scripts.domain_review_notes import LEVELS
 
-    review = Review()
-    notes = load_notes(review.key)
-    catalog, _ = cohort(review, EXPORT.read_bytes(), notes)
-    drafts = tuple(e for k, e in review.items.items() if notes[k].level == LEVELS[2])
-    if len(catalog.reviewed) != 16 or len(drafts) != 61:
-        raise ValueError("Unexpected comparison cohort")
-    return {flag: ComparisonIndex(catalog.reviewed, drafts if flag else (),
-                                  hybrid.bm25_retriever.chunks, catalog.ambiguous_names)
+    review.check_source()
+    if notes.keys() != review.items.keys():
+        raise ValueError("Unknown source or review report")
+    for old in previous:
+        current = review.items[old.event_id]
+        if current.version < old.version or (current.version == old.version and current != old):
+            raise ValueError("Missing review history")
+    catalog = validate_catalog(review.items.values(), review.database)
+    for item in catalog.reviewed:
+        if digest(passage(item, review.database)) != review.proofs.get(item.event_id):
+            raise ValueError("Passage changed")
+    # Preserve the original tentative group until a new human decision replaces it.
+    original = {e.event_id: e.version for e in previous}
+    drafts = tuple(e for k, e in review.items.items()
+                   if notes[k].level == LEVELS[2] and e.review_status != "rejected"
+                   and e.version == original.get(k, 1))
+    tentative = {e.event_id for e in drafts}
+    approved = tuple(e for e in catalog.reviewed if e.event_id not in tentative)
+    return {flag: ComparisonIndex(approved, drafts if flag else (), chunks, catalog.ambiguous_names)
             for flag in (False, True)}
 
 
-def compare(hybrid, mappings, query):
+def build_mapping(hybrid):
+    from hashlib import sha256
+    from scripts.benchmark_events import EXPORT, FINGERPRINT, Review, load_entries, load_notes
+
+    review = Review()
+    raw = EXPORT.read_bytes()
+    if sha256(raw).hexdigest() != FINGERPRINT:
+        raise ValueError("Original export changed")
+    return current_mappings(review, hybrid.bm25_retriever.chunks, load_notes(review.key), load_entries(raw))
+
+
+def select_chunks(hybrid, mappings, query, baseline=None):
     mapping = mappings[query.include_drafts]
-    args = query.model_dump(exclude={"strategy", "include_drafts"})
-    baseline = hybrid.search(**args)
+    args = query.model_dump(include={"question", "translation_id", "k"})
     key = mapping.match(query.question)
     applied = key is not None and (query.strategy != "expand" or
                                    mapping.alternative(key, query.question) is not None)
-    experiment = EventHybrid(hybrid, mapping, query.strategy).search(**args) if applied else baseline
-    return Comparison(baseline=baseline, experiment=experiment, matched=key is not None,
-                      draft_match=key in mapping.drafts, catalog_size=len(mapping.labels), applied=applied)
+    if applied:
+        chunks = EventHybrid(hybrid, mapping, query.strategy).search(**args)
+    else:
+        chunks = hybrid.search(**args) if baseline is None else baseline
+    return chunks, Selection(matched=key is not None, draft_match=key in mapping.drafts,
+                             catalog_size=len(mapping.labels), applied=applied)
+
+
+def compare(hybrid, mappings, query):
+    baseline = hybrid.search(question=query.question, translation_id=query.translation_id, k=query.k)
+    chunks, selection = select_chunks(hybrid, mappings, query, baseline)
+    return Comparison(baseline=baseline, experiment=chunks, **selection.model_dump())
+
+
+def generate_experiment(service, mappings, query):
+    chunks, selection = select_chunks(service.retriever, mappings, query)
+    reason = None
+    if chunks:
+        draft = service.generate_answer(query.question, chunks)
+        verified = public_answer(service.verified_response(query.question, chunks, draft))
+        if verified.status == "abstained":
+            reason = "citation_rejected" if draft["source_ids"] else "no_citations"
+    else:
+        verified = public_answer(service.answer_from_chunks(query.question, []))
+    return ExperimentAnswer(verified=verified, retrieved=chunks, reason=reason, **selection.model_dump())
 
 
 def create_comparison_app(factory=local_service, mapping_factory=build_mapping):
@@ -97,6 +152,14 @@ def create_comparison_app(factory=local_service, mapping_factory=build_mapping):
         state = request.app.state
         return await state.runtime.run(state.runtime.deadline(), compare,
                                        state.service.retriever, state.mapping, query)
+
+    @api.post("/v1/experiment/ask")
+    async def experiment_answer(query: ComparisonQuery, request: Request) -> ExperimentAnswer:
+        state = request.app.state
+        result = await state.runtime.run(state.runtime.deadline(), generate_experiment,
+                                         state.service, state.mapping, query)
+        request.state.outcome = result.verified.status
+        return result
 
     return api
 

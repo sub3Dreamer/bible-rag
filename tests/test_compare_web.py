@@ -43,14 +43,15 @@ def test_default_server_isolated():
     with TestClient(create_app(Mock()), base_url=HOST) as client:
         assert 'id="comparison"' not in client.get("/").text
         assert client.post("/v1/compare", json={}).status_code == 404
+        assert client.post("/v1/experiment/ask", json={}).status_code == 404
 
 
 def test_compare_opt_in_and_cache_isolation(pair):
     client, service = pair
     assert 'id="comparison"' in client.get("/").text
     args = dict(question="샘플 비유를 알려 주세요", strategy="route")
-    for flag in (False, True, False):
-        data = args | (dict(include_drafts=True) if flag else {})
+    for flag in (True, False, True):
+        data = args | ({} if flag else dict(include_drafts=False))
         result = client.post("/v1/compare", json=data).json()
         assert result["draft_match"] == result["matched"] == result["applied"] == flag
         assert "hidden" not in str(result)
@@ -59,6 +60,64 @@ def test_compare_opt_in_and_cache_isolation(pair):
     assert client.post("/v1/search", json=dict(question=args["question"])).json()["results"] == result["baseline"]
     for url in ("/v1/search", "/v1/ask", "/v1/ask/stream"):
         assert client.post(url, json=dict(question="x", include_drafts=True)).status_code == 422
+
+
+@pytest.mark.parametrize("scope,expected", [(True, ["1", "6"]), (False, ["11"])])
+def test_experiment_answer_uses_selected_chunks(pair, scope, expected):
+    client, service = pair
+    def answer(question, chunks, draft):
+        return dict(answer="verified", sources=[chunks[0]], retrieved_chunks=chunks)
+    service.verified_response.side_effect = answer
+    query = dict(question="샘플 비유를 알려주세요", strategy="route")
+    if not scope:
+        query["include_drafts"] = False
+    data = client.post("/v1/experiment/ask", json=query).json()
+    assert [r["chunk_id"] for r in data["retrieved"]] == expected
+    assert [r["chunk_id"] for r in data["verified"]["sources"]] == expected[:1]
+    assert data["draft_match"] == data["applied"] == scope
+    assert "hidden" not in str(data)
+    assert not client.app.state.runtime.cache
+
+
+def test_experiment_invalid_quote_hidden(pair):
+    from app.rag.service import BibleRAG
+    client, service = pair
+    rag = object.__new__(BibleRAG)
+    rag.generator = Mock()
+    rag.generator.generate.return_value = dict(answer="private draft", source_ids=[1],
+        evidence=[dict(source_id=1, quote="not in source")])
+    service.generate_answer.side_effect = rag.generate_answer
+    service.verified_response.side_effect = rag.verified_response
+    response = client.post("/v1/experiment/ask", json=dict(question="샘플 비유", strategy="route"))
+    assert response.json()["verified"]["status"] == "abstained"
+    assert response.json()["reason"] == "citation_rejected"
+    assert response.json()["verified"]["sources"] == []
+    assert "private draft" not in response.text
+    context = rag.generator.generate.call_args.kwargs["context"]
+    assert "fixture" in context and "샘플" not in context
+
+
+def test_no_citations_and_empty_search(pair):
+    client, service = pair
+    service.generate_answer.return_value = dict(source_ids=[])
+    service.verified_response.return_value = dict(answer="hold", sources=[], retrieved_chunks=[row(11)])
+    args = dict(question="unknown", strategy="route")
+    assert client.post("/v1/experiment/ask", json=args).json()["reason"] == "no_citations"
+    service.retriever.search.return_value = []
+    service.answer_from_chunks.return_value = dict(answer="empty", sources=[], retrieved_chunks=[])
+    data = client.post("/v1/experiment/ask", json=args).json()
+    assert data["verified"]["status"] == "no_results" and not data["reason"]
+    service.generate_answer.assert_called_once()
+
+
+def test_experiment_security(pair):
+    client, service = pair
+    path = "/v1/experiment/ask"
+    args = dict(question="test", strategy="route")
+    assert client.post(path, json=args, headers={"Origin": "https://invalid.test"}).status_code == 403
+    assert client.post(path, json=args | dict(chunks=[row(1)])).status_code == 422
+    service.answer_from_chunks.assert_not_called()
+    service.generate_answer.assert_not_called()
 
 
 @pytest.mark.parametrize("mode", ["route", "rrf", "weighted", "expand"])

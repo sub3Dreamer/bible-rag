@@ -89,6 +89,28 @@ def test_concurrent_edit_and_changed_source(session):
         decide(session, "reviewed")
 
 
+def test_rejected_correction_reenters_web_only_after_approval(session):
+    from types import SimpleNamespace
+    from scripts.compare_web import current_mappings
+    from scripts.domain_review_notes import LEVELS
+
+    chunks = [dict(chunk_id="c", translation_id="krv", book_id="TST", chapter=12,
+                   start_verse=1, end_verse=5)]
+    notes = {k: SimpleNamespace(level=LEVELS[1]) for k in session.items}
+    def indices():
+        return current_mappings(reopen(session), chunks, notes, [])
+
+    decide(session, "rejected")
+    assert indices()[True].match("a") is None
+    decide(session, "draft", title="new name", summary="new explanation")
+    assert indices()[True].match("new name") is None
+    decide(session, "reviewed")
+    for index in indices().values():
+        assert index.match("new name") == "a"
+        assert index.match("a") is None
+    assert load_entries(session.export().read_bytes())[0].summary == "new explanation"
+
+
 def test_v1_report_matches_catalog(tmp_path):
     from collections import Counter
     from scripts.check_domain_catalog import CATALOG
@@ -136,7 +158,12 @@ def test_hidden_window(session, monkeypatch):
         window.save("rejected")
         assert window.index == 1
         assert [e.review_status for e in reopen(session).items.values()] == ["reviewed", "rejected"]
+        window.move(0)
+        window.next_rejected()
+        assert window.index == 1
+        window.inputs["summary"].insert("end", " correction")
         window.save("draft")
+        assert reopen(session).items["b"].summary.endswith(" correction")
         window.move(0)
         window.save("draft")
         window.move(1)

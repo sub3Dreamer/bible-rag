@@ -5,6 +5,11 @@ const submitButtons = form.querySelectorAll("button[type=submit]");
 const notice = document.querySelector("#notice");
 const examples = document.querySelector("#examples");
 const viewer = document.querySelector("#verse-viewer");
+const experimentPanel = document.querySelector("#comparison");
+if (experimentPanel) {
+  form.querySelector("button[value=ask]").textContent = "기본 질문하기";
+  form.querySelector("button[value=search]").textContent = "기본 구절 검색";
+}
 const closeViewer = document.querySelector("#close-viewer");
 let busy = false;
 let viewerTrigger;
@@ -113,10 +118,48 @@ function displayComparison(article, result, strategy) {
   }
 }
 
+function displayExperiment(article, result, strategy) {
+  const method = result.applied ? strategy : "기본 Hybrid로 복귀";
+  append(article, "h3", "실험 답변 · " + method + " · 목록 " + result.catalog_size + "건");
+  if (!result.applied) {
+    append(article, "p", result.matched
+      ? "확장할 다른 명칭이 없습니다."
+      : "일치하는 고유 명칭이 없습니다.");
+  }
+  if (result.draft_match && result.applied) {
+    append(article, "p", "미검토 항목으로 본문을 찾았습니다. 인용 구절을 확인하세요.").className = "draft-warning";
+  }
+  displayAnswer(article, result.verified);
+  if (result.reason) {
+    append(article, "p", result.reason === "citation_rejected"
+      ? "구절은 찾았지만 답변의 인용이 검증을 통과하지 못했습니다."
+      : "구절은 찾았지만 모델이 답변의 출처를 제시하지 않았습니다.").className = "abstention-reason";
+  }
+  const details = document.createElement("details");
+  details.className = "retrieved";
+  details.open = result.verified.status === "abstained";
+  append(details, "summary", "검색된 구절 " + result.retrieved.length + "건 보기");
+  passageLinks(details, result.retrieved, true);
+  article.append(details);
+}
+
+function displayAnswer(article, result) {
+  if (result.status !== "answered") {
+    append(article, "h3", result.status === "no_results" ? "검색 결과 없음" : "답변 보류");
+  }
+  append(article, "p", result.answer);
+  if (result.sources.length) {
+    append(article, "h3", "인용 구절");
+    passageLinks(article, result.sources, false);
+  }
+}
+
 function display(query, result, isSearch, strategy) {
   const article = document.createElement("article");
   append(article, "h2", query);
-  if (strategy) {
+  if (strategy && !isSearch) {
+    displayExperiment(article, result, strategy);
+  } else if (strategy) {
     displayComparison(article, result, strategy);
   } else if (isSearch) {
     append(article, "h3", "검색 결과 " + result.results.length + "건");
@@ -126,14 +169,7 @@ function display(query, result, isSearch, strategy) {
       append(article, "p", "검색 결과가 없습니다.");
     }
   } else {
-    if (result.status !== "answered") {
-      append(article, "h3", result.status === "no_results" ? "검색 결과 없음" : "답변 보류");
-    }
-    append(article, "p", result.answer);
-    if (result.sources.length) {
-      append(article, "h3", "인용 구절");
-      passageLinks(article, result.sources, false);
-    }
+    displayAnswer(article, result);
   }
   document.querySelector("#history").append(article);
   document.querySelector("#intro").hidden = true;
@@ -159,21 +195,25 @@ form.addEventListener("submit", async event => {
     return;
   }
   const comparing = event.submitter?.value === "compare";
-  const strategy = comparing ? document.querySelector("#strategy").selectedOptions[0] : null;
+  const experiment = event.submitter?.value === "experiment";
+  const strategy = comparing || experiment ? document.querySelector("#strategy").selectedOptions[0] : null;
   const isSearch = comparing || event.submitter?.value === "search";
   busy = question.readOnly = true;
   form.setAttribute("aria-busy", "true");
   submitButtons.forEach(button => { button.disabled = true; });
-  notice.textContent = isSearch ? stageMessages.get("searching") : "질문을 보내고 있습니다…";
+  experimentPanel?.querySelectorAll("select").forEach(select => { select.disabled = true; });
+  notice.textContent = experiment ? "선택한 방식으로 검색하고 답변과 인용을 검증하고 있습니다…"
+    : isSearch ? stageMessages.get("searching") : "질문을 보내고 있습니다…";
   try {
-    const response = await fetch(comparing ? "/v1/compare" : isSearch ? "/v1/search" : "/v1/ask/stream", {
+    const url = experiment ? "/v1/experiment/ask" : comparing ? "/v1/compare" : isSearch ? "/v1/search" : "/v1/ask/stream";
+    const response = await fetch(url, {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(comparing ? {question: query, strategy: strategy.value,
-        include_drafts: document.querySelector("#include-drafts").checked} : {question: query}),
+      body: JSON.stringify(strategy ? {question: query, strategy: strategy.value,
+        include_drafts: document.querySelector("#scope").value === "all"} : {question: query}),
     });
     const outcome = !response.ok ? {code: (await response.json()).code}
-      : isSearch ? {result: await response.json()} : await readAnswer(response);
+      : isSearch || experiment ? {result: await response.json()} : await readAnswer(response);
     if (!outcome.result) {
       notice.textContent = errors.get(outcome.code) || "요청을 처리하지 못했습니다. 다시 시도하세요.";
       if (document.activeElement === document.body) question.focus();
@@ -181,7 +221,7 @@ form.addEventListener("submit", async event => {
     }
     display(query, outcome.result, isSearch, strategy?.textContent);
     notice.textContent = isSearch ? "구절 검색이 완료되었습니다." : "처리가 완료되었습니다.";
-    if (!isSearch) question.value = "";
+    if (!isSearch && !experiment) question.value = "";
   } catch {
     notice.textContent = "응답을 받지 못했습니다. 서버 연결을 확인해 주세요.";
     if (document.activeElement === document.body) question.focus();
@@ -189,5 +229,6 @@ form.addEventListener("submit", async event => {
     busy = question.readOnly = false;
     form.setAttribute("aria-busy", "false");
     submitButtons.forEach(button => { button.disabled = false; });
+    experimentPanel?.querySelectorAll("select").forEach(select => { select.disabled = false; });
   }
 });

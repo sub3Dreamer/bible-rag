@@ -945,3 +945,18 @@ tests/test_event_hybrid.py 신규 14개. 전체 pytest 재개 직후 391개 통�
 python -B -m scripts.compare_web 로컬 127.0.0.1:8012. app/api/main.py와 metrics.py, app/web/index.html·comparison.html 및 assets, app/rag/event_hybrid.py, scripts/compare_web.py 변경. 개발 서버 전용 POST /v1/compare는 기존 캐시 및 생성과 분리하고 기본 Hybrid와 사건 직접 연결·가중 RRF·동일 가중 RRF·별칭 확장을 비교한다. 시작 시 12-5 고정 검토 이력을 확인한다. 기본 실험 목록 16건, 요청별 명시적 선택으로 미검토 61건 포함 총 77건. 반려 1건 제외. 원본 상태 변경 없음. 비유 제목의 조사 생략을 비교 모드에서만 허용했다. 기존 dev 결과를 새 규칙에 적용하지 않는다.
 
 Windows Conda Python 3.12.15. tests/test_compare_web.py 8개 추가. 전체 최초 실행에서 기존 스트리밍 시간 제한 테스트 1개 실패, API 런타임 및 비교 테스트 재실행 11개 통과. 전체 재실행 399개 통과(32.25초). 첫 실패 원인은 확정되지 않았다. scripts/check_browser.py에 앱 주입 지원, python -B -m scripts.check_compare_web 첫 Chrome 검사 대기 시간 초과 후 페이지 로딩 완료까지 기다리도록 수정하고 통과. 실제 로컬 API 네 방식 및 Chrome 옵션 해제→선택→해제와 구절 뷰어 확인. 직접 연결에서 눅 10:21–25, 26–30, 31–35, 36–40 확인. 기존 5절 청크이므로 목표 13절 외 7절 포함. Python 소켓 감사에서 외부 차단 0건. Ollama 생성 및 dev 재평가 미실행. 표준 서버 8000에는 비교 엔드포인트 미등록.
+
+## 2026-12-21 8012 검색 방식 선택 및 검증된 실험 답변
+
+사용자 요청에 따라 8012에서 승인 16건과 잠정 적합 61건을 같은 검색 규칙으로 처리한다. 전체 77건이 검색 비교와 실험 답변 기본값이며 승인 16건만 선택 가능하다. 반려 제외, 수동 이력 보존. scripts/compare_web.py의 POST /v1/experiment/ask는 선택한 검색기에서 얻은 KRV 청크만 기존 생성기와 검증기에 전달한다. 미검증 초안은 공개하지 않는다. app/web/comparison.html 및 assets, app/api/metrics.py, docs/domain_catalog_v1.md 갱신. 기존 검색 캐시와 8000 API는 유지했다.
+
+Windows Conda Python 3.12.15 전체 pytest 404개 통과(32.36초). tests/test_compare_web.py에서 승인 목록 전환, 근거 오류, 빈 검색, 출처 누락, 요청 검증을 확인했다. python -B -m scripts.check_compare_web --generate 실행으로 Chrome과 로컬 Ollama에서 전체→승인→전체, 뷰어, 생성·검증·보류 표시를 확인했다. 8012 재시작 후 HTTP 200. 대표 질문을 띄어쓰기 두 형태로 검사해 눅 10:21–40 네 청크 반환, 목표 13절 포함, 생성 인용 검증 실패로 보류 확인. 검증 규칙은 유지했다. 77건 dev 성능 및 다른 질문의 답변 품질은 미측정이다.
+
+## 2026-12-21 반려 항목 정정
+
+scripts/domain_review.py --rejected 및 scripts/domain_review_ui.py의 반려 항목 이동 추가. 열기만 해서는 상태를 바꾸지 않는다. 직접 수정 저장 후 재승인한 항목을 scripts/compare_web.py에서 다음 서버 시작 시 읽는다. 초기 승인본을 유지하고 검토 이력 및 본문 해시를 검증한다. 고정 벤치마크는 변경하지 않았다. app/web/comparison.html과 scripts/check_compare_web.py의 초기 고정 건수 의존성 제거. docs/domain_catalog_v1.md 참고.
+Python 3.12.15 전체 pytest 405개 통과(32.86초). tests/test_domain_review.py 합성 데이터로 반려→정정 초안→재승인 후 웹 목록 및 내보내기 확인. 실제 정정 창 실행 확인. 사용자의 수정과 승인, 8012 재시작 후 실데이터 검증은 미실행. 검색 품질 재측정 없음.
+
+## 2026-12-21 8012 재승인 반영
+
+love_song v4 승인 및 본문 해시 일치 확인. 8012 재시작 후 HTTP 200. 로컬 이력 reviewed 78건 중 초기 미평가로 분류된 기존 승인 5건은 추가 판정이 없어 전체 78건에만 포함하고 승인 전용은 73건 유지. 실제 /v1/compare에서 두 목록 모두 love_song은 krv:SNG:8:6-10, samaritan은 눅 10:21–40 네 청크로 직접 연결됨. scripts/check_compare_web.py에서 미검토 상태 고정 가정을 제거했다. python -B -m scripts.check_compare_web 로컬 Chrome 목록 전환 및 뷰어 통과. 이번 반영에서 답변 생성 및 전체 pytest는 재실행하지 않았다. 기존 승인본, 고정 실험 및 8000 기본 서비스 변경 없음.
