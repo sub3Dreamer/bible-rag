@@ -23,12 +23,12 @@ def wait_for(predicate, timeout=15):
 
 
 @contextmanager
-def backend():
+def backend(application=None):
     import uvicorn
     from app.api.main import app
 
     server = uvicorn.Server(uvicorn.Config(
-        app, host="127.0.0.1", port=0, access_log=False, log_config=None,
+        application if application is not None else app, host="127.0.0.1", port=0, access_log=False, log_config=None,
     ))
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()

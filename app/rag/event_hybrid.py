@@ -9,16 +9,20 @@ class EventChunks:
     def __init__(self, events, chunks, entries):
         self.events = events
         self.labels = {e.event_id: (e.title, *e.aliases) for e in entries if e.review_status == "reviewed"}
+        if any(hit.event_id not in self.labels for hit in events.hits):
+            raise ValueError("Missing reviewed metadata")
+        self.by_id = self.index_ranges(events.hits, chunks)
+
+    @staticmethod
+    def index_ranges(hits, chunks):
         chapters = defaultdict(list)
         for row in chunks:
             if row["translation_id"] == "krv":
                 chapters[row["book_id"], row["chapter"]].append(row)
         for rows in chapters.values():
             rows.sort(key=lambda c: c["start_verse"])
-        self.by_id = {}
-        for hit in events.hits:
-            if hit.event_id not in self.labels:
-                raise ValueError("Missing reviewed metadata")
+        by_id = {}
+        for hit in hits:
             selected = {}
             for span in hit.ranges:
                 cursor = span.start_verse
@@ -31,7 +35,8 @@ class EventChunks:
                     selected.setdefault(row["chunk_id"], row)
                 if cursor != span.end_verse + 1:
                     raise ValueError("Incomplete source range")
-            self.by_id[hit.event_id] = tuple(selected.values())
+            by_id[hit.event_id] = tuple(selected.values())
+        return by_id
 
     def match(self, question):
         hits = self.events.select(question, "phrasing")

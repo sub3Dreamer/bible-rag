@@ -939,3 +939,9 @@ IDE 종료 당시 완료 파일이 없어 scripts/benchmark_event_hybrid.py로 �
 미채택. 사건 연결 0/28로 각 경로의 사건 추가 전후 Top5가 전부 같다. 사후 집계에서 제목·별칭 부분 일치도 공백 제거 전후 모두 0건, 승인 범위와 Gold의 교집합이 있는 문항은 이미 Full인 q016뿐이다. 이 교집합은 사후 진단에만 사용했다. 고정 조합은 P95 기준 53.56ms 초과, bigram은 P95 초과 및 q014 최초 관련 순위 1→4 하락. 기존 적중 손실 없음. 후속 수록 범위는 Gold에서 역으로 만들지 않는다.
 
 tests/test_event_hybrid.py 신규 14개. 전체 pytest 재개 직후 391개 통과. 체크포인트 추가 후 두 실행은 390개 통과·1개 건너뜀, 마지막 실행에서 Tk 화면 초기화가 불가능했던 test_review_note_preview 확인. 해당 테스트 및 신규 14개 별도 실행 15개 통과. git diff --check 통과.
+
+## 2026-12-21 12-5 후속 개발용 웹 비교
+
+python -B -m scripts.compare_web 로컬 127.0.0.1:8012. app/api/main.py와 metrics.py, app/web/index.html·comparison.html 및 assets, app/rag/event_hybrid.py, scripts/compare_web.py 변경. 개발 서버 전용 POST /v1/compare는 기존 캐시 및 생성과 분리하고 기본 Hybrid와 사건 직접 연결·가중 RRF·동일 가중 RRF·별칭 확장을 비교한다. 시작 시 12-5 고정 검토 이력을 확인한다. 기본 실험 목록 16건, 요청별 명시적 선택으로 미검토 61건 포함 총 77건. 반려 1건 제외. 원본 상태 변경 없음. 비유 제목의 조사 생략을 비교 모드에서만 허용했다. 기존 dev 결과를 새 규칙에 적용하지 않는다.
+
+Windows Conda Python 3.12.15. tests/test_compare_web.py 8개 추가. 전체 최초 실행에서 기존 스트리밍 시간 제한 테스트 1개 실패, API 런타임 및 비교 테스트 재실행 11개 통과. 전체 재실행 399개 통과(32.25초). 첫 실패 원인은 확정되지 않았다. scripts/check_browser.py에 앱 주입 지원, python -B -m scripts.check_compare_web 첫 Chrome 검사 대기 시간 초과 후 페이지 로딩 완료까지 기다리도록 수정하고 통과. 실제 로컬 API 네 방식 및 Chrome 옵션 해제→선택→해제와 구절 뷰어 확인. 직접 연결에서 눅 10:21–25, 26–30, 31–35, 36–40 확인. 기존 5절 청크이므로 목표 13절 외 7절 포함. Python 소켓 감사에서 외부 차단 0건. Ollama 생성 및 dev 재평가 미실행. 표준 서버 8000에는 비교 엔드포인트 미등록.

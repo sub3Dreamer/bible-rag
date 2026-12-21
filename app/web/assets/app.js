@@ -93,10 +93,32 @@ function passageLinks(article, passages, ordered) {
 closeViewer.addEventListener("click", () => viewer.close());
 viewer.addEventListener("close", () => viewerTrigger?.focus());
 
-function display(query, result, isSearch) {
+function displayComparison(article, result, strategy) {
+  const same = result.baseline.length === result.experiment.length &&
+    result.baseline.every((p, i) => p.chunk_id === result.experiment[i].chunk_id);
+  const message = !result.matched ? "일치하는 고유 명칭이 없어 기본 결과를 유지했습니다."
+    : !result.applied ? "확장할 다른 명칭이 없어 기본 결과를 유지했습니다."
+    : "사건 명칭 일치 · " + (same ? "검색 순위가 같습니다." : "검색 결과가 달라졌습니다.");
+  append(article, "p", "비교 목록 " + result.catalog_size + "건 · " + message);
+  if (result.draft_match) {
+    append(article, "p", "미검토 항목과 일치했습니다. 본문 범위를 직접 확인하세요.").className = "draft-warning";
+  }
+  const grid = append(article, "div", "");
+  grid.className = "comparison-grid";
+  for (const [label, rows] of [["기본 Hybrid", result.baseline], [strategy, result.experiment]]) {
+    const section = append(grid, "section", "");
+    append(section, "h3", label + " · " + rows.length + "건");
+    if (rows.length) passageLinks(section, rows, true);
+    else append(section, "p", "검색 결과가 없습니다.");
+  }
+}
+
+function display(query, result, isSearch, strategy) {
   const article = document.createElement("article");
   append(article, "h2", query);
-  if (isSearch) {
+  if (strategy) {
+    displayComparison(article, result, strategy);
+  } else if (isSearch) {
     append(article, "h3", "검색 결과 " + result.results.length + "건");
     if (result.results.length) {
       passageLinks(article, result.results, true);
@@ -136,16 +158,19 @@ form.addEventListener("submit", async event => {
     question.focus();
     return;
   }
-  const isSearch = event.submitter?.value === "search";
+  const comparing = event.submitter?.value === "compare";
+  const strategy = comparing ? document.querySelector("#strategy").selectedOptions[0] : null;
+  const isSearch = comparing || event.submitter?.value === "search";
   busy = question.readOnly = true;
   form.setAttribute("aria-busy", "true");
   submitButtons.forEach(button => { button.disabled = true; });
   notice.textContent = isSearch ? stageMessages.get("searching") : "질문을 보내고 있습니다…";
   try {
-    const response = await fetch(isSearch ? "/v1/search" : "/v1/ask/stream", {
+    const response = await fetch(comparing ? "/v1/compare" : isSearch ? "/v1/search" : "/v1/ask/stream", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question: query}),
+      body: JSON.stringify(comparing ? {question: query, strategy: strategy.value,
+        include_drafts: document.querySelector("#include-drafts").checked} : {question: query}),
     });
     const outcome = !response.ok ? {code: (await response.json()).code}
       : isSearch ? {result: await response.json()} : await readAnswer(response);
@@ -154,7 +179,7 @@ form.addEventListener("submit", async event => {
       if (document.activeElement === document.body) question.focus();
       return;
     }
-    display(query, outcome.result, isSearch);
+    display(query, outcome.result, isSearch, strategy?.textContent);
     notice.textContent = isSearch ? "구절 검색이 완료되었습니다." : "처리가 완료되었습니다.";
     if (!isSearch) question.value = "";
   } catch {

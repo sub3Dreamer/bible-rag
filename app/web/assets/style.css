@@ -36,4 +36,16 @@ dialog {width:min(640px,calc(100% - 28px));max-height:85vh;border:1px solid #cbd
 dialog::backdrop {background:#183f3580}
 dialog h2 {margin:0}
 #verse-text {white-space:pre-wrap;margin-top:16px}
+#comparison {margin-top:16px;padding-top:12px;border-top:1px solid #d0dacf}
+#comparison summary {cursor:pointer;font-weight:bold}
+.draft-toggle {display:block;margin-top:10px;cursor:pointer}
+.draft-toggle input {accent-color:#205844}
+.draft-warning {background:#fff3da;color:#784617;padding:8px 12px;border-radius:8px;margin-top:8px}
+#comparison .bar {margin-top:12px;flex-wrap:wrap}
+#comparison select {font:inherit;color:inherit;border:1px solid #abc1b4;border-radius:8px;padding:8px;background:white}
+.comparison-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin-top:12px}
+.comparison-grid section {background:#f8f7f1;border-radius:12px;padding:14px}
+.comparison-grid section:last-child {background:#edf3ec}
+.comparison-grid h3 {margin:0}
+.comparison-grid ol {margin-bottom:0}
 @media(max-width:520px){main{padding-inline:14px} form,article{padding:16px} form .bar{align-items:flex-start;flex-direction:column}}

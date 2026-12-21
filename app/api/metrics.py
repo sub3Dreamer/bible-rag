@@ -25,7 +25,7 @@ class ObserveRequests:
 
     async def __call__(self, scope, receive, send):
         path = scope.get("path")
-        if scope["type"] != "http" or path not in ("/v1/search", "/v1/ask", "/v1/ask/stream"):
+        if scope["type"] != "http" or path not in ("/v1/search", "/v1/ask", "/v1/ask/stream", "/v1/compare"):
             return await self.app(scope, receive, send)
         metrics = scope["app"].state.metrics
         start = perf_counter()

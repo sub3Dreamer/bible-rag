@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from langsmith import tracing_context
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -27,7 +27,7 @@ def local_service():
     return BibleRAG(generator=BibleGenerator(http_timeout=30.0))
 
 
-def create_app(factory=local_service, *, runtime_factory=LocalRuntime):
+def create_app(factory=local_service, *, runtime_factory=LocalRuntime, comparison=False):
     @asynccontextmanager
     async def lifespan(api):
         try:
@@ -78,10 +78,15 @@ def create_app(factory=local_service, *, runtime_factory=LocalRuntime):
 
     @api.get("/", include_in_schema=False)
     async def home():
-        return FileResponse(web / "index.html", headers={
+        headers = {
             "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
             "Referrer-Policy": "no-referrer",
-        })
+        }
+        if comparison:
+            page = (web / "index.html").read_text(encoding="utf8")
+            return HTMLResponse(page.replace("<!-- comparison -->",
+                                (web / "comparison.html").read_text(encoding="utf8")), headers=headers)
+        return FileResponse(web / "index.html", headers=headers)
 
     @api.get("/v1/metrics")
     async def metrics(request: Request):

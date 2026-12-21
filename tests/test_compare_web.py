@@ -1,0 +1,87 @@
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.api.main import create_app
+from app.rag.domain_metadata import PassageRange
+from scripts.compare_web import ComparisonIndex, create_comparison_app
+
+HOST = "http://127.0.0.1"
+
+
+def row(n):
+    return dict(chunk_id=str(n), book_id="TST", book_name="sample", translation_id="krv",
+                chapter=1, start_verse=n, end_verse=n+4, text="fixture", private="hidden")
+
+
+def entry(key, title, status):
+    return SimpleNamespace(event_id=key, title=title, aliases=(), event_type="parable",
+                           review_status=status, passage_ranges=(
+                               PassageRange(book_id="TST", chapter=1, start_verse=5, end_verse=6),))
+
+
+@pytest.fixture
+def pair():
+    service = Mock()
+    service.retriever.search.return_value = [row(11)]
+    service.retriever.candidate_k = 50
+    service.retriever.rrf_k = 10
+    service.retriever.dense_retriever.search.return_value = [row(11)]
+    service.retriever.bm25_retriever.search.return_value = [row(1)]
+    approved = entry("a", "기존 항목", "reviewed")
+    draft = entry("b", "샘플의 비유", "draft")
+    indices = {flag: ComparisonIndex([approved], [draft] if flag else [], [row(1), row(6)])
+               for flag in (False, True)}
+    with TestClient(create_comparison_app(lambda: service, lambda _: indices), base_url=HOST) as client:
+        yield client, service
+    service.ask.assert_not_called()
+
+
+def test_default_server_isolated():
+    with TestClient(create_app(Mock()), base_url=HOST) as client:
+        assert 'id="comparison"' not in client.get("/").text
+        assert client.post("/v1/compare", json={}).status_code == 404
+
+
+def test_compare_opt_in_and_cache_isolation(pair):
+    client, service = pair
+    assert 'id="comparison"' in client.get("/").text
+    args = dict(question="샘플 비유를 알려 주세요", strategy="route")
+    for flag in (False, True, False):
+        data = args | (dict(include_drafts=True) if flag else {})
+        result = client.post("/v1/compare", json=data).json()
+        assert result["draft_match"] == result["matched"] == result["applied"] == flag
+        assert "hidden" not in str(result)
+        assert [r["chunk_id"] for r in result["experiment"]] == (["1", "6"] if flag else ["11"])
+    assert not client.app.state.runtime.cache
+    assert client.post("/v1/search", json=dict(question=args["question"])).json()["results"] == result["baseline"]
+    for url in ("/v1/search", "/v1/ask", "/v1/ask/stream"):
+        assert client.post(url, json=dict(question="x", include_drafts=True)).status_code == 422
+
+
+@pytest.mark.parametrize("mode", ["route", "rrf", "weighted", "expand"])
+def test_approved_comparison(pair, mode):
+    client, _ = pair
+    result = client.post("/v1/compare", json=dict(question="기존 항목", strategy=mode, k=1)).json()
+    assert result["matched"] and not result["draft_match"]
+    assert result["applied"] == (mode != "expand")
+    assert len(result["experiment"]) == 1
+
+
+def test_reject_invalid_comparison(pair):
+    client, service = pair
+    args = dict(question="private", strategy="route")
+    assert client.post("/v1/compare", json=args, headers={"Origin": "https://invalid.test"}).status_code == 403
+    for fields in (dict(strategy="invalid"), dict(include_drafts="true"), dict(k=100)):
+        assert client.post("/v1/compare", json=args | fields).status_code == 422
+    service.retriever.search.assert_not_called()
+
+
+def test_ambiguity_and_rejection():
+    approved = entry("a", "샘플 비유", "reviewed")
+    draft = entry("b", "샘플의 비유", "draft")
+    assert ComparisonIndex([approved], [draft], [row(1), row(6)]).match("샘플 비유") is None
+    with pytest.raises(ValueError):
+        ComparisonIndex([approved], [entry("c", "제외", "rejected")], [])
