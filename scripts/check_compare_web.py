@@ -29,6 +29,10 @@ def check(stages, generate=False):
         assert base["baseline"] == preview["baseline"]
         ids = [r["chunk_id"] for r in preview["experiment"]]
         assert ids == [f"krv:LUK:10:{n}-{n+4}" for n in (21, 26, 31, 36)]
+        exact = client.post(path, json=dict(query, event_context=True)).raise_for_status().json()
+        assert exact["experiment"] == preview["experiment"] and exact["context_status"] == "restored"
+        assert [r["chunk_id"] for r in exact["restored"]] == ["krv:LUK:10:25-37"]
+        assert exact["restored"][0]["source_chunk_ids"] == ids
         if base["matched"]:
             assert base["experiment"] == preview["experiment"]
         for strategy in ("weighted", "rrf", "expand"):
@@ -51,6 +55,10 @@ def check(stages, generate=False):
                 assert js("!!document.querySelector('article:last-child .draft-warning')") == expected["draft_match"]
                 assert js(f"document.querySelector('article:last-child p').textContent.includes('{expected['catalog_size']}건')")
             stages.append("viewer")
+            assert js("document.querySelector('article:last-child .event-context a').textContent.includes('25–37')")
+            js("document.querySelector('article:last-child .event-context a').click(); true")
+            assert js("document.querySelector('#verse-text').textContent.split('\\n').length === 13")
+            js("document.querySelector('#close-viewer').click(); true")
             js("document.querySelector('article:last-child section:last-child a').click(); true")
             assert js("document.querySelector('dialog').open && !!document.querySelector('#verse-text').textContent")
             js("document.querySelector('#close-viewer').click(); true")
@@ -60,6 +68,7 @@ def check(stages, generate=False):
                 js("document.querySelector('button[value=experiment]').click(); true")
                 wait_for(lambda: js("document.querySelector('form').getAttribute('aria-busy') === 'false'"), 45)
                 assert js("document.querySelectorAll('article:last-child .retrieved a').length === 4")
+                assert js("document.querySelector('article:last-child .event-context a').textContent.includes('25–37')")
                 assert js("!!document.querySelector('article:last-child .draft-warning')") == preview["draft_match"]
                 rows = client.get(url + "/v1/metrics").json()["requests"]
                 status = next(r["outcome"] for r in rows if r["path"] == "/v1/experiment/ask")

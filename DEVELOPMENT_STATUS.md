@@ -960,3 +960,11 @@ Python 3.12.15 전체 pytest 405개 통과(32.86초). tests/test_domain_review.p
 ## 2026-12-21 8012 재승인 반영
 
 love_song v4 승인 및 본문 해시 일치 확인. 8012 재시작 후 HTTP 200. 로컬 이력 reviewed 78건 중 초기 미평가로 분류된 기존 승인 5건은 추가 판정이 없어 전체 78건에만 포함하고 승인 전용은 73건 유지. 실제 /v1/compare에서 두 목록 모두 love_song은 krv:SNG:8:6-10, samaritan은 눅 10:21–40 네 청크로 직접 연결됨. scripts/check_compare_web.py에서 미검토 상태 고정 가정을 제거했다. python -B -m scripts.check_compare_web 로컬 Chrome 목록 전환 및 뷰어 통과. 이번 반영에서 답변 생성 및 전체 pytest는 재실행하지 않았다. 기존 승인본, 고정 실험 및 8000 기본 서비스 변경 없음.
+
+## 2026-12-21 12-6 등록 사건 범위 복원
+
+app/rag/event_context.py, scripts/compare_web.py 및 app/web 비교 화면 변경. 8012 실험용 UI는 복원 기본 선택, API는 event_context=true로 선택한다. Top5는 유지하고 일치 사건의 원본 청크가 하나 이상 검색된 경우 같은 장의 중복·인접 범위를 병합한다. 읽기 전용 SQLite에서 절을 복원하고 출처 ID로 원본 청크를 연결한다. 누락·중복·검색 근거 부재·E5 2048 대리 예산 초과 시 부분 답변을 생성하지 않는다. 미일치 질문은 기존 검색 유지. 별도 문단 경계 추론은 하지 않았다. 8000 서비스·인덱스·평가셋 변경 없음.
+
+Windows Conda Python 3.12.15 CPU. python -B -m scripts.check_event_context 1회, data/domain/reviews/event_context_20261221_172651_739146.json. 등록 범위 SHA256 564690fd75a285676ff9afad2a2795d6bac977ecee3e72fe29c618e0b3eb9e4c. 총 78항목 86범위. 등록 범위에서 직접 매핑한 상위 5개로 전체 포함 70건, Parent 2048로 72건, 사건 복원으로 77건. 항목별 범위 밖 절 합계 180/393/0. goliath 58절 2318토큰으로 전체 보류. 등록 범위 자체를 기준으로 한 구성 검사이며 dev 검색 성능이나 의미적 정확도 평가가 아니다.
+
+tests/test_event_context.py 및 tests/test_compare_web.py 포함 pytest 전체 412개 통과(35.12초). python -B -m scripts.check_compare_web --generate 실제 Chrome·로컬 Ollama 검사 통과. 선한 사마리아인 4개 청크에서 눅 10:25–37 13절 복원, 생성은 인용 검증 실패로 보류. 8012 재시작 및 HTTP 200 확인. /v1/compare에서 samaritan 397토큰, love_song 아가 8:6–7 112토큰 및 goliath 보류 확인. docs/domain_catalog_v1.md 참고.

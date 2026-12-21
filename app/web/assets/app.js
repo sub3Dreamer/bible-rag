@@ -98,6 +98,24 @@ function passageLinks(article, passages, ordered) {
 closeViewer.addEventListener("click", () => viewer.close());
 viewer.addEventListener("close", () => viewerTrigger?.focus());
 
+function displayContext(article, result) {
+  if (!result.context_status || result.context_status === "original") return;
+  const box = append(article, "div", "");
+  box.className = "event-context";
+  if (result.context_status === "restored") {
+    const verses = result.restored.reduce((n, p) => n + p.end_verse - p.start_verse + 1, 0);
+    append(box, "h3", "복원한 사건 본문 · " + verses + "절");
+    passageLinks(box, result.restored, true);
+  } else {
+    const reasons = {
+      no_anchor: "검색 결과에 해당 사건의 구절이 없습니다.",
+      incomplete: "본문이 누락되거나 중복되어 전체 범위를 확인할 수 없습니다.",
+      over_budget: "사건 본문이 문맥 한도(E5 기준 2,048토큰)를 초과했습니다.",
+    };
+    append(box, "p", reasons[result.context_status]);
+  }
+}
+
 function displayComparison(article, result, strategy) {
   const same = result.baseline.length === result.experiment.length &&
     result.baseline.every((p, i) => p.chunk_id === result.experiment[i].chunk_id);
@@ -116,6 +134,7 @@ function displayComparison(article, result, strategy) {
     if (rows.length) passageLinks(section, rows, true);
     else append(section, "p", "검색 결과가 없습니다.");
   }
+  displayContext(article, result);
 }
 
 function displayExperiment(article, result, strategy) {
@@ -129,6 +148,7 @@ function displayExperiment(article, result, strategy) {
   if (result.draft_match && result.applied) {
     append(article, "p", "미검토 항목으로 본문을 찾았습니다. 인용 구절을 확인하세요.").className = "draft-warning";
   }
+  displayContext(article, result);
   displayAnswer(article, result.verified);
   if (result.reason) {
     append(article, "p", result.reason === "citation_rejected"
@@ -201,7 +221,7 @@ form.addEventListener("submit", async event => {
   busy = question.readOnly = true;
   form.setAttribute("aria-busy", "true");
   submitButtons.forEach(button => { button.disabled = true; });
-  experimentPanel?.querySelectorAll("select").forEach(select => { select.disabled = true; });
+  experimentPanel?.querySelectorAll("select,input").forEach(select => { select.disabled = true; });
   notice.textContent = experiment ? "선택한 방식으로 검색하고 답변과 인용을 검증하고 있습니다…"
     : isSearch ? stageMessages.get("searching") : "질문을 보내고 있습니다…";
   try {
@@ -210,6 +230,7 @@ form.addEventListener("submit", async event => {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(strategy ? {question: query, strategy: strategy.value,
+        event_context: document.querySelector("#event-context").checked,
         include_drafts: document.querySelector("#scope").value === "all"} : {question: query}),
     });
     const outcome = !response.ok ? {code: (await response.json()).code}
@@ -229,6 +250,6 @@ form.addEventListener("submit", async event => {
     busy = question.readOnly = false;
     form.setAttribute("aria-busy", "false");
     submitButtons.forEach(button => { button.disabled = false; });
-    experimentPanel?.querySelectorAll("select").forEach(select => { select.disabled = false; });
+    experimentPanel?.querySelectorAll("select,input").forEach(select => { select.disabled = false; });
   }
 });

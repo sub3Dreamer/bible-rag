@@ -9,6 +9,7 @@ from app.api.main import create_app, local_service
 from app.api.schemas import Answer, Passage, Query
 from app.api.streaming import public_answer
 from app.rag.event_hybrid import EventChunks, EventHybrid
+from app.rag.event_context import restore_event
 from app.rag.domain_metadata import name_key
 from app.rag.event_retriever import EventHit, REQUEST_END
 
@@ -16,6 +17,11 @@ from app.rag.event_retriever import EventHit, REQUEST_END
 class ComparisonQuery(Query):
     strategy: Literal["route", "weighted", "rrf", "expand"]
     include_drafts: bool = True
+    event_context: bool = False
+
+
+class RestoredPassage(Passage):
+    source_chunk_ids: list[str]
 
 
 class Selection(BaseModel):
@@ -23,6 +29,9 @@ class Selection(BaseModel):
     draft_match: bool
     catalog_size: int
     applied: bool
+    context_status: Literal["original", "restored", "over_budget", "incomplete", "no_anchor"] = "original"
+    restored: list[RestoredPassage] = []
+    context_tokens: int = 0
 
 
 class Comparison(Selection):
@@ -46,6 +55,7 @@ class ComparisonIndex:
                 or len({e.event_id for e in entries}) != len(entries)):
             raise ValueError("Invalid comparison cohort")
         self.labels = {e.event_id: (e.title, *e.aliases) for e in entries}
+        self.ranges = {e.event_id: e.passage_ranges for e in entries}
         self.names = defaultdict(set)
         self.ambiguous = set(ambiguous)
         for e in entries:
@@ -116,27 +126,39 @@ def select_chunks(hybrid, mappings, query, baseline=None):
         chunks = EventHybrid(hybrid, mapping, query.strategy).search(**args)
     else:
         chunks = hybrid.search(**args) if baseline is None else baseline
-    return chunks, Selection(matched=key is not None, draft_match=key in mapping.drafts,
-                             catalog_size=len(mapping.labels), applied=applied)
+    selection = Selection(matched=key is not None, draft_match=key in mapping.drafts,
+                          catalog_size=len(mapping.labels), applied=applied)
+    context = chunks
+    if query.event_context and applied:
+        tokenizer = hybrid.dense_retriever.embeddings.model.tokenizer
+        restored = restore_event(chunks, mapping.by_id[key], mapping.ranges[key],
+                                 lambda t: len(tokenizer.encode(t, add_special_tokens=False, truncation=False)))
+        context = restored.passages
+        selection.context_status = restored.status
+        selection.context_tokens = restored.tokens
+        selection.restored = [RestoredPassage(**p) for p in context]
+    return chunks, context, selection
 
 
 def compare(hybrid, mappings, query):
     baseline = hybrid.search(question=query.question, translation_id=query.translation_id, k=query.k)
-    chunks, selection = select_chunks(hybrid, mappings, query, baseline)
+    chunks, _, selection = select_chunks(hybrid, mappings, query, baseline)
     return Comparison(baseline=baseline, experiment=chunks, **selection.model_dump())
 
 
 def generate_experiment(service, mappings, query):
-    chunks, selection = select_chunks(service.retriever, mappings, query)
+    retrieved, chunks, selection = select_chunks(service.retriever, mappings, query)
     reason = None
     if chunks:
         draft = service.generate_answer(query.question, chunks)
         verified = public_answer(service.verified_response(query.question, chunks, draft))
         if verified.status == "abstained":
             reason = "citation_rejected" if draft["source_ids"] else "no_citations"
+    elif selection.context_status != "original":
+        verified = Answer(status="abstained", answer="사건 본문 전체를 사용할 수 없어 답변을 보류했습니다.", sources=[])
     else:
         verified = public_answer(service.answer_from_chunks(query.question, []))
-    return ExperimentAnswer(verified=verified, retrieved=chunks, reason=reason, **selection.model_dump())
+    return ExperimentAnswer(verified=verified, retrieved=retrieved, reason=reason, **selection.model_dump())
 
 
 def create_comparison_app(factory=local_service, mapping_factory=build_mapping):

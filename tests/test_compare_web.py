@@ -120,6 +120,27 @@ def test_experiment_security(pair):
     service.generate_answer.assert_not_called()
 
 
+def test_event_context_guard_and_generation(pair, monkeypatch):
+    from app.rag.event_context import EventContext
+    client, service = pair
+    args = dict(question="기존 항목", strategy="route", event_context=True, k=1)
+    restore = Mock(return_value=EventContext("over_budget", [], 2049))
+    monkeypatch.setattr("scripts.compare_web.restore_event", restore)
+    response = client.post("/v1/experiment/ask", json=args).json()
+    assert response["verified"]["status"] == "abstained"
+    assert response["context_status"] == "over_budget"
+    service.generate_answer.assert_not_called()
+    exact = dict(row(1), start_verse=5, end_verse=6, chunk_id="krv:TST:1:5-6",
+                 source_chunk_ids=["1", "6"])
+    restore.return_value = EventContext("restored", [exact], 24)
+    service.verified_response.return_value = dict(answer="ok", sources=[exact], retrieved_chunks=[exact])
+    response = client.post("/v1/experiment/ask", json=args).json()
+    service.generate_answer.assert_called_once_with("기존 항목", [exact])
+    assert response["verified"]["sources"][0]["chunk_id"] == exact["chunk_id"]
+    assert response["retrieved"][0]["chunk_id"] == "1"
+    assert response["restored"][0]["source_chunk_ids"] == ["1", "6"]
+
+
 @pytest.mark.parametrize("mode", ["route", "rrf", "weighted", "expand"])
 def test_approved_comparison(pair, mode):
     client, _ = pair

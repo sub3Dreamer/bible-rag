@@ -44,6 +44,9 @@ dialog h2 {margin:0}
 .draft-warning {background:#fff3da;color:#784617;padding:8px 12px;border-radius:8px;margin-top:8px}
 .retrieved {margin-top:16px;border-top:1px solid #d0dacf;padding-top:12px}
 .retrieved summary {cursor:pointer;font-weight:bold}
+.context-option {display:block;margin-top:12px}
+.event-context {background:#f1f5ef;border-left:3px solid #377760;margin:12px 0;padding:12px}
+.event-context h3,.event-context ol {margin:0}
 #comparison .bar {margin-top:12px;flex-wrap:wrap}
 #comparison select {font:inherit;color:inherit;border:1px solid #abc1b4;border-radius:8px;padding:8px;background:white}
 .comparison-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin-top:12px}
