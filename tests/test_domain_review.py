@@ -89,6 +89,30 @@ def test_concurrent_edit_and_changed_source(session):
         decide(session, "reviewed")
 
 
+def test_v1_report_matches_catalog(tmp_path):
+    from collections import Counter
+    from scripts.check_domain_catalog import CATALOG
+    from scripts.domain_review_notes import LEVELS, SOURCE_HASH, load_notes, suggested_edit
+    from hashlib import sha256
+
+    raw = CATALOG.read_bytes().replace(b"\r\n", b"\n")
+    assert sha256(raw).hexdigest() == SOURCE_HASH
+    entries = load_entries(raw)
+    notes = load_notes(SOURCE_HASH)
+    assert notes.keys() == {e.event_id for e in entries}
+    assert Counter(n.level for n in notes.values()) == dict(zip(LEVELS, (3, 14, 61)))
+    for entry in entries:
+        changes = suggested_edit(entry, notes)
+        assert bool(changes) == (notes[entry.event_id].level == "수정 권고")
+        if changes:
+            assert edit(entry, form(entry) | changes) != entry
+    assert not load_notes("unrelated")
+    report = tmp_path / "report.md"
+    assert not load_notes(SOURCE_HASH, report)
+    report.write_text("changed")
+    assert not load_notes(SOURCE_HASH, report)
+
+
 def test_hidden_window(session, monkeypatch):
     tk = pytest.importorskip("tkinter")
     from scripts.domain_review_ui import Window, messagebox
@@ -123,5 +147,43 @@ def test_hidden_window(session, monkeypatch):
         window.save("reviewed")
         assert window.index == 0
         assert notices == ["검토 완료"]
+    finally:
+        root.destroy()
+
+
+def test_review_note_preview(session, monkeypatch):
+    tk = pytest.importorskip("tkinter")
+    from scripts import domain_review_ui as ui
+    from scripts.domain_review_notes import Note, EDITS
+    try:
+        root = tk.Tk()
+    except tk.TclError:
+        pytest.skip("Tk display unavailable")
+    root.withdraw()
+    try:
+        monkeypatch.setattr(ui, "load_notes", lambda _: {
+            "a": Note("잠정 적합", "first"), "b": Note("수정 권고", "second")})
+        monkeypatch.setitem(EDITS, "b", {"summary": "proposed"})
+        monkeypatch.setattr(ui.messagebox, "askyesno", lambda *_: True)
+        monkeypatch.setattr(ui.messagebox, "showwarning", lambda *_: None)
+        monkeypatch.setattr(ui.messagebox, "showerror", lambda *_: pytest.fail("Unexpected error"))
+        window = ui.Window(root, session)
+        assert window.keys == ["b", "a"]
+        assert window.reason.get("1.0", "end-1c") == "second"
+        window.inputs["summary"].insert("end", "manual")
+        window.apply_edit()
+        assert window.fields()["summary"].endswith("manual")
+        window.refresh()
+        window.apply_button.invoke()
+        assert window.fields()["summary"] == "proposed"
+        window.save("reviewed")
+        assert reopen(session).items["b"].version == 1
+        window.save("draft")
+        assert window.apply_button.instate(["disabled"])
+        assert reopen(session).items["b"].summary == "proposed"
+        window.save("reviewed")
+        assert window.fields()["title"] == "a"
+        assert window.reason.get("1.0", "end-1c") == "first"
+        assert reopen(session).items["b"].review_status == "reviewed"
     finally:
         root.destroy()

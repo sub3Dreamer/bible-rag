@@ -7,6 +7,7 @@ from tkinter.scrolledtext import ScrolledText
 from pydantic import ValidationError
 
 from scripts.domain_review import form, passage
+from scripts.domain_review_notes import LEVELS, load_notes, suggested_edit
 
 LABELS = dict(event_type="유형", title="제목", aliases="별칭", topics="주제",
               summary="요약", source="출처", license="이용 조건", passage_ranges="범위")
@@ -16,9 +17,11 @@ STATES = dict(draft="검토 중", reviewed="승인", rejected="반려")
 class Window:
     def __init__(self, root, review):
         self.root, self.review = root, review
-        self.keys = list(review.items)
-        self.index = next((i for i, e in enumerate(review.items.values()) if e.review_status == "draft"), 0)
-        root.title("KRV  ·  본문 검토  ·  승인 후 자동 이동")
+        self.notes = load_notes(review.key)
+        self.keys = sorted(review.items, key=lambda k: LEVELS.index(self.notes[k].level)
+                           if k in self.notes else len(LEVELS))
+        self.index = next((i for i, k in enumerate(self.keys) if review.items[k].review_status == "draft"), 0)
+        root.title("KRV  ·  본문 검토  ·  AI 검토 의견")
         root.geometry("1120x720")
         root.minsize(820, 600)
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -58,6 +61,14 @@ class Window:
                   "수정 저장 시 초안으로 돌아갑니다. 원문은 입력하지 마세요.\n"
                   "이용 조건은 읽기 전용이며 본문 승인과 별도로 확인합니다.").grid(
                       row=9, columnspan=2, sticky="w", pady=12)
+        panel = ttk.Frame(root, padding=10)
+        panel.pack(fill="x")
+        self.note_label = ttk.Label(panel)
+        self.note_label.pack(side="left")
+        self.apply_button = ttk.Button(panel, text="수정안 불러오기", command=self.apply_edit)
+        self.apply_button.pack(side="right")
+        self.reason = ScrolledText(root, wrap="word", width=45, height=5, padx=8, pady=5)
+        self.reason.pack(fill="x", padx=12)
         ttk.Label(root, text="KRV 본문   ·   [문맥]은 선택 범위 밖의 절입니다.").pack(pady=8)
         self.viewer = ScrolledText(root, wrap="word", width=54, padx=12, pady=8, spacing3=7)
         self.viewer.pack(fill="both", expand=True, padx=12)
@@ -67,12 +78,39 @@ class Window:
         return {k: w.get("1.0", "end-1c") if isinstance(w, tk.Text) else w.get()
                 for k, w in self.inputs.items()}
 
+    def apply_edit(self):
+        item = self.review.items[self.keys[self.index]]
+        changes = suggested_edit(item, self.notes)
+        if not changes:
+            return
+        if self.fields() != self.original:
+            return messagebox.showwarning("수정 중", "직접 편집한 내용이 있어 수정안을 불러오지 않았습니다.")
+        for name, value in changes.items():
+            widget = self.inputs[name]
+            start = "1.0" if isinstance(widget, tk.Text) else 0
+            widget.delete(start, "end")
+            widget.insert(start, value)
+        self.info.config(text=f"{item.event_id}   ·   수정안 미저장   ·   확인 후 수정 저장을 눌러 주세요")
+
     def refresh(self):
         items = self.review.items
         item = items[self.keys[self.index]]
         shown = passage(item, self.review.database)
-        self.select["values"] = [f"{i}  [{STATES[e.review_status]}] {e.title}"
-                                 for i, e in enumerate(items.values(), 1)]
+        self.select["values"] = [
+            f"{i}  [{STATES[items[k].review_status]}] "
+            + (f"[{self.notes[k].level}] " if k in self.notes else "") + items[k].title
+            for i, k in enumerate(self.keys, 1)]
+        note = self.notes.get(item.event_id)
+        label = f"AI 예비 검토 · 원본 v1 · {note.level}" if note else "AI 검토 의견 없음"
+        if note and item.version != 1:
+            label += "  (이전 버전 참고용)"
+        self.note_label.config(text=label)
+        self.reason.config(state="normal")
+        self.reason.delete("1.0", "end")
+        self.reason.insert("1.0", note.reason if note else "원본 또는 보고서가 일치하지 않아 수동 검토만 가능합니다.")
+        self.reason.yview_moveto(0)
+        self.reason.config(state="disabled")
+        self.apply_button.config(state="normal" if suggested_edit(item, self.notes) else "disabled")
         self.select.current(self.index)
         self.info.config(text=f"{item.event_id}   ·   v{item.version}   ·   {STATES[item.review_status]}")
         self.count.config(text="   ".join(f"{label} {sum(e.review_status == s for e in items.values())}"

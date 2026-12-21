@@ -870,3 +870,25 @@ scripts/domain_review_ui.py에서 본문 승인 저장 성공 시 다음 초안�
 
 사용자가 허용한 초기 78건에 한해 현재 Codex 대화에서 메타데이터·장절 검토 1회. docs/domain_review_v1_78.md에 해시, 판정 기준과 항목별 제안 기록. 수정 권고 3, 확인 권고 14, 잠정 적합 61. 원문 및 검색 문맥 외부 전송 없음. 초안 작성 대화와 동일하여 독립 검증이 아니며 원문 의미와 경계는 사람이 확인한다. 별도 외부 API 호출·자동 승인·정책 변경 없음.
 Python 3.12.15 scripts.check_domain_catalog 재실행으로 66권 86범위 확인. 보고서 ID·제목·범위 원본 대조 78/78 일치 및 중복 0. 이번 변경은 문서만 해당하며 pytest 및 검색 성능 평가는 미실행.
+
+## 2026-12-21 12-3 AI 예비 검토 의견 연결
+
+scripts/domain_review_notes.py와 scripts/domain_review_ui.py에서 기존 78건 보고서를 원본과 보고서 해시 확인 후 로컬로 표시한다. 원본 판정 순으로 목록과 초안 이동 순서를 맞췄다. 원본 수정 권고 3건만 편집란에 제안을 불러올 수 있다. 저장·승인은 분리하며 기존 이력과 원본·서비스·검색은 변경하지 않았다. 외부 호출 없음. docs/domain_catalog_v1.md에 사용법 기록.
+Windows Conda bible-rag Python 3.12.15. tests/test_domain_review.py에 보고서 검증 및 합성 GUI 미리보기 테스트 추가. python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 365개 통과(36.43초). 실제 로컬 창 실행과 응답 확인. 사람 검토와 검색 성능 평가는 별도다.
+
+## 2026-12-21 12-3 우선 검토 집계 및 12-4 사건 검색 예비 실험
+
+승인본 reviewed_20261221_155135_114477.jsonl SHA256 948e7b7718e5c27a58f8071e435458b338073e440b2b6fc89f2627787927a213. 현재 이력과 21/21 동일, 본문 표시 해시 21/21 일치. AI 수정 권고 3건 중 수정 승인 2, 그대로 승인 1. 확인 권고 14건 중 수정 승인 2, 그대로 승인 11, 반려 1(love_song). 변경 필드는 요약 4건. AI 권고와 최종 승인은 다른 판단이라 일치율 미산출. 사용자 설명에 따라 잠정 적합 61건 전체 제외(초안 56, 기존 승인 기록 creation, sea, commands, atonement, serpent 5건). 원본과 이력 보존. 기존 내보내기 파일 자체를 16건 승인 목록으로 사용하지 않는다.
+
+app/rag/event_retriever.py, scripts/benchmark_events.py, tests/test_event_retriever.py 추가. python -B -m scripts.benchmark_events 실행. 로컬 승인본과 현재 이력, 본문 해시, 원본 및 보고서가 필요하다. 승인본 변경 시 재현을 중단한다. 후보 16개(사건 7, 개념 6, 비유 3), 19개 범위. 제목·별칭·주제·요약으로 메모리에서만 검색. 반환값은 ID와 좌표다. route는 정규화된 전체 이름이 유일할 때만 사용하며 나머지는 호출자가 전달한 폴백으로 보낸다. 서비스 미연결.
+
+Windows CPU Python 3.12.15, E5-small, 한글 bigram BM25, Top5. 1차 events_20261221_155539_072195.json 이후 수기 서술형 16건을 추가해 전부 재검색. 최종 data/domain/reviews/events_20261221_155645_599375.json. 방식별 워밍업 1회, 76개 입력 3회, 순위 변동 0. 초기화 제외. 결과는 동일 목록을 참고한 탐색용 사건 ID 평가다. v3 dev/test 미사용. 본문 검색·문맥 생성이 없어 Range/Verse Recall과 Full Coverage 미산출.
+
+|방식|제목/별칭/제목 포함 문장 Top1 (각 16)|서술형 Top1/Hit@5/MRR@5|평균/P50/P95 ms|
+|---|---|---|---|
+|이름 일치|16/16/0|0/0/0|0.001/0.001/0.001|
+|BM25|16/16/16|13/16/.90625|.091/.075/.189|
+|Dense|16/16/16|14/16/.91875|8.317/8.077/10.755|
+
+서술형 naaman 양쪽 2위, faith BM25 2위 Dense 5위, prayer BM25 2위. 모호한 6건에서 후보 반환 0/5/6, 복수 사건 2건 0/2/2, 무관 3건 0/0/3. 후보 반환은 최종 채택과 구별한다. 미수록 samaritan 질문은 이름 일치 보류, BM25 risen, Dense sheep 1위로 두 방식 모두 잘못 연결될 위험. 미검토 항목을 검색기에 넣지 않았다. 독립 검증과 오탐 방지 검토 후에만 통합을 검토한다.
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 전체 368개 통과(33.44초). 기존 인덱스와 서비스, 평가셋 변경 없음.
