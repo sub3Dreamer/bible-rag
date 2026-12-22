@@ -161,9 +161,12 @@ def generate_experiment(service, mappings, query):
     return ExperimentAnswer(verified=verified, retrieved=retrieved, reason=reason, **selection.model_dump())
 
 
-def create_comparison_app(factory=local_service, mapping_factory=build_mapping):
+COMPARISON_MODEL = "qwen3.5:9b"
+
+
+def create_comparison_app(factory=None, mapping_factory=build_mapping, *, model_name=COMPARISON_MODEL):
     def setup():
-        service = factory()
+        service = local_service(model_name=model_name) if factory is None else factory()
         api.state.mapping = mapping_factory(service.retriever)
         return service
 
@@ -187,6 +190,11 @@ def create_comparison_app(factory=local_service, mapping_factory=build_mapping):
 
 
 if __name__ == "__main__":
+    import argparse
     import uvicorn
-    uvicorn.run(create_comparison_app(), host="127.0.0.1", port=8012,
+    from app.rag.generator import QWEN3_MODELS
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", choices=("qwen2.5:3b", "qwen2.5:7b") + QWEN3_MODELS,
+                        default=COMPARISON_MODEL)
+    uvicorn.run(create_comparison_app(model_name=parser.parse_args().model), host="127.0.0.1", port=8012,
                 access_log=False, proxy_headers=False)

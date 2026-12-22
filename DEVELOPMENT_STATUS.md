@@ -968,3 +968,19 @@ app/rag/event_context.py, scripts/compare_web.py 및 app/web 비교 화면 변�
 Windows Conda Python 3.12.15 CPU. python -B -m scripts.check_event_context 1회, data/domain/reviews/event_context_20261221_172651_739146.json. 등록 범위 SHA256 564690fd75a285676ff9afad2a2795d6bac977ecee3e72fe29c618e0b3eb9e4c. 총 78항목 86범위. 등록 범위에서 직접 매핑한 상위 5개로 전체 포함 70건, Parent 2048로 72건, 사건 복원으로 77건. 항목별 범위 밖 절 합계 180/393/0. goliath 58절 2318토큰으로 전체 보류. 등록 범위 자체를 기준으로 한 구성 검사이며 dev 검색 성능이나 의미적 정확도 평가가 아니다.
 
 tests/test_event_context.py 및 tests/test_compare_web.py 포함 pytest 전체 412개 통과(35.12초). python -B -m scripts.check_compare_web --generate 실제 Chrome·로컬 Ollama 검사 통과. 선한 사마리아인 4개 청크에서 눅 10:25–37 13절 복원, 생성은 인용 검증 실패로 보류. 8012 재시작 및 HTTP 200 확인. /v1/compare에서 samaritan 397토큰, love_song 아가 8:6–7 112토큰 및 goliath 보류 확인. docs/domain_catalog_v1.md 참고.
+
+## 2026-12-22 12-6 후속 로컬 생성 모델 비교
+
+8012 비교 서버 기본 모델을 qwen3.5:9b로 변경. 8000과 BibleGenerator의 기본값, 기존 2개 모델 벤치마크, 검색·검증·데이터셋·인덱스는 유지. 모델 지정은 서버 시작 시에만 가능. scripts.benchmark_generators --model <태그> --event-probe로 각 모델 별도 실행. Windows 11, Python 3.12.15, i7-13700, RAM 32GB, RTX 4060 8GB, Ollama 0.40.25, 컨텍스트 4096, JSON, 온도 0, Qwen3 계열 reasoning=False. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. E5-small Exact + BM25 RRF 50/10/5, 각 실행에서 dev 30건 재검색 후 답변 가능 28건 Top5가 기준과 일치함을 검사. 모델별 1회, 3B는 추가 사전 실행도 동일 집계. test 미사용.
+
+| 모델 / digest | 출처 통과 / 검증 거절 / 출처 없음 | 인용 청크 Gold 적중 / 완전 | 평균 / P50 / P95 초 | GPU 적재 GB | 별도 사건 응답 | 결과 파일 시각 |
+|---|---|---|---|---|---|---|
+| 2.5 3B 357c53fb659c | 9/16/3 | 7/5 | 1.98/1.76/3.62 | 2.16 | 보류 | 100230 |
+| 2.5 7B 845dbda0ea48 | 12/12/4 | 11/6 | 4.00/3.36/9.08 | 4.75 | 보류 | 100050 |
+| 3 8B 500a1f067a9f | 15/9/4 | 14/10 | 4.50/3.46/8.50 | 5.58 | 통과 | 095244 |
+| 3.5 4B d8b0f5e9760c | 18/6/4 | 17/12 | 2.84/2.30/6.81 | 3.14 | 보류 | 095514 |
+| 3.5 9B 56671c2ab938 | 20/1/7 | 20/12 | 3.39/3.21/6.70 | 5.60 | 통과 | 095756 |
+
+모두 GPU 100% 적재, 답변 불가 2건 보류. 시간은 30건 생성·검증 기준으로 모델 사전 적재와 검색 제외. 9B는 적중 수 최대, 완전 포함 공동 최고. 단일 실행이며 의미 정확도나 검색 품질 개선을 뜻하지 않는다. 별도 선한 사마리아인 사례는 8012 사건 복원 경로이며 dev 수치에서 제외. 결과는 generators_dev_20261222_* 파일로 보존.
+
+pytest 416개 통과(33.70초). scripts.check_compare_web --generate 첫 Chrome 검사에서 생성 단계 AssertionError 발생, 원인 미확정. 9B 적재 후 재검사 answered 출처 1건 통과. 실제 8012 /v1/experiment/ask에서도 복원 397토큰, answered 출처 1건 확인. 초기 적재 지연과 30초 제한의 영향은 추가 확인 필요.

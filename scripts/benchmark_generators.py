@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 from app.ingestion.loader import load_jsonl
 from app.rag.evaluator import evaluate_question
+from app.rag.generator import QWEN3_MODELS
 from app.rag.verse_selection import InvalidReference, select_verses
 from scripts.answer_quality import quality_summary, queue_review, review
 from scripts.benchmark_bm25_tokenizers import RESULTS, REFERENCE
@@ -155,25 +156,35 @@ def prepare_dev():
     return rag, cached, ids
 
 
-def run(compare_selection=False, quality=False, *, review_session=None):
+def run(compare_selection=False, quality=False, *, review_session=None, models=None, event_probe=False):
     if review_session is not None and not quality:
         raise ValueError("Review requires quality grading")
     rag, cached, ids = prepare_dev()
     from app.rag.generator import BibleGenerator
 
     results = {}
+    if event_probe:
+        from scripts.compare_web import ComparisonQuery, build_mapping, generate_experiment
+        mappings = build_mapping(rag.retriever)
+        probe = ComparisonQuery(question="선한 사마리아인 비유를 알려주세요", strategy="route", event_context=True)
     pending = [] if quality else None
-    for name in MODELS:
+    for name in models or MODELS:
         rag.generator = BibleGenerator(model_name=name)
         start = perf_counter()
-        local_api("/api/generate", {"model": name, "stream": False, "prompt": ""})
+        local_api("/api/generate", {"model": name, "stream": False, "prompt": "",
+                                    "options": {"num_ctx": 4096}})
         load_ms = (perf_counter() - start) * 1000
-        info = next(m for m in local_api("/api/ps")["models"] if m["name"] == name)
         rows = [evaluate_one(rag, q, chunks, pending) for q, chunks in cached]
+        info = next(m for m in local_api("/api/ps")["models"] if m["name"] == name)
         results[name] = dict(rows=rows, summary=summarize(rows), digest=info["digest"],
                              quantization=info["details"]["quantization_level"],
                              bytes_loaded=info["size"], vram_bytes=info["size_vram"],
-                             context_length=info.get("context_length"), preload_ms=load_ms)
+                             context_length=info.get("context_length"), preload_ms=load_ms,
+                             reasoning=False if name in QWEN3_MODELS else None)
+        if event_probe:
+            answer = generate_experiment(rag, mappings, probe)
+            results[name]["probe"] = dict(context=answer.context_status, status=answer.verified.status,
+                                          reason=answer.reason, citations=len(answer.verified.sources))
         if compare_selection:
             selected = [evaluate_selection(rag, q, chunks, pending) for q, chunks in cached]
             results[name + "/extractive"] = dict(rows=selected, summary=summarize(selected),
@@ -197,14 +208,20 @@ def run(compare_selection=False, quality=False, *, review_session=None):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
+    parser.add_argument("--event-probe", action="store_true")
+    parser.add_argument("--model", action="append", choices=MODELS + QWEN3_MODELS)
     parser.add_argument("--compare-selection", action="store_true")
     parser.add_argument("--quality", action="store_true", help="Grade accepted answers locally with 7B")
     args = parser.parse_args()
     try:
         with open(os.devnull, "w") as sink, redirect_stdout(sink), redirect_stderr(sink):
-            filename, results = run(args.compare_selection, args.quality)
+            filename, results = run(args.compare_selection, args.quality, models=args.model,
+                                    event_probe=args.event_probe)
     except Exception as exc:
         raise SystemExit(f"Generator benchmark failed ({type(exc).__name__})") from None
     print(filename)
     for model, data in results.items():
         print(model, data["summary"])
+        if "vram_bytes" in data:
+            print(data["vram_bytes"], data["bytes_loaded"], data["context_length"])
+            print(data.get("probe", {}))

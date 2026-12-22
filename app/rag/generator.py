@@ -3,6 +3,8 @@ import json
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 
+QWEN3_MODELS = ("qwen3:8b", "qwen3.5:4b", "qwen3.5:9b")
+
 
 class InvalidGeneration(ValueError):
     """The local model returned an invalid answer schema."""
@@ -13,6 +15,8 @@ class BibleGenerator:
         client_options = {} if http_timeout is None else {
             "client_kwargs": {"timeout": http_timeout, "trust_env": False},
         }
+        if model_name in QWEN3_MODELS:
+            client_options.update(reasoning=False, num_ctx=4096)
         self.llm = ChatOllama(
             model=model_name,
             temperature=0,

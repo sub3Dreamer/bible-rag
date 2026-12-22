@@ -11,6 +11,14 @@ from scripts.compare_web import ComparisonIndex, create_comparison_app
 HOST = "http://127.0.0.1"
 
 
+def test_comparison_model_is_server_selected(monkeypatch):
+    service = Mock()
+    monkeypatch.setattr("scripts.compare_web.local_service", service)
+    with TestClient(create_comparison_app(mapping_factory=Mock(), model_name="qwen3.5:4b"),
+                    base_url=HOST):
+        service.assert_called_once_with(model_name="qwen3.5:4b")
+
+
 def row(n):
     return dict(chunk_id=str(n), book_id="TST", book_name="sample", translation_id="krv",
                 chapter=1, start_verse=n, end_verse=n+4, text="fixture", private="hidden")

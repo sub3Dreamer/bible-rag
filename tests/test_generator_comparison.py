@@ -5,7 +5,18 @@ from unittest.mock import Mock
 import pytest
 
 from app.rag.service import BibleRAG
+from app.rag.generator import BibleGenerator, QWEN3_MODELS
 from scripts.benchmark_generators import evaluate_one, summarize
+
+
+@pytest.mark.parametrize("model", QWEN3_MODELS)
+def test_qwen3_json_generation(model):
+    llm = BibleGenerator(model).llm
+    assert llm.model == model
+    assert llm.reasoning is False
+    assert llm.num_ctx == 4096
+    assert llm.format == "json" and llm.temperature == 0
+    assert llm.base_url == "http://127.0.0.1:11434"
 
 
 @pytest.mark.parametrize("ids,quote,status", [

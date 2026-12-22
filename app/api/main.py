@@ -16,7 +16,7 @@ from app.api.metrics import Metrics, ObserveRequests
 from app.api.streaming import answer_events, error_info, public_answer
 
 
-def local_service():
+def local_service(*, model_name: str | None = None):
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                       HF_HUB_DISABLE_TELEMETRY="1", ANONYMIZED_TELEMETRY="False",
                       LANGCHAIN_TRACING_V2="false", LANGSMITH_TRACING="false",
@@ -24,7 +24,8 @@ def local_service():
                       no_proxy="127.0.0.1,localhost")
     from app.rag.generator import BibleGenerator
     from app.rag.service import BibleRAG
-    return BibleRAG(generator=BibleGenerator(http_timeout=30.0))
+    options = {} if model_name is None else {"model_name": model_name}
+    return BibleRAG(generator=BibleGenerator(http_timeout=30.0, **options))
 
 
 def create_app(factory=local_service, *, runtime_factory=LocalRuntime, comparison=False):
