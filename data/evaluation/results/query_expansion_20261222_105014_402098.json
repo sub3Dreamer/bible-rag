@@ -1,0 +1,5086 @@
+{
+  "model": "qwen3.5:9b",
+  "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 256,
+    "seed": 42
+  },
+  "think": false,
+  "ollama": "0.40.25",
+  "python": "3.12.15",
+  "dataset": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8",
+  "prompt_sha256": "d55c7fecb3cfc3bf922583fddf02a2d482442aa09d57d898a6280e18147ec3c5",
+  "candidate_k": 50,
+  "rrf_k": 10,
+  "top_k": 5,
+  "runs": [
+    {
+      "probe": {
+        "id": "probe",
+        "valid": true,
+        "proposed": false,
+        "span": null,
+        "llm_ms": 681.4925999997286,
+        "paths": {
+          "base": {
+            "ms": 31.684300000051735,
+            "ids": [
+              "krv:MRK:4:11-15",
+              "krv:ACT:8:6-10",
+              "krv:ROM:2:16-20",
+              "krv:JHN:10:11-15",
+              "krv:1KI:3:6-10"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          },
+          "rewrite": {
+            "ms": 714.8761999997078,
+            "ids": [
+              "krv:ACT:8:6-10",
+              "krv:JOS:15:46-50",
+              "krv:ACT:15:1-5",
+              "krv:PSA:49:1-5",
+              "krv:ROM:2:16-20"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          },
+          "fusion": {
+            "ms": 746.6163999997661,
+            "ids": [
+              "krv:ACT:8:6-10",
+              "krv:ROM:2:16-20",
+              "krv:ACT:15:1-5",
+              "krv:JHN:10:11-15",
+              "krv:1TI:6:11-15"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          },
+          "guided": {
+            "ms": 746.624200000042,
+            "ids": [
+              "krv:ACT:8:6-10",
+              "krv:ROM:2:16-20",
+              "krv:ACT:15:1-5",
+              "krv:JHN:10:11-15",
+              "krv:1TI:6:11-15"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          }
+        },
+        "reference": {
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        }
+      },
+      "rows": [
+        {
+          "id": "q001",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GEN",
+            "chapter": 1,
+            "start_verse": 1,
+            "end_verse": 31
+          },
+          "llm_ms": 1147.2796999996717,
+          "paths": {
+            "base": {
+              "ms": 31.364700000267476,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:REV:10:6-10",
+                "krv:JER:10:11-15",
+                "krv:PSA:134:1-3"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1183.2593999997698,
+              "ids": [
+                "krv:PSA:8:6-9",
+                "krv:DEU:10:11-15",
+                "krv:ACT:10:36-40",
+                "krv:HAG:1:6-10",
+                "krv:MIC:1:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "fusion": {
+              "ms": 1214.6901000005528,
+              "ids": [
+                "krv:JER:10:11-15",
+                "krv:GEN:2:1-5",
+                "krv:PSA:8:6-9",
+                "krv:GEN:1:1-5",
+                "krv:DEU:10:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.25,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1215.6150999999227,
+              "ids": [
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:6-10",
+                "krv:GEN:1:11-15",
+                "krv:GEN:1:16-20",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q002",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 596.6566999995848,
+          "paths": {
+            "base": {
+              "ms": 33.964900000682974,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:1TI:2:11-15",
+                "krv:JAS:2:16-20",
+                "krv:1TI:4:11-15",
+                "krv:GAL:3:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 625.5080999999336,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:EPH:5:6-10",
+                "krv:JAS:2:16-20",
+                "krv:EPH:5:16-20",
+                "krv:GAL:3:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 659.5227000007071,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:JAS:2:16-20",
+                "krv:1TI:2:11-15",
+                "krv:GAL:3:6-10",
+                "krv:ACT:16:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 659.5282000007501,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:JAS:2:16-20",
+                "krv:1TI:2:11-15",
+                "krv:GAL:3:6-10",
+                "krv:ACT:16:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q003",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1CO",
+            "chapter": 13,
+            "start_verse": 4,
+            "end_verse": 4
+          },
+          "llm_ms": 1056.7623000006279,
+          "paths": {
+            "base": {
+              "ms": 32.22329999971407,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:1JN:4:6-10",
+                "krv:ROM:13:6-10",
+                "krv:1CO:4:21-21",
+                "krv:JAS:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1090.8638999999312,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:SNG:8:6-10",
+                "krv:ROM:13:6-10",
+                "krv:HAG:2:16-20",
+                "krv:LAM:5:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1123.1453999998848,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:ROM:13:6-10",
+                "krv:SNG:8:6-10",
+                "krv:1JN:4:6-10",
+                "krv:JAS:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1124.0759000002072,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:ROM:13:6-10",
+                "krv:SNG:8:6-10",
+                "krv:1JN:4:6-10",
+                "krv:JAS:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.25,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q004",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 2009.6647999998822,
+          "paths": {
+            "base": {
+              "ms": 34.93280000020604,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:PRO:10:21-25",
+                "krv:PRO:11:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:10:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 2052.668299999823,
+              "ids": [
+                "krv:HEB:10:36-39",
+                "krv:HEB:11:6-10",
+                "krv:GAL:3:6-10",
+                "krv:ROM:1:16-20",
+                "krv:ROM:10:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 2087.6631999999518,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:HEB:10:36-39",
+                "krv:GAL:3:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:11:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 2087.669200000164,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:HEB:10:36-39",
+                "krv:GAL:3:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:11:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q005",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PSA",
+            "chapter": 23,
+            "start_verse": 1,
+            "end_verse": 1
+          },
+          "llm_ms": 1690.4461999993146,
+          "paths": {
+            "base": {
+              "ms": 29.66440000000148,
+              "ids": [
+                "krv:EZK:34:6-10",
+                "krv:PSA:119:46-50",
+                "krv:EXO:33:16-20",
+                "krv:2SA:22:31-35",
+                "krv:PSA:23:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1727.9302999995707,
+              "ids": [
+                "krv:DEU:9:6-10",
+                "krv:JHN:6:56-60",
+                "krv:EZK:34:6-10",
+                "krv:ECC:12:11-14",
+                "krv:PSA:26:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1757.6522999997906,
+              "ids": [
+                "krv:EZK:34:6-10",
+                "krv:DEU:9:6-10",
+                "krv:PSA:23:1-5",
+                "krv:EXO:33:16-20",
+                "krv:ECC:12:11-14"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1758.5215999997672,
+              "ids": [
+                "krv:PSA:23:1-5",
+                "krv:EZK:34:6-10",
+                "krv:DEU:9:6-10",
+                "krv:EXO:33:16-20",
+                "krv:ECC:12:11-14"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.16666666666666666,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q006",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 829.5396000003166,
+          "paths": {
+            "base": {
+              "ms": 32.95049999996991,
+              "ids": [
+                "krv:GEN:32:1-5",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25",
+                "krv:GEN:25:31-34",
+                "krv:GEN:32:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 0.2857142857142857,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 865.9224000002723,
+              "ids": [
+                "krv:GEN:32:11-15",
+                "krv:GEN:32:6-10",
+                "krv:GEN:32:16-20",
+                "krv:GEN:42:1-5",
+                "krv:GEN:32:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 898.9330000003974,
+              "ids": [
+                "krv:GEN:32:1-5",
+                "krv:GEN:32:11-15",
+                "krv:GEN:32:6-10",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 898.9391000004616,
+              "ids": [
+                "krv:GEN:32:1-5",
+                "krv:GEN:32:11-15",
+                "krv:GEN:32:6-10",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q007",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1230.771100000311,
+          "paths": {
+            "base": {
+              "ms": 36.23359999983222,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:ACT:25:16-20",
+                "krv:LUK:8:21-25",
+                "krv:GEN:24:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.75,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1262.1449000007487,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:LUK:8:21-25",
+                "krv:JHN:4:11-15",
+                "krv:LUK:22:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.75,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1298.4353000001647,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:LUK:8:21-25",
+                "krv:GEN:24:16-20",
+                "krv:JHN:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1299.3271000004825,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:LUK:8:21-25",
+                "krv:GEN:24:16-20",
+                "krv:JHN:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q008",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1886.6060999998808,
+          "paths": {
+            "base": {
+              "ms": 32.921999999416585,
+              "ids": [
+                "krv:RUT:2:1-5",
+                "krv:LUK:8:11-15",
+                "krv:EST:2:11-15",
+                "krv:LUK:20:16-20",
+                "krv:REV:21:21-25"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1923.7928000002285,
+              "ids": [
+                "krv:MAT:15:11-15",
+                "krv:MAT:15:16-20",
+                "krv:MRK:7:16-20",
+                "krv:LUK:12:41-45",
+                "krv:LUK:15:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1956.7801999992298,
+              "ids": [
+                "krv:LUK:8:11-15",
+                "krv:MRK:7:16-20",
+                "krv:RUT:2:1-5",
+                "krv:MAT:15:11-15",
+                "krv:LUK:12:41-45"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1956.785299999865,
+              "ids": [
+                "krv:LUK:8:11-15",
+                "krv:MRK:7:16-20",
+                "krv:RUT:2:1-5",
+                "krv:MAT:15:11-15",
+                "krv:LUK:12:41-45"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q009",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 1318.6390999999276,
+          "paths": {
+            "base": {
+              "ms": 43.74160000043048,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:5:6-10",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:16-20",
+                "krv:EPH:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1367.7188999999998,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:4:1-5",
+                "krv:2CO:6:6-10",
+                "krv:JHN:15:6-10",
+                "krv:2CO:13:11-13"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1411.5239000002475,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:4:1-5",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:6-10",
+                "krv:LUK:2:26-30"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1411.5295999999944,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:4:1-5",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:6-10",
+                "krv:LUK:2:26-30"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q010",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 8,
+            "start_verse": 28,
+            "end_verse": 28
+          },
+          "llm_ms": 1138.9988999999332,
+          "paths": {
+            "base": {
+              "ms": 36.44019999956072,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ROM:13:1-5",
+                "krv:ECC:3:11-15",
+                "krv:ROM:2:6-10",
+                "krv:1CO:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1171.0941000001185,
+              "ids": [
+                "krv:ECC:3:11-15",
+                "krv:ROM:8:26-30",
+                "krv:JER:26:11-15",
+                "krv:ROM:6:1-5",
+                "krv:ISA:9:21-21"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1207.594099999369,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ECC:3:11-15",
+                "krv:JER:26:11-15",
+                "krv:ROM:13:1-5",
+                "krv:ROM:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1208.3963999994012,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ECC:3:11-15",
+                "krv:JER:26:11-15",
+                "krv:ROM:13:1-5",
+                "krv:ROM:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q011",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 443.0324000004475,
+          "paths": {
+            "base": {
+              "ms": 28.44089999962307,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:JHN:6:71-71",
+                "krv:ISA:62:6-10",
+                "krv:1KI:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 476.57540000000154,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ISA:62:6-10",
+                "krv:ROM:12:11-15",
+                "krv:MAT:6:6-10",
+                "krv:1KI:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 505.0768999999491,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:ISA:62:6-10",
+                "krv:1KI:2:6-10",
+                "krv:ISA:9:21-21"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 505.08239999999205,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:ISA:62:6-10",
+                "krv:1KI:2:6-10",
+                "krv:ISA:9:21-21"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q012",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1803.9043999997375,
+          "paths": {
+            "base": {
+              "ms": 44.78370000015275,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:1CO:4:1-5",
+                "krv:2CO:13:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1849.8751999995875,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:ISA:29:11-15",
+                "krv:PHP:4:1-5",
+                "krv:EZK:36:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1894.723399999748,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:ISA:29:11-15",
+                "krv:EPH:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1895.573200000399,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:ISA:29:11-15",
+                "krv:EPH:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q013",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1604.0265999999974,
+          "paths": {
+            "base": {
+              "ms": 32.18199999992066,
+              "ids": [
+                "krv:EXO:20:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EXO:12:21-25",
+                "krv:LEV:4:16-20",
+                "krv:EXO:20:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1634.4560999996247,
+              "ids": [
+                "krv:JHN:5:21-25",
+                "krv:EPH:6:1-5",
+                "krv:MAT:15:1-5",
+                "krv:JHN:17:21-25",
+                "krv:JHN:14:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1666.704000000209,
+              "ids": [
+                "krv:EXO:20:11-15",
+                "krv:EXO:20:21-25",
+                "krv:JHN:5:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EPH:6:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1666.7091999997865,
+              "ids": [
+                "krv:EXO:20:11-15",
+                "krv:EXO:20:21-25",
+                "krv:JHN:5:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EPH:6:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q014",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 2157.236400000329,
+          "paths": {
+            "base": {
+              "ms": 32.50300000036077,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:LUK:3:16-20",
+                "krv:LEV:4:16-20",
+                "krv:JHN:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 2206.1727000000246,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:2TH:2:11-15",
+                "krv:ROM:4:16-20",
+                "krv:JHN:3:11-15",
+                "krv:JHN:3:31-35"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 2238.7445000003936,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:2TH:2:11-15",
+                "krv:LUK:3:16-20",
+                "krv:ROM:4:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 2238.7498000007326,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:2TH:2:11-15",
+                "krv:LUK:3:16-20",
+                "krv:ROM:4:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q015",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 758.3499000002121,
+          "paths": {
+            "base": {
+              "ms": 34.14059999977326,
+              "ids": [
+                "krv:2CH:25:6-10",
+                "krv:ECC:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5",
+                "krv:PSA:50:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 791.2796999999046,
+              "ids": [
+                "krv:JER:31:11-15",
+                "krv:1TI:2:1-5",
+                "krv:JER:20:11-15",
+                "krv:EZK:23:16-20",
+                "krv:2CO:7:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 825.4859999997279,
+              "ids": [
+                "krv:2CH:25:6-10",
+                "krv:1TI:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5",
+                "krv:PRO:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 825.4921999996441,
+              "ids": [
+                "krv:2CH:25:6-10",
+                "krv:1TI:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5",
+                "krv:PRO:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q016",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 755.1104000003761,
+          "paths": {
+            "base": {
+              "ms": 31.89959999963321,
+              "ids": [
+                "krv:ECC:8:11-15",
+                "krv:PSA:104:11-15",
+                "krv:MAT:6:11-15",
+                "krv:TIT:1:1-5",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 789.4820999999865,
+              "ids": [
+                "krv:MAT:6:11-15",
+                "krv:HOS:8:11-14",
+                "krv:HEB:10:26-30",
+                "krv:NUM:5:6-10",
+                "krv:ROM:5:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 821.4456999994582,
+              "ids": [
+                "krv:MAT:6:11-15",
+                "krv:ECC:8:11-15",
+                "krv:ROM:5:11-15",
+                "krv:HEB:10:26-30",
+                "krv:ROM:5:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 821.450299999924,
+              "ids": [
+                "krv:MAT:6:11-15",
+                "krv:ECC:8:11-15",
+                "krv:ROM:5:11-15",
+                "krv:HEB:10:26-30",
+                "krv:ROM:5:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q017",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 883.838900000228,
+          "paths": {
+            "base": {
+              "ms": 35.2231999995638,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:1:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:8:16-17",
+                "krv:ECC:2:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "rewrite": {
+              "ms": 925.0893000007636,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:8:16-17",
+                "krv:PRO:31:1-5",
+                "krv:ECC:1:16-18"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "fusion": {
+              "ms": 960.3737999996156,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:1:16-18",
+                "krv:ECC:8:16-17",
+                "krv:PRO:9:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 960.3784999999334,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:1:16-18",
+                "krv:ECC:8:16-17",
+                "krv:PRO:9:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q018",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1220.8669000001464,
+          "paths": {
+            "base": {
+              "ms": 33.647799999926065,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1CH:14:11-15",
+                "krv:1CH:18:6-10",
+                "krv:1SA:21:6-10",
+                "krv:ACT:25:16-20"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1251.5312000004997,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1SA:23:11-15",
+                "krv:1SA:21:6-10",
+                "krv:2SA:8:6-10",
+                "krv:1CH:18:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1285.2327000000514,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1SA:21:6-10",
+                "krv:1CH:18:6-10",
+                "krv:1SA:23:11-15",
+                "krv:1CH:14:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1286.170200000015,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1SA:21:6-10",
+                "krv:1CH:18:6-10",
+                "krv:1SA:23:11-15",
+                "krv:1CH:14:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q019",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1942.7249000000302,
+          "paths": {
+            "base": {
+              "ms": 35.98969999984547,
+              "ids": [
+                "krv:ACT:8:6-10",
+                "krv:LUK:9:51-55",
+                "krv:ACT:15:11-15",
+                "krv:ACT:8:21-25",
+                "krv:2KI:17:26-30"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "rewrite": {
+              "ms": 1977.8241000003618,
+              "ids": [
+                "krv:LUK:9:6-10",
+                "krv:2CH:31:16-20",
+                "krv:LUK:10:36-40",
+                "krv:DAN:10:21-21",
+                "krv:LUK:24:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 0.15384615384615385,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 2013.8755999996647,
+              "ids": [
+                "krv:ACT:8:6-10",
+                "krv:ACT:1:11-15",
+                "krv:LUK:9:6-10",
+                "krv:JHN:10:11-15",
+                "krv:1TI:4:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 2013.8809000000037,
+              "ids": [
+                "krv:ACT:8:6-10",
+                "krv:ACT:1:11-15",
+                "krv:LUK:9:6-10",
+                "krv:JHN:10:11-15",
+                "krv:1TI:4:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q020",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 1273.6292999998113,
+          "paths": {
+            "base": {
+              "ms": 31.358000000182074,
+              "ids": [
+                "krv:MAT:13:16-20",
+                "krv:1CO:15:36-40",
+                "krv:MAT:13:36-40",
+                "krv:MRK:4:11-15",
+                "krv:AMO:9:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.23076923076923078,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1319.7417999999743,
+              "ids": [
+                "krv:MRK:4:26-30",
+                "krv:MRK:4:1-5",
+                "krv:MAT:13:1-5",
+                "krv:MAT:13:36-40",
+                "krv:MAT:13:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 0.46153846153846156,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1351.159099999677,
+              "ids": [
+                "krv:MAT:13:16-20",
+                "krv:MAT:13:36-40",
+                "krv:MRK:4:26-30",
+                "krv:1CO:15:36-40",
+                "krv:MRK:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.23076923076923078,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1351.1647999994238,
+              "ids": [
+                "krv:MAT:13:16-20",
+                "krv:MAT:13:36-40",
+                "krv:MRK:4:26-30",
+                "krv:1CO:15:36-40",
+                "krv:MRK:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.23076923076923078,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q021",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 757.1142999995573,
+          "paths": {
+            "base": {
+              "ms": 29.962499999783176,
+              "ids": [
+                "krv:COL:1:6-10",
+                "krv:ACT:15:11-15",
+                "krv:ROM:14:16-20",
+                "krv:PRO:1:31-33",
+                "krv:2CO:6:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 794.7986999997738,
+              "ids": [
+                "krv:ISA:51:6-10",
+                "krv:PSA:3:6-8",
+                "krv:GAL:2:16-20",
+                "krv:ROM:11:6-10",
+                "krv:ROM:1:16-20"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "fusion": {
+              "ms": 824.827099999311,
+              "ids": [
+                "krv:ISA:51:6-10",
+                "krv:COL:1:6-10",
+                "krv:ROM:14:16-20",
+                "krv:GAL:2:16-20",
+                "krv:LUK:18:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 824.8319999993328,
+              "ids": [
+                "krv:ISA:51:6-10",
+                "krv:COL:1:6-10",
+                "krv:ROM:14:16-20",
+                "krv:GAL:2:16-20",
+                "krv:LUK:18:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q022",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 2336.918699999842,
+          "paths": {
+            "base": {
+              "ms": 31.718000000182656,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:JAS:2:26-26",
+                "krv:ROM:10:16-20",
+                "krv:2TH:3:1-5",
+                "krv:MAT:22:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 2383.2629999997152,
+              "ids": [
+                "krv:1CO:15:16-20",
+                "krv:1CO:15:11-15",
+                "krv:1CO:8:11-13",
+                "krv:GAL:2:16-20",
+                "krv:ROM:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 2415.044299999863,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:1CO:15:16-20",
+                "krv:ROM:10:16-20",
+                "krv:JAS:2:26-26",
+                "krv:GAL:2:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 2415.0494999994407,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:1CO:15:16-20",
+                "krv:ROM:10:16-20",
+                "krv:JAS:2:26-26",
+                "krv:GAL:2:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q023",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 1142.172599999867,
+          "paths": {
+            "base": {
+              "ms": 36.57599999951344,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:EXO:12:1-5",
+                "krv:1CH:26:1-5",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.38235294117647056,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1184.0570000003936,
+              "ids": [
+                "krv:GEN:1:16-20",
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:6-10",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.6764705882352942,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1220.7086999997045,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:16-20",
+                "krv:1CH:26:1-5",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5294117647058824,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1220.715499999642,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:16-20",
+                "krv:1CH:26:1-5",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5294117647058824,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q024",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 700.07699999951,
+          "paths": {
+            "base": {
+              "ms": 35.282400000141934,
+              "ids": [
+                "krv:JHN:15:11-15",
+                "krv:LUK:9:46-50",
+                "krv:MAT:22:36-40",
+                "krv:MIC:7:1-5",
+                "krv:MRK:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 736.9223999994574,
+              "ids": [
+                "krv:MAT:22:36-40",
+                "krv:MAT:10:1-5",
+                "krv:MRK:9:31-35",
+                "krv:REV:2:11-15",
+                "krv:EXO:37:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 772.2739000000729,
+              "ids": [
+                "krv:MAT:22:36-40",
+                "krv:MAT:10:1-5",
+                "krv:LUK:9:46-50",
+                "krv:MRK:9:31-35",
+                "krv:MIC:7:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 772.2794999999678,
+              "ids": [
+                "krv:MAT:22:36-40",
+                "krv:MAT:10:1-5",
+                "krv:LUK:9:46-50",
+                "krv:MRK:9:31-35",
+                "krv:MIC:7:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q025",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 586.6347999999562,
+          "paths": {
+            "base": {
+              "ms": 31.220800000482996,
+              "ids": [
+                "krv:EZK:14:11-15",
+                "krv:NUM:4:26-30",
+                "krv:HOS:4:11-15",
+                "krv:JHN:5:36-40",
+                "krv:JER:25:6-10"
+              ]
+            },
+            "rewrite": {
+              "ms": 629.6382999998968,
+              "ids": [
+                "krv:2KI:19:16-20",
+                "krv:JOB:4:6-10",
+                "krv:2KI:9:26-30",
+                "krv:ACT:27:36-40",
+                "krv:2KI:13:16-20"
+              ]
+            },
+            "fusion": {
+              "ms": 660.939999999755,
+              "ids": [
+                "krv:2KI:19:16-20",
+                "krv:2KI:13:16-20",
+                "krv:EZK:14:11-15",
+                "krv:2KI:9:26-30",
+                "krv:HOS:4:11-15"
+              ]
+            },
+            "guided": {
+              "ms": 660.9478000000308,
+              "ids": [
+                "krv:2KI:19:16-20",
+                "krv:2KI:13:16-20",
+                "krv:EZK:14:11-15",
+                "krv:2KI:9:26-30",
+                "krv:HOS:4:11-15"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q026",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 677.5988999997935,
+          "paths": {
+            "base": {
+              "ms": 32.35159999985626,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:18:1-5",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:21:36-40"
+              ]
+            },
+            "rewrite": {
+              "ms": 716.8460000002597,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:1JN:2:11-15",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:MAT:22:46-46"
+              ]
+            },
+            "fusion": {
+              "ms": 749.2553000001863,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:18:1-5",
+                "krv:ACT:15:21-25"
+              ]
+            },
+            "guided": {
+              "ms": 749.2605999996158,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:18:1-5",
+                "krv:ACT:15:21-25"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q027",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1279.703199999858,
+          "paths": {
+            "base": {
+              "ms": 34.32980000070529,
+              "ids": [
+                "krv:EXO:24:6-10",
+                "krv:2KI:18:6-10",
+                "krv:JOS:13:21-25",
+                "krv:JOS:12:6-10",
+                "krv:NUM:3:46-50"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "rewrite": {
+              "ms": 1322.3815999999715,
+              "ids": [
+                "krv:EXO:3:11-15",
+                "krv:LEV:27:31-34",
+                "krv:EXO:34:26-30",
+                "krv:EXO:24:16-18",
+                "krv:LEV:7:36-38"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1356.7873000001782,
+              "ids": [
+                "krv:2KI:18:6-10",
+                "krv:JOS:12:6-10",
+                "krv:EXO:3:11-15",
+                "krv:EXO:24:16-18",
+                "krv:LEV:27:31-34"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 1358.1341000008251,
+              "ids": [
+                "krv:2KI:18:6-10",
+                "krv:JOS:12:6-10",
+                "krv:EXO:3:11-15",
+                "krv:EXO:24:16-18",
+                "krv:LEV:27:31-34"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q028",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 899.881500000447,
+          "paths": {
+            "base": {
+              "ms": 31.419199999618286,
+              "ids": [
+                "krv:JAS:2:1-5",
+                "krv:ROM:2:11-15",
+                "krv:JHN:7:21-25",
+                "krv:ROM:2:1-5",
+                "krv:DEU:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 934.7466999997778,
+              "ids": [
+                "krv:HOS:4:11-15",
+                "krv:HOS:5:11-15",
+                "krv:LUK:18:1-5",
+                "krv:JHN:5:36-40",
+                "krv:ECC:8:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 966.233199999806,
+              "ids": [
+                "krv:JHN:7:21-25",
+                "krv:DEU:16:16-20",
+                "krv:LUK:18:1-5",
+                "krv:HOS:4:11-15",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 966.2389999994048,
+              "ids": [
+                "krv:JHN:7:21-25",
+                "krv:DEU:16:16-20",
+                "krv:LUK:18:1-5",
+                "krv:HOS:4:11-15",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q029",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PSA",
+            "chapter": 119,
+            "start_verse": 105,
+            "end_verse": 105
+          },
+          "llm_ms": 1755.405900000369,
+          "paths": {
+            "base": {
+              "ms": 35.91269999924407,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1796.2452000001576,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:NUM:22:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1832.2226999998747,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1833.5839999999735,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q030",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 12,
+            "start_verse": 2,
+            "end_verse": 2
+          },
+          "llm_ms": 1138.4509999998045,
+          "paths": {
+            "base": {
+              "ms": 33.599600000343344,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:LEV:16:11-15",
+                "krv:TIT:2:11-15",
+                "krv:EZK:45:1-5",
+                "krv:EPH:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1169.3396999999095,
+              "ids": [
+                "krv:PHP:4:21-23",
+                "krv:EPH:1:1-5",
+                "krv:1PE:1:1-5",
+                "krv:ROM:12:1-5",
+                "krv:ROM:8:26-30"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.25,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1203.0039000001125,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:PHP:4:21-23",
+                "krv:LEV:16:11-15",
+                "krv:EPH:1:1-5",
+                "krv:TIT:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1203.8375000001906,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:PHP:4:21-23",
+                "krv:LEV:16:11-15",
+                "krv:EPH:1:1-5",
+                "krv:TIT:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        }
+      ],
+      "summary": {
+        "base": {
+          "hit": 0.7857,
+          "reciprocal_rank": 0.6107,
+          "recall": 0.7679,
+          "verse_recall": 0.6416,
+          "full_coverage": 0.4643,
+          "hit50": 0.8929,
+          "ms": [
+            34.05,
+            33.62,
+            41.23
+          ],
+          "-1": [],
+          "1": []
+        },
+        "rewrite": {
+          "hit": 0.6429,
+          "reciprocal_rank": 0.5565,
+          "recall": 0.6429,
+          "verse_recall": 0.5366,
+          "full_coverage": 0.3929,
+          "hit50": 0.8929,
+          "ms": [
+            1314.81,
+            1217.79,
+            2152.45
+          ],
+          "-1": [
+            "q001",
+            "q005",
+            "q013",
+            "q015",
+            "q028"
+          ],
+          "1": [
+            "q019"
+          ]
+        },
+        "fusion": {
+          "hit": 0.7857,
+          "reciprocal_rank": 0.6935,
+          "recall": 0.7679,
+          "verse_recall": 0.6932,
+          "full_coverage": 0.5357,
+          "hit50": 0.9286,
+          "ms": [
+            1348.92,
+            1252.97,
+            2185.87
+          ],
+          "-1": [],
+          "1": []
+        },
+        "guided": {
+          "hit": 0.7857,
+          "reciprocal_rank": 0.744,
+          "recall": 0.7679,
+          "verse_recall": 0.6932,
+          "full_coverage": 0.5357,
+          "hit50": 0.9286,
+          "ms": [
+            1349.28,
+            1253.44,
+            2185.87
+          ],
+          "-1": [],
+          "1": []
+        },
+        "refs": [
+          16,
+          6,
+          6,
+          4
+        ],
+        "negative_refs": 0,
+        "invalid": 0
+      }
+    },
+    {
+      "probe": {
+        "id": "probe",
+        "valid": true,
+        "proposed": false,
+        "span": null,
+        "llm_ms": 670.6709000000046,
+        "paths": {
+          "base": {
+            "ms": 28.45470000011119,
+            "ids": [
+              "krv:MRK:4:11-15",
+              "krv:ACT:8:6-10",
+              "krv:ROM:2:16-20",
+              "krv:JHN:10:11-15",
+              "krv:1KI:3:6-10"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          },
+          "rewrite": {
+            "ms": 702.1688999993785,
+            "ids": [
+              "krv:ACT:8:6-10",
+              "krv:JOS:15:46-50",
+              "krv:ACT:15:1-5",
+              "krv:PSA:49:1-5",
+              "krv:ROM:2:16-20"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          },
+          "fusion": {
+            "ms": 730.6791000000885,
+            "ids": [
+              "krv:ACT:8:6-10",
+              "krv:ROM:2:16-20",
+              "krv:ACT:15:1-5",
+              "krv:JHN:10:11-15",
+              "krv:1TI:6:11-15"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          },
+          "guided": {
+            "ms": 730.68449999937,
+            "ids": [
+              "krv:ACT:8:6-10",
+              "krv:ROM:2:16-20",
+              "krv:ACT:15:1-5",
+              "krv:JHN:10:11-15",
+              "krv:1TI:6:11-15"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          }
+        },
+        "reference": {
+          "hit": 0,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "verse_recall": 0.0,
+          "full_coverage": 0
+        }
+      },
+      "rows": [
+        {
+          "id": "q001",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GEN",
+            "chapter": 1,
+            "start_verse": 1,
+            "end_verse": 31
+          },
+          "llm_ms": 1162.6362999995763,
+          "paths": {
+            "base": {
+              "ms": 29.062200000225857,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:REV:10:6-10",
+                "krv:JER:10:11-15",
+                "krv:PSA:134:1-3"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1193.5487000000649,
+              "ids": [
+                "krv:PSA:8:6-9",
+                "krv:DEU:10:11-15",
+                "krv:ACT:10:36-40",
+                "krv:HAG:1:6-10",
+                "krv:MIC:1:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "fusion": {
+              "ms": 1222.677400000066,
+              "ids": [
+                "krv:JER:10:11-15",
+                "krv:GEN:2:1-5",
+                "krv:PSA:8:6-9",
+                "krv:GEN:1:1-5",
+                "krv:DEU:10:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.25,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1223.5744999998133,
+              "ids": [
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:6-10",
+                "krv:GEN:1:11-15",
+                "krv:GEN:1:16-20",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q002",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 585.9607000002143,
+          "paths": {
+            "base": {
+              "ms": 28.638699999646633,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:1TI:2:11-15",
+                "krv:JAS:2:16-20",
+                "krv:1TI:4:11-15",
+                "krv:GAL:3:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 616.3080000005721,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:EPH:5:6-10",
+                "krv:JAS:2:16-20",
+                "krv:EPH:5:16-20",
+                "krv:GAL:3:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 644.9941000000763,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:JAS:2:16-20",
+                "krv:1TI:2:11-15",
+                "krv:GAL:3:6-10",
+                "krv:ACT:16:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 644.9991999998019,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:JAS:2:16-20",
+                "krv:1TI:2:11-15",
+                "krv:GAL:3:6-10",
+                "krv:ACT:16:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q003",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1CO",
+            "chapter": 13,
+            "start_verse": 4,
+            "end_verse": 4
+          },
+          "llm_ms": 1047.5636000001032,
+          "paths": {
+            "base": {
+              "ms": 29.90609999960725,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:1JN:4:6-10",
+                "krv:ROM:13:6-10",
+                "krv:1CO:4:21-21",
+                "krv:JAS:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1079.1579000006095,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:SNG:8:6-10",
+                "krv:ROM:13:6-10",
+                "krv:HAG:2:16-20",
+                "krv:LAM:5:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1109.124999999949,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:ROM:13:6-10",
+                "krv:SNG:8:6-10",
+                "krv:1JN:4:6-10",
+                "krv:JAS:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1109.980700000051,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:ROM:13:6-10",
+                "krv:SNG:8:6-10",
+                "krv:1JN:4:6-10",
+                "krv:JAS:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.25,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q004",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 2008.1155999996554,
+          "paths": {
+            "base": {
+              "ms": 30.338300000039453,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:PRO:10:21-25",
+                "krv:PRO:11:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:10:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 2048.1755999999223,
+              "ids": [
+                "krv:HEB:10:36-39",
+                "krv:HEB:11:6-10",
+                "krv:GAL:3:6-10",
+                "krv:ROM:1:16-20",
+                "krv:ROM:10:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 2078.571400000328,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:HEB:10:36-39",
+                "krv:GAL:3:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:11:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 2078.577299999779,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:HEB:10:36-39",
+                "krv:GAL:3:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:11:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q005",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PSA",
+            "chapter": 23,
+            "start_verse": 1,
+            "end_verse": 1
+          },
+          "llm_ms": 1709.6208000002662,
+          "paths": {
+            "base": {
+              "ms": 30.047799999920244,
+              "ids": [
+                "krv:EZK:34:6-10",
+                "krv:PSA:119:46-50",
+                "krv:EXO:33:16-20",
+                "krv:2SA:22:31-35",
+                "krv:PSA:23:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1749.2212000006475,
+              "ids": [
+                "krv:DEU:9:6-10",
+                "krv:JHN:6:56-60",
+                "krv:EZK:34:6-10",
+                "krv:ECC:12:11-14",
+                "krv:PSA:26:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1779.340800000682,
+              "ids": [
+                "krv:EZK:34:6-10",
+                "krv:DEU:9:6-10",
+                "krv:PSA:23:1-5",
+                "krv:EXO:33:16-20",
+                "krv:ECC:12:11-14"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1780.6958999999551,
+              "ids": [
+                "krv:PSA:23:1-5",
+                "krv:EZK:34:6-10",
+                "krv:DEU:9:6-10",
+                "krv:EXO:33:16-20",
+                "krv:ECC:12:11-14"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.16666666666666666,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q006",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 808.5547000000588,
+          "paths": {
+            "base": {
+              "ms": 32.988599999953294,
+              "ids": [
+                "krv:GEN:32:1-5",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25",
+                "krv:GEN:25:31-34",
+                "krv:GEN:32:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 0.2857142857142857,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 843.4240000005957,
+              "ids": [
+                "krv:GEN:32:11-15",
+                "krv:GEN:32:6-10",
+                "krv:GEN:32:16-20",
+                "krv:GEN:42:1-5",
+                "krv:GEN:32:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 876.4670999998998,
+              "ids": [
+                "krv:GEN:32:1-5",
+                "krv:GEN:32:11-15",
+                "krv:GEN:32:6-10",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 876.4724000002388,
+              "ids": [
+                "krv:GEN:32:1-5",
+                "krv:GEN:32:11-15",
+                "krv:GEN:32:6-10",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q007",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1234.4896000004155,
+          "paths": {
+            "base": {
+              "ms": 30.580399999962538,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:ACT:25:16-20",
+                "krv:LUK:8:21-25",
+                "krv:GEN:24:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.75,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1267.5269000001208,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:LUK:8:21-25",
+                "krv:JHN:4:11-15",
+                "krv:LUK:22:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.75,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1298.1646000007458,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:LUK:8:21-25",
+                "krv:GEN:24:16-20",
+                "krv:JHN:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1299.0104000000429,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:LUK:8:21-25",
+                "krv:GEN:24:16-20",
+                "krv:JHN:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q008",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1878.592000000026,
+          "paths": {
+            "base": {
+              "ms": 30.537099999492057,
+              "ids": [
+                "krv:RUT:2:1-5",
+                "krv:LUK:8:11-15",
+                "krv:EST:2:11-15",
+                "krv:LUK:20:16-20",
+                "krv:REV:21:21-25"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1925.3176000001986,
+              "ids": [
+                "krv:MAT:15:11-15",
+                "krv:MAT:15:16-20",
+                "krv:MRK:7:16-20",
+                "krv:LUK:12:41-45",
+                "krv:LUK:15:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1955.9290999995937,
+              "ids": [
+                "krv:LUK:8:11-15",
+                "krv:MRK:7:16-20",
+                "krv:RUT:2:1-5",
+                "krv:MAT:15:11-15",
+                "krv:LUK:12:41-45"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1955.935099999806,
+              "ids": [
+                "krv:LUK:8:11-15",
+                "krv:MRK:7:16-20",
+                "krv:RUT:2:1-5",
+                "krv:MAT:15:11-15",
+                "krv:LUK:12:41-45"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q009",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 1328.909400000157,
+          "paths": {
+            "base": {
+              "ms": 33.573900000192225,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:5:6-10",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:16-20",
+                "krv:EPH:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1377.2740000003978,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:4:1-5",
+                "krv:2CO:6:6-10",
+                "krv:JHN:15:6-10",
+                "krv:2CO:13:11-13"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1410.9145000002172,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:4:1-5",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:6-10",
+                "krv:LUK:2:26-30"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1410.9203000007255,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:4:1-5",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:6-10",
+                "krv:LUK:2:26-30"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q010",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 8,
+            "start_verse": 28,
+            "end_verse": 28
+          },
+          "llm_ms": 1139.1671000001224,
+          "paths": {
+            "base": {
+              "ms": 38.16149999966001,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ROM:13:1-5",
+                "krv:ECC:3:11-15",
+                "krv:ROM:2:6-10",
+                "krv:1CO:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1169.9134999998932,
+              "ids": [
+                "krv:ECC:3:11-15",
+                "krv:ROM:8:26-30",
+                "krv:JER:26:11-15",
+                "krv:ROM:6:1-5",
+                "krv:ISA:9:21-21"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1208.1342999999833,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ECC:3:11-15",
+                "krv:JER:26:11-15",
+                "krv:ROM:13:1-5",
+                "krv:ROM:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1208.9765000000625,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ECC:3:11-15",
+                "krv:JER:26:11-15",
+                "krv:ROM:13:1-5",
+                "krv:ROM:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q011",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 429.6687000005477,
+          "paths": {
+            "base": {
+              "ms": 31.968100000085542,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:JHN:6:71-71",
+                "krv:ISA:62:6-10",
+                "krv:1KI:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 460.0804000001517,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ISA:62:6-10",
+                "krv:ROM:12:11-15",
+                "krv:MAT:6:6-10",
+                "krv:1KI:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 492.1079000005193,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:ISA:62:6-10",
+                "krv:1KI:2:6-10",
+                "krv:ISA:9:21-21"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 492.1131000000969,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:ISA:62:6-10",
+                "krv:1KI:2:6-10",
+                "krv:ISA:9:21-21"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q012",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1813.9677000008305,
+          "paths": {
+            "base": {
+              "ms": 42.32939999928931,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:1CO:4:1-5",
+                "krv:2CO:13:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1858.5220000004483,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:ISA:29:11-15",
+                "krv:PHP:4:1-5",
+                "krv:EZK:36:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1900.9104999995543,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:ISA:29:11-15",
+                "krv:EPH:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1901.7186999999467,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:ISA:29:11-15",
+                "krv:EPH:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q013",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1580.4411999997683,
+          "paths": {
+            "base": {
+              "ms": 33.48499999992782,
+              "ids": [
+                "krv:EXO:20:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EXO:12:21-25",
+                "krv:LEV:4:16-20",
+                "krv:EXO:20:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1612.0186999996804,
+              "ids": [
+                "krv:JHN:5:21-25",
+                "krv:EPH:6:1-5",
+                "krv:MAT:15:1-5",
+                "krv:JHN:17:21-25",
+                "krv:JHN:14:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1645.590899999661,
+              "ids": [
+                "krv:EXO:20:11-15",
+                "krv:EXO:20:21-25",
+                "krv:JHN:5:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EPH:6:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1645.597099999577,
+              "ids": [
+                "krv:EXO:20:11-15",
+                "krv:EXO:20:21-25",
+                "krv:JHN:5:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EPH:6:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q014",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 2161.1934000002293,
+          "paths": {
+            "base": {
+              "ms": 43.27579999971931,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:LUK:3:16-20",
+                "krv:LEV:4:16-20",
+                "krv:JHN:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 2210.5034000005617,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:2TH:2:11-15",
+                "krv:ROM:4:16-20",
+                "krv:JHN:3:11-15",
+                "krv:JHN:3:31-35"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 2253.853999999592,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:2TH:2:11-15",
+                "krv:LUK:3:16-20",
+                "krv:ROM:4:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 2253.8598000001,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:2TH:2:11-15",
+                "krv:LUK:3:16-20",
+                "krv:ROM:4:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q015",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 768.1244000004881,
+          "paths": {
+            "base": {
+              "ms": 36.92809999938618,
+              "ids": [
+                "krv:2CH:25:6-10",
+                "krv:ECC:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5",
+                "krv:PSA:50:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 799.6416000005411,
+              "ids": [
+                "krv:JER:31:11-15",
+                "krv:1TI:2:1-5",
+                "krv:JER:20:11-15",
+                "krv:EZK:23:16-20",
+                "krv:2CO:7:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 836.6374999995969,
+              "ids": [
+                "krv:2CH:25:6-10",
+                "krv:1TI:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5",
+                "krv:PRO:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 836.6425999993226,
+              "ids": [
+                "krv:2CH:25:6-10",
+                "krv:1TI:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5",
+                "krv:PRO:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q016",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 762.7247999998872,
+          "paths": {
+            "base": {
+              "ms": 33.56179999991582,
+              "ids": [
+                "krv:ECC:8:11-15",
+                "krv:PSA:104:11-15",
+                "krv:MAT:6:11-15",
+                "krv:TIT:1:1-5",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 797.8951000004599,
+              "ids": [
+                "krv:MAT:6:11-15",
+                "krv:HOS:8:11-14",
+                "krv:HEB:10:26-30",
+                "krv:NUM:5:6-10",
+                "krv:ROM:5:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 831.5207000005103,
+              "ids": [
+                "krv:MAT:6:11-15",
+                "krv:ECC:8:11-15",
+                "krv:ROM:5:11-15",
+                "krv:HEB:10:26-30",
+                "krv:ROM:5:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 831.5259000000879,
+              "ids": [
+                "krv:MAT:6:11-15",
+                "krv:ECC:8:11-15",
+                "krv:ROM:5:11-15",
+                "krv:HEB:10:26-30",
+                "krv:ROM:5:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q017",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 882.4497999994492,
+          "paths": {
+            "base": {
+              "ms": 38.67460000037681,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:1:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:8:16-17",
+                "krv:ECC:2:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "rewrite": {
+              "ms": 925.6495999998151,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:8:16-17",
+                "krv:PRO:31:1-5",
+                "krv:ECC:1:16-18"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "fusion": {
+              "ms": 964.3770000002405,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:1:16-18",
+                "krv:ECC:8:16-17",
+                "krv:PRO:9:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 964.3819000002622,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:1:16-18",
+                "krv:ECC:8:16-17",
+                "krv:PRO:9:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q018",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1207.3792999999569,
+          "paths": {
+            "base": {
+              "ms": 36.66259999954491,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1CH:14:11-15",
+                "krv:1CH:18:6-10",
+                "krv:1SA:21:6-10",
+                "krv:ACT:25:16-20"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1236.7809000006673,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1SA:23:11-15",
+                "krv:1SA:21:6-10",
+                "krv:2SA:8:6-10",
+                "krv:1CH:18:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1273.494799999753,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1SA:21:6-10",
+                "krv:1CH:18:6-10",
+                "krv:1SA:23:11-15",
+                "krv:1CH:14:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1274.3570000002364,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1SA:21:6-10",
+                "krv:1CH:18:6-10",
+                "krv:1SA:23:11-15",
+                "krv:1CH:14:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q019",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1918.7545999993745,
+          "paths": {
+            "base": {
+              "ms": 32.08050000012008,
+              "ids": [
+                "krv:ACT:8:6-10",
+                "krv:LUK:9:51-55",
+                "krv:ACT:15:11-15",
+                "krv:ACT:8:21-25",
+                "krv:2KI:17:26-30"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "rewrite": {
+              "ms": 1964.9142999996911,
+              "ids": [
+                "krv:LUK:9:6-10",
+                "krv:2CH:31:16-20",
+                "krv:LUK:10:36-40",
+                "krv:DAN:10:21-21",
+                "krv:LUK:24:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 0.15384615384615385,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1997.0585999999457,
+              "ids": [
+                "krv:ACT:8:6-10",
+                "krv:ACT:1:11-15",
+                "krv:LUK:9:6-10",
+                "krv:JHN:10:11-15",
+                "krv:1TI:4:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1997.0640999999887,
+              "ids": [
+                "krv:ACT:8:6-10",
+                "krv:ACT:1:11-15",
+                "krv:LUK:9:6-10",
+                "krv:JHN:10:11-15",
+                "krv:1TI:4:6-10"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q020",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 1274.4905999998082,
+          "paths": {
+            "base": {
+              "ms": 35.3359000000637,
+              "ids": [
+                "krv:MAT:13:16-20",
+                "krv:1CO:15:36-40",
+                "krv:MAT:13:36-40",
+                "krv:MRK:4:11-15",
+                "krv:AMO:9:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.23076923076923078,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1321.5481999995973,
+              "ids": [
+                "krv:MRK:4:26-30",
+                "krv:MRK:4:1-5",
+                "krv:MAT:13:1-5",
+                "krv:MAT:13:36-40",
+                "krv:MAT:13:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 0.46153846153846156,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1356.955499999458,
+              "ids": [
+                "krv:MAT:13:16-20",
+                "krv:MAT:13:36-40",
+                "krv:MRK:4:26-30",
+                "krv:1CO:15:36-40",
+                "krv:MRK:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.23076923076923078,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1356.9618000001356,
+              "ids": [
+                "krv:MAT:13:16-20",
+                "krv:MAT:13:36-40",
+                "krv:MRK:4:26-30",
+                "krv:1CO:15:36-40",
+                "krv:MRK:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.23076923076923078,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q021",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 771.7729999994845,
+          "paths": {
+            "base": {
+              "ms": 32.60870000030991,
+              "ids": [
+                "krv:COL:1:6-10",
+                "krv:ACT:15:11-15",
+                "krv:ROM:14:16-20",
+                "krv:PRO:1:31-33",
+                "krv:2CO:6:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 810.6441999998424,
+              "ids": [
+                "krv:ISA:51:6-10",
+                "krv:PSA:3:6-8",
+                "krv:GAL:2:16-20",
+                "krv:ROM:11:6-10",
+                "krv:ROM:1:16-20"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "fusion": {
+              "ms": 843.3278000002247,
+              "ids": [
+                "krv:ISA:51:6-10",
+                "krv:COL:1:6-10",
+                "krv:ROM:14:16-20",
+                "krv:GAL:2:16-20",
+                "krv:LUK:18:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 843.3393000004799,
+              "ids": [
+                "krv:ISA:51:6-10",
+                "krv:COL:1:6-10",
+                "krv:ROM:14:16-20",
+                "krv:GAL:2:16-20",
+                "krv:LUK:18:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q022",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 2322.3151000001963,
+          "paths": {
+            "base": {
+              "ms": 35.316100000272854,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:JAS:2:26-26",
+                "krv:ROM:10:16-20",
+                "krv:2TH:3:1-5",
+                "krv:MAT:22:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 2369.373800000176,
+              "ids": [
+                "krv:1CO:15:16-20",
+                "krv:1CO:15:11-15",
+                "krv:1CO:8:11-13",
+                "krv:GAL:2:16-20",
+                "krv:ROM:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 2404.7553000000335,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:1CO:15:16-20",
+                "krv:ROM:10:16-20",
+                "krv:JAS:2:26-26",
+                "krv:GAL:2:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 2404.760900000838,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:1CO:15:16-20",
+                "krv:ROM:10:16-20",
+                "krv:JAS:2:26-26",
+                "krv:GAL:2:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q023",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 1132.7793000000383,
+          "paths": {
+            "base": {
+              "ms": 39.268300000003364,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:EXO:12:1-5",
+                "krv:1CH:26:1-5",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.38235294117647056,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1184.3890000000101,
+              "ids": [
+                "krv:GEN:1:16-20",
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:6-10",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.6764705882352942,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1223.714700000528,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:16-20",
+                "krv:1CH:26:1-5",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5294117647058824,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1223.7196000005497,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:16-20",
+                "krv:1CH:26:1-5",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5294117647058824,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q024",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 695.8064000000377,
+          "paths": {
+            "base": {
+              "ms": 31.546700000035344,
+              "ids": [
+                "krv:JHN:15:11-15",
+                "krv:LUK:9:46-50",
+                "krv:MAT:22:36-40",
+                "krv:MIC:7:1-5",
+                "krv:MRK:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 734.8156999996718,
+              "ids": [
+                "krv:MAT:22:36-40",
+                "krv:MAT:10:1-5",
+                "krv:MRK:9:31-35",
+                "krv:REV:2:11-15",
+                "krv:EXO:37:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 766.4260999999897,
+              "ids": [
+                "krv:MAT:22:36-40",
+                "krv:MAT:10:1-5",
+                "krv:LUK:9:46-50",
+                "krv:MRK:9:31-35",
+                "krv:MIC:7:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 766.4318999995885,
+              "ids": [
+                "krv:MAT:22:36-40",
+                "krv:MAT:10:1-5",
+                "krv:LUK:9:46-50",
+                "krv:MRK:9:31-35",
+                "krv:MIC:7:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q025",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 582.3677999997017,
+          "paths": {
+            "base": {
+              "ms": 36.34620000048017,
+              "ids": [
+                "krv:EZK:14:11-15",
+                "krv:NUM:4:26-30",
+                "krv:HOS:4:11-15",
+                "krv:JHN:5:36-40",
+                "krv:JER:25:6-10"
+              ]
+            },
+            "rewrite": {
+              "ms": 623.2198999996399,
+              "ids": [
+                "krv:2KI:19:16-20",
+                "krv:JOB:4:6-10",
+                "krv:2KI:9:26-30",
+                "krv:ACT:27:36-40",
+                "krv:2KI:13:16-20"
+              ]
+            },
+            "fusion": {
+              "ms": 659.6287000002121,
+              "ids": [
+                "krv:2KI:19:16-20",
+                "krv:2KI:13:16-20",
+                "krv:EZK:14:11-15",
+                "krv:2KI:9:26-30",
+                "krv:HOS:4:11-15"
+              ]
+            },
+            "guided": {
+              "ms": 659.6346000005724,
+              "ids": [
+                "krv:2KI:19:16-20",
+                "krv:2KI:13:16-20",
+                "krv:EZK:14:11-15",
+                "krv:2KI:9:26-30",
+                "krv:HOS:4:11-15"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q026",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 681.4272999999957,
+          "paths": {
+            "base": {
+              "ms": 32.813899999382556,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:18:1-5",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:21:36-40"
+              ]
+            },
+            "rewrite": {
+              "ms": 717.3284000000422,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:1JN:2:11-15",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:MAT:22:46-46"
+              ]
+            },
+            "fusion": {
+              "ms": 750.1975999994102,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:18:1-5",
+                "krv:ACT:15:21-25"
+              ]
+            },
+            "guided": {
+              "ms": 750.2030999994531,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:18:1-5",
+                "krv:ACT:15:21-25"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q027",
+          "valid": true,
+          "proposed": true,
+          "span": null,
+          "llm_ms": 1269.8029999992286,
+          "paths": {
+            "base": {
+              "ms": 31.384500000058324,
+              "ids": [
+                "krv:EXO:24:6-10",
+                "krv:2KI:18:6-10",
+                "krv:JOS:13:21-25",
+                "krv:JOS:12:6-10",
+                "krv:NUM:3:46-50"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "rewrite": {
+              "ms": 1313.6965999992753,
+              "ids": [
+                "krv:EXO:3:11-15",
+                "krv:LEV:27:31-34",
+                "krv:EXO:34:26-30",
+                "krv:EXO:24:16-18",
+                "krv:LEV:7:36-38"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1345.1540999994904,
+              "ids": [
+                "krv:2KI:18:6-10",
+                "krv:JOS:12:6-10",
+                "krv:EXO:3:11-15",
+                "krv:EXO:24:16-18",
+                "krv:LEV:27:31-34"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 1346.4580999998361,
+              "ids": [
+                "krv:2KI:18:6-10",
+                "krv:JOS:12:6-10",
+                "krv:EXO:3:11-15",
+                "krv:EXO:24:16-18",
+                "krv:LEV:27:31-34"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q028",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 900.2590999998574,
+          "paths": {
+            "base": {
+              "ms": 32.90190000006987,
+              "ids": [
+                "krv:JAS:2:1-5",
+                "krv:ROM:2:11-15",
+                "krv:JHN:7:21-25",
+                "krv:ROM:2:1-5",
+                "krv:DEU:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 935.7875000005151,
+              "ids": [
+                "krv:HOS:4:11-15",
+                "krv:HOS:5:11-15",
+                "krv:LUK:18:1-5",
+                "krv:JHN:5:36-40",
+                "krv:ECC:8:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 968.7563000006776,
+              "ids": [
+                "krv:JHN:7:21-25",
+                "krv:DEU:16:16-20",
+                "krv:LUK:18:1-5",
+                "krv:HOS:4:11-15",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 968.7615000002552,
+              "ids": [
+                "krv:JHN:7:21-25",
+                "krv:DEU:16:16-20",
+                "krv:LUK:18:1-5",
+                "krv:HOS:4:11-15",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q029",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PSA",
+            "chapter": 119,
+            "start_verse": 105,
+            "end_verse": 105
+          },
+          "llm_ms": 1771.9736999997622,
+          "paths": {
+            "base": {
+              "ms": 38.56919999998354,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1811.3118999999642,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:NUM:22:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1849.9418999999762,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1850.876999999855,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q030",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 12,
+            "start_verse": 2,
+            "end_verse": 2
+          },
+          "llm_ms": 1147.4513000002844,
+          "paths": {
+            "base": {
+              "ms": 35.097099999802595,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:LEV:16:11-15",
+                "krv:TIT:2:11-15",
+                "krv:EZK:45:1-5",
+                "krv:EPH:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "rewrite": {
+              "ms": 1180.1792000005662,
+              "ids": [
+                "krv:PHP:4:21-23",
+                "krv:EPH:1:1-5",
+                "krv:1PE:1:1-5",
+                "krv:ROM:12:1-5",
+                "krv:ROM:8:26-30"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.25,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "fusion": {
+              "ms": 1215.3431999995519,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:PHP:4:21-23",
+                "krv:LEV:16:11-15",
+                "krv:EPH:1:1-5",
+                "krv:TIT:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1216.1945999996533,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:PHP:4:21-23",
+                "krv:LEV:16:11-15",
+                "krv:EPH:1:1-5",
+                "krv:TIT:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        }
+      ],
+      "summary": {
+        "base": {
+          "hit": 0.7857,
+          "reciprocal_rank": 0.6107,
+          "recall": 0.7679,
+          "verse_recall": 0.6416,
+          "full_coverage": 0.4643,
+          "hit50": 0.8929,
+          "ms": [
+            34.1,
+            33.24,
+            41.26
+          ],
+          "-1": [],
+          "1": []
+        },
+        "rewrite": {
+          "hit": 0.6429,
+          "reciprocal_rank": 0.5565,
+          "recall": 0.6429,
+          "verse_recall": 0.5366,
+          "full_coverage": 0.3929,
+          "hit50": 0.8929,
+          "ms": [
+            1314.2,
+            1215.16,
+            2153.69
+          ],
+          "-1": [
+            "q001",
+            "q005",
+            "q013",
+            "q015",
+            "q028"
+          ],
+          "1": [
+            "q019"
+          ]
+        },
+        "fusion": {
+          "hit": 0.7857,
+          "reciprocal_rank": 0.6935,
+          "recall": 0.7679,
+          "verse_recall": 0.6932,
+          "full_coverage": 0.5357,
+          "hit50": 0.9286,
+          "ms": [
+            1348.37,
+            1248.6,
+            2192.51
+          ],
+          "-1": [],
+          "1": []
+        },
+        "guided": {
+          "hit": 0.7857,
+          "reciprocal_rank": 0.744,
+          "recall": 0.7679,
+          "verse_recall": 0.6932,
+          "full_coverage": 0.5357,
+          "hit50": 0.9286,
+          "ms": [
+            1348.71,
+            1249.04,
+            2192.51
+          ],
+          "-1": [],
+          "1": []
+        },
+        "refs": [
+          16,
+          6,
+          6,
+          4
+        ],
+        "negative_refs": 0,
+        "invalid": 0
+      }
+    }
+  ],
+  "rank_changes": {
+    "base": [],
+    "rewrite": [],
+    "fusion": [],
+    "guided": []
+  }
+}

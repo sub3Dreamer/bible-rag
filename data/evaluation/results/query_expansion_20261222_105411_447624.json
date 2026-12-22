@@ -1,0 +1,3384 @@
+{
+  "model": "qwen3.5:9b",
+  "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 256,
+    "seed": 42
+  },
+  "think": false,
+  "ollama": "0.40.25",
+  "python": "3.12.15",
+  "dataset": "5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8",
+  "reference_only": true,
+  "prompt_sha256": "0b66e21997fe8dc6d7b54cc22e5d130efdf24db84d9ed9a1e712b24b699b849e",
+  "books": [
+    "1CH",
+    "1CO",
+    "1JN",
+    "1KI",
+    "1PE",
+    "1SA",
+    "1TH",
+    "1TI",
+    "2CH",
+    "2CO",
+    "2JN",
+    "2KI",
+    "2PE",
+    "2SA",
+    "2TH",
+    "2TI",
+    "3JN",
+    "ACT",
+    "AMO",
+    "COL",
+    "DAN",
+    "DEU",
+    "ECC",
+    "EPH",
+    "EST",
+    "EXO",
+    "EZK",
+    "EZR",
+    "GAL",
+    "GEN",
+    "HAB",
+    "HAG",
+    "HEB",
+    "HOS",
+    "ISA",
+    "JAS",
+    "JDG",
+    "JER",
+    "JHN",
+    "JOB",
+    "JOL",
+    "JON",
+    "JOS",
+    "JUD",
+    "LAM",
+    "LEV",
+    "LUK",
+    "MAL",
+    "MAT",
+    "MIC",
+    "MRK",
+    "NAM",
+    "NEH",
+    "NUM",
+    "OBA",
+    "PHM",
+    "PHP",
+    "PRO",
+    "PSA",
+    "REV",
+    "ROM",
+    "RUT",
+    "SNG",
+    "TIT",
+    "ZEC",
+    "ZEP"
+  ],
+  "structured": true,
+  "candidate_k": 50,
+  "rrf_k": 10,
+  "top_k": 5,
+  "runs": [
+    {
+      "probe": {
+        "id": "probe",
+        "valid": true,
+        "proposed": true,
+        "span": {
+          "book_id": "LUK",
+          "chapter": 10,
+          "start_verse": 30,
+          "end_verse": 37
+        },
+        "llm_ms": 919.8646999993798,
+        "paths": {
+          "base": {
+            "ms": 30.29340000011871,
+            "ids": [
+              "krv:MRK:4:11-15",
+              "krv:ACT:8:6-10",
+              "krv:ROM:2:16-20",
+              "krv:JHN:10:11-15",
+              "krv:1KI:3:6-10"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          },
+          "guided": {
+            "ms": 950.9368999997605,
+            "ids": [
+              "krv:LUK:10:26-30",
+              "krv:LUK:10:31-35",
+              "krv:LUK:10:36-40",
+              "krv:MRK:4:11-15",
+              "krv:ACT:8:6-10"
+            ],
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.9230769230769231,
+            "full_coverage": 0,
+            "hit50": 1
+          }
+        },
+        "reference": {
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.6153846153846154,
+          "full_coverage": 0
+        }
+      },
+      "rows": [
+        {
+          "id": "q001",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GEN",
+            "chapter": 1,
+            "start_verse": 1,
+            "end_verse": 31
+          },
+          "llm_ms": 847.4524999992354,
+          "paths": {
+            "base": {
+              "ms": 28.21730000050593,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:REV:10:6-10",
+                "krv:JER:10:11-15",
+                "krv:PSA:134:1-3"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 876.7519000002721,
+              "ids": [
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:6-10",
+                "krv:GEN:1:11-15",
+                "krv:GEN:1:16-20",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q002",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "JAS",
+            "chapter": 2,
+            "start_verse": 14,
+            "end_verse": 26
+          },
+          "llm_ms": 904.6102000002065,
+          "paths": {
+            "base": {
+              "ms": 28.36139999999432,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:1TI:2:11-15",
+                "krv:JAS:2:16-20",
+                "krv:1TI:4:11-15",
+                "krv:GAL:3:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 933.7504999994053,
+              "ids": [
+                "krv:JAS:2:11-15",
+                "krv:JAS:2:16-20",
+                "krv:JAS:2:21-25",
+                "krv:JAS:2:26-26",
+                "krv:1TI:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q003",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1CO",
+            "chapter": 13,
+            "start_verse": 4,
+            "end_verse": 8
+          },
+          "llm_ms": 868.4671999999409,
+          "paths": {
+            "base": {
+              "ms": 32.985800000460586,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:1JN:4:6-10",
+                "krv:ROM:13:6-10",
+                "krv:1CO:4:21-21",
+                "krv:JAS:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 902.3525000002337,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:1CO:13:6-10",
+                "krv:1JN:4:6-10",
+                "krv:ROM:13:6-10",
+                "krv:1CO:4:21-21"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q004",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 1,
+            "start_verse": 17,
+            "end_verse": 17
+          },
+          "llm_ms": 894.7466999998142,
+          "paths": {
+            "base": {
+              "ms": 29.909800000496034,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:PRO:10:21-25",
+                "krv:PRO:11:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:10:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 925.5380000004152,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:PRO:10:21-25",
+                "krv:PRO:11:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:10:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q005",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PSA",
+            "chapter": 23,
+            "start_verse": 1,
+            "end_verse": 6
+          },
+          "llm_ms": 897.0521999999619,
+          "paths": {
+            "base": {
+              "ms": 29.427599999507947,
+              "ids": [
+                "krv:EZK:34:6-10",
+                "krv:PSA:119:46-50",
+                "krv:EXO:33:16-20",
+                "krv:2SA:22:31-35",
+                "krv:PSA:23:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 927.2864999993544,
+              "ids": [
+                "krv:PSA:23:1-5",
+                "krv:PSA:23:6-6",
+                "krv:EZK:34:6-10",
+                "krv:PSA:119:46-50",
+                "krv:EXO:33:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q006",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GEN",
+            "chapter": 32,
+            "start_verse": 7,
+            "end_verse": 14
+          },
+          "llm_ms": 914.3179000002419,
+          "paths": {
+            "base": {
+              "ms": 34.57350000007864,
+              "ids": [
+                "krv:GEN:32:1-5",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25",
+                "krv:GEN:25:31-34",
+                "krv:GEN:32:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 0.2857142857142857,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 949.9998000001142,
+              "ids": [
+                "krv:GEN:32:6-10",
+                "krv:GEN:32:11-15",
+                "krv:GEN:32:1-5",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.8571428571428571,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q007",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "MAT",
+            "chapter": 14,
+            "start_verse": 25,
+            "end_verse": 36
+          },
+          "llm_ms": 934.8242999994909,
+          "paths": {
+            "base": {
+              "ms": 36.30250000060187,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:ACT:25:16-20",
+                "krv:LUK:8:21-25",
+                "krv:GEN:24:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.75,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 971.9446000008247,
+              "ids": [
+                "krv:MAT:14:21-25",
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:31-35",
+                "krv:MAT:14:36-36",
+                "krv:ACT:25:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.75,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q008",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "LUK",
+            "chapter": 15,
+            "start_verse": 11,
+            "end_verse": 32
+          },
+          "llm_ms": 952.5957999994716,
+          "paths": {
+            "base": {
+              "ms": 29.481200000191166,
+              "ids": [
+                "krv:RUT:2:1-5",
+                "krv:LUK:8:11-15",
+                "krv:EST:2:11-15",
+                "krv:LUK:20:16-20",
+                "krv:REV:21:21-25"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 982.8980000002048,
+              "ids": [
+                "krv:LUK:15:11-15",
+                "krv:LUK:15:16-20",
+                "krv:LUK:15:21-25",
+                "krv:LUK:15:26-30",
+                "krv:LUK:15:31-32"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q009",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GAL",
+            "chapter": 5,
+            "start_verse": 22,
+            "end_verse": 23
+          },
+          "llm_ms": 903.9474999999584,
+          "paths": {
+            "base": {
+              "ms": 27.239099999860628,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:5:6-10",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:16-20",
+                "krv:EPH:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 932.2928000001411,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:5:6-10",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:16-20",
+                "krv:EPH:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q010",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 8,
+            "start_verse": 28,
+            "end_verse": 28
+          },
+          "llm_ms": 929.9422000003688,
+          "paths": {
+            "base": {
+              "ms": 35.03739999996469,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ROM:13:1-5",
+                "krv:ECC:3:11-15",
+                "krv:ROM:2:6-10",
+                "krv:1CO:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 965.7692000000679,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ROM:13:1-5",
+                "krv:ECC:3:11-15",
+                "krv:ROM:2:6-10",
+                "krv:1CO:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q011",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "LUK",
+            "chapter": 18,
+            "start_verse": 1,
+            "end_verse": 8
+          },
+          "llm_ms": 908.9230999998108,
+          "paths": {
+            "base": {
+              "ms": 29.090899999573594,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:JHN:6:71-71",
+                "krv:ISA:62:6-10",
+                "krv:1KI:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 938.7903999995615,
+              "ids": [
+                "krv:LUK:18:1-5",
+                "krv:LUK:18:6-10",
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:JHN:6:71-71"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q012",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "2CO",
+            "chapter": 4,
+            "start_verse": 13,
+            "end_verse": 13
+          },
+          "llm_ms": 939.2430999996577,
+          "paths": {
+            "base": {
+              "ms": 40.64800000014657,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:1CO:4:1-5",
+                "krv:2CO:13:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 980.9684000001653,
+              "ids": [
+                "krv:2CO:4:11-15",
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:1CO:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q013",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "EXO",
+            "chapter": 20,
+            "start_verse": 12,
+            "end_verse": 12
+          },
+          "llm_ms": 955.2989000003436,
+          "paths": {
+            "base": {
+              "ms": 33.45119999994495,
+              "ids": [
+                "krv:EXO:20:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EXO:12:21-25",
+                "krv:LEV:4:16-20",
+                "krv:EXO:20:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 989.8262999995495,
+              "ids": [
+                "krv:EXO:20:11-15",
+                "krv:EXO:20:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EXO:12:21-25",
+                "krv:LEV:4:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q014",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "JHN",
+            "chapter": 3,
+            "start_verse": 16,
+            "end_verse": 16
+          },
+          "llm_ms": 925.4945000002408,
+          "paths": {
+            "base": {
+              "ms": 41.10939999918628,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:LUK:3:16-20",
+                "krv:LEV:4:16-20",
+                "krv:JHN:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 967.7802999995038,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:LUK:3:16-20",
+                "krv:LEV:4:16-20",
+                "krv:JHN:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q015",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1TH",
+            "chapter": 5,
+            "start_verse": 7,
+            "end_verse": 8
+          },
+          "llm_ms": 911.7224000001443,
+          "paths": {
+            "base": {
+              "ms": 40.59479999978066,
+              "ids": [
+                "krv:2CH:25:6-10",
+                "krv:ECC:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5",
+                "krv:PSA:50:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 953.1016999999338,
+              "ids": [
+                "krv:1TH:5:6-10",
+                "krv:2CH:25:6-10",
+                "krv:ECC:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.25,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q016",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 12,
+            "start_verse": 1,
+            "end_verse": 2
+          },
+          "llm_ms": 862.1434000006047,
+          "paths": {
+            "base": {
+              "ms": 34.70839999954478,
+              "ids": [
+                "krv:ECC:8:11-15",
+                "krv:PSA:104:11-15",
+                "krv:MAT:6:11-15",
+                "krv:TIT:1:1-5",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 898.0432999996992,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:ECC:8:11-15",
+                "krv:PSA:104:11-15",
+                "krv:MAT:6:11-15",
+                "krv:TIT:1:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.25,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q017",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PRO",
+            "chapter": 3,
+            "start_verse": 5,
+            "end_verse": 6
+          },
+          "llm_ms": 911.5005000003293,
+          "paths": {
+            "base": {
+              "ms": 51.182999999582535,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:1:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:8:16-17",
+                "krv:ECC:2:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 963.7928000001921,
+              "ids": [
+                "krv:PRO:3:1-5",
+                "krv:PRO:3:6-10",
+                "krv:ECC:9:16-18",
+                "krv:ECC:1:16-18",
+                "krv:ECC:2:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q018",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1SA",
+            "chapter": 17,
+            "start_verse": 49,
+            "end_verse": 50
+          },
+          "llm_ms": 977.2270000003118,
+          "paths": {
+            "base": {
+              "ms": 34.43560000050638,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1CH:14:11-15",
+                "krv:1CH:18:6-10",
+                "krv:1SA:21:6-10",
+                "krv:ACT:25:16-20"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1012.7584000001661,
+              "ids": [
+                "krv:1SA:17:46-50",
+                "krv:2SA:5:6-10",
+                "krv:1CH:14:11-15",
+                "krv:1CH:18:6-10",
+                "krv:1SA:21:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.4166666666666667,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.16666666666666666,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q019",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "LUK",
+            "chapter": 10,
+            "start_verse": 25,
+            "end_verse": 37
+          },
+          "llm_ms": 969.8161999995136,
+          "paths": {
+            "base": {
+              "ms": 38.088600000264705,
+              "ids": [
+                "krv:ACT:8:6-10",
+                "krv:LUK:9:51-55",
+                "krv:ACT:15:11-15",
+                "krv:ACT:8:21-25",
+                "krv:2KI:17:26-30"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 1008.688599999914,
+              "ids": [
+                "krv:LUK:10:21-25",
+                "krv:LUK:10:26-30",
+                "krv:LUK:10:31-35",
+                "krv:LUK:10:36-40",
+                "krv:ACT:8:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q020",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "MAT",
+            "chapter": 13,
+            "start_verse": 1,
+            "end_verse": 23
+          },
+          "llm_ms": 880.6621000003361,
+          "paths": {
+            "base": {
+              "ms": 36.016600000039034,
+              "ids": [
+                "krv:MAT:13:16-20",
+                "krv:1CO:15:36-40",
+                "krv:MAT:13:36-40",
+                "krv:MRK:4:11-15",
+                "krv:AMO:9:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.23076923076923078,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 917.7347000004374,
+              "ids": [
+                "krv:MAT:13:1-5",
+                "krv:MAT:13:6-10",
+                "krv:MAT:13:11-15",
+                "krv:MAT:13:16-20",
+                "krv:MAT:13:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q021",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "EPH",
+            "chapter": 2,
+            "start_verse": 8,
+            "end_verse": 9
+          },
+          "llm_ms": 920.5473000001803,
+          "paths": {
+            "base": {
+              "ms": 33.78859999975248,
+              "ids": [
+                "krv:COL:1:6-10",
+                "krv:ACT:15:11-15",
+                "krv:ROM:14:16-20",
+                "krv:PRO:1:31-33",
+                "krv:2CO:6:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 955.2014999999301,
+              "ids": [
+                "krv:EPH:2:6-10",
+                "krv:COL:1:6-10",
+                "krv:ACT:15:11-15",
+                "krv:ROM:14:16-20",
+                "krv:PRO:1:31-33"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.6666666666666666,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q022",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1CO",
+            "chapter": 15,
+            "start_verse": 14,
+            "end_verse": 19
+          },
+          "llm_ms": 954.4913999998244,
+          "paths": {
+            "base": {
+              "ms": 38.53319999961968,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:JAS:2:26-26",
+                "krv:ROM:10:16-20",
+                "krv:2TH:3:1-5",
+                "krv:MAT:22:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 994.1429000000426,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:1CO:15:16-20",
+                "krv:JAS:2:26-26",
+                "krv:ROM:10:16-20",
+                "krv:2TH:3:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.75,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q023",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GEN",
+            "chapter": 1,
+            "start_verse": 1,
+            "end_verse": 31
+          },
+          "llm_ms": 889.3450000005032,
+          "paths": {
+            "base": {
+              "ms": 38.63119999914488,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:EXO:12:1-5",
+                "krv:1CH:26:1-5",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.38235294117647056,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 928.8767999996708,
+              "ids": [
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:6-10",
+                "krv:GEN:1:11-15",
+                "krv:GEN:1:16-20",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.7352941176470589,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 0.5,
+            "verse_recall": 0.9117647058823529,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q024",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "MAT",
+            "chapter": 22,
+            "start_verse": 37,
+            "end_verse": 40
+          },
+          "llm_ms": 951.8997000004674,
+          "paths": {
+            "base": {
+              "ms": 33.94399999979214,
+              "ids": [
+                "krv:JHN:15:11-15",
+                "krv:LUK:9:46-50",
+                "krv:MAT:22:36-40",
+                "krv:MIC:7:1-5",
+                "krv:MRK:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 986.6470999995727,
+              "ids": [
+                "krv:MAT:22:36-40",
+                "krv:JHN:15:11-15",
+                "krv:LUK:9:46-50",
+                "krv:MIC:7:1-5",
+                "krv:MRK:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.5714285714285714,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q025",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 355.463900000359,
+          "paths": {
+            "base": {
+              "ms": 36.600800000087474,
+              "ids": [
+                "krv:EZK:14:11-15",
+                "krv:NUM:4:26-30",
+                "krv:HOS:4:11-15",
+                "krv:JHN:5:36-40",
+                "krv:JER:25:6-10"
+              ]
+            },
+            "guided": {
+              "ms": 392.1661000003951,
+              "ids": [
+                "krv:EZK:14:11-15",
+                "krv:NUM:4:26-30",
+                "krv:HOS:4:11-15",
+                "krv:JHN:5:36-40",
+                "krv:JER:25:6-10"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q026",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 349.7289999995701,
+          "paths": {
+            "base": {
+              "ms": 35.27180000037333,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:18:1-5",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:21:36-40"
+              ]
+            },
+            "guided": {
+              "ms": 385.13849999981176,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:18:1-5",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:21:36-40"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q027",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "EXO",
+            "chapter": 20,
+            "start_verse": 1,
+            "end_verse": 17
+          },
+          "llm_ms": 885.8264999998937,
+          "paths": {
+            "base": {
+              "ms": 34.60189999987051,
+              "ids": [
+                "krv:EXO:24:6-10",
+                "krv:2KI:18:6-10",
+                "krv:JOS:13:21-25",
+                "krv:JOS:12:6-10",
+                "krv:NUM:3:46-50"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 921.5525999998135,
+              "ids": [
+                "krv:EXO:20:1-5",
+                "krv:EXO:20:6-10",
+                "krv:EXO:20:11-15",
+                "krv:EXO:20:16-20",
+                "krv:EXO:24:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q028",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "JHN",
+            "chapter": 1,
+            "start_verse": 26,
+            "end_verse": 27
+          },
+          "llm_ms": 928.1290999997509,
+          "paths": {
+            "base": {
+              "ms": 37.23260000060691,
+              "ids": [
+                "krv:JAS:2:1-5",
+                "krv:ROM:2:11-15",
+                "krv:JHN:7:21-25",
+                "krv:ROM:2:1-5",
+                "krv:DEU:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 966.1550999999236,
+              "ids": [
+                "krv:JHN:1:26-30",
+                "krv:JAS:2:1-5",
+                "krv:ROM:2:11-15",
+                "krv:JHN:7:21-25",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q029",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PSA",
+            "chapter": 119,
+            "start_verse": 105,
+            "end_verse": 105
+          },
+          "llm_ms": 999.9580000003334,
+          "paths": {
+            "base": {
+              "ms": 32.17219999987719,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1033.2054000000426,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q030",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 12,
+            "start_verse": 2,
+            "end_verse": 2
+          },
+          "llm_ms": 896.918999999798,
+          "paths": {
+            "base": {
+              "ms": 29.4039000000339,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:LEV:16:11-15",
+                "krv:TIT:2:11-15",
+                "krv:EZK:45:1-5",
+                "krv:EPH:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 927.2495999994135,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:LEV:16:11-15",
+                "krv:TIT:2:11-15",
+                "krv:EZK:45:1-5",
+                "krv:EPH:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        }
+      ],
+      "summary": {
+        "base": {
+          "hit": 0.7857,
+          "reciprocal_rank": 0.6107,
+          "recall": 0.7679,
+          "verse_recall": 0.6416,
+          "full_coverage": 0.4643,
+          "hit50": 0.8929,
+          "ms": [
+            34.61,
+            34.5,
+            40.95
+          ],
+          "-1": [],
+          "1": []
+        },
+        "guided": {
+          "hit": 0.9643,
+          "reciprocal_rank": 0.8512,
+          "recall": 0.9464,
+          "verse_recall": 0.9238,
+          "full_coverage": 0.8571,
+          "hit50": 0.9643,
+          "ms": [
+            954.04,
+            954.15,
+            1011.33
+          ],
+          "-1": [],
+          "1": [
+            "q008",
+            "q018",
+            "q019",
+            "q021",
+            "q027"
+          ]
+        },
+        "refs": [
+          28,
+          28,
+          22,
+          15
+        ],
+        "negative_refs": 0,
+        "invalid": 0
+      }
+    },
+    {
+      "probe": {
+        "id": "probe",
+        "valid": true,
+        "proposed": true,
+        "span": {
+          "book_id": "LUK",
+          "chapter": 10,
+          "start_verse": 30,
+          "end_verse": 37
+        },
+        "llm_ms": 921.8057999996745,
+        "paths": {
+          "base": {
+            "ms": 27.725699999791686,
+            "ids": [
+              "krv:MRK:4:11-15",
+              "krv:ACT:8:6-10",
+              "krv:ROM:2:16-20",
+              "krv:JHN:10:11-15",
+              "krv:1KI:3:6-10"
+            ],
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0,
+            "hit50": 0
+          },
+          "guided": {
+            "ms": 950.3361999995832,
+            "ids": [
+              "krv:LUK:10:26-30",
+              "krv:LUK:10:31-35",
+              "krv:LUK:10:36-40",
+              "krv:MRK:4:11-15",
+              "krv:ACT:8:6-10"
+            ],
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.9230769230769231,
+            "full_coverage": 0,
+            "hit50": 1
+          }
+        },
+        "reference": {
+          "hit": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "verse_recall": 0.6153846153846154,
+          "full_coverage": 0
+        }
+      },
+      "rows": [
+        {
+          "id": "q001",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GEN",
+            "chapter": 1,
+            "start_verse": 1,
+            "end_verse": 31
+          },
+          "llm_ms": 874.5396000003893,
+          "paths": {
+            "base": {
+              "ms": 29.681799999707437,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:REV:10:6-10",
+                "krv:JER:10:11-15",
+                "krv:PSA:134:1-3"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 905.4802999999083,
+              "ids": [
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:6-10",
+                "krv:GEN:1:11-15",
+                "krv:GEN:1:16-20",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q002",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "JAS",
+            "chapter": 2,
+            "start_verse": 14,
+            "end_verse": 26
+          },
+          "llm_ms": 913.634099999399,
+          "paths": {
+            "base": {
+              "ms": 28.039300000273215,
+              "ids": [
+                "krv:JAS:2:21-25",
+                "krv:1TI:2:11-15",
+                "krv:JAS:2:16-20",
+                "krv:1TI:4:11-15",
+                "krv:GAL:3:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7692307692307693,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 942.5411000001986,
+              "ids": [
+                "krv:JAS:2:11-15",
+                "krv:JAS:2:16-20",
+                "krv:JAS:2:21-25",
+                "krv:JAS:2:26-26",
+                "krv:1TI:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q003",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1CO",
+            "chapter": 13,
+            "start_verse": 4,
+            "end_verse": 8
+          },
+          "llm_ms": 892.1328999995239,
+          "paths": {
+            "base": {
+              "ms": 31.48380000038742,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:1JN:4:6-10",
+                "krv:ROM:13:6-10",
+                "krv:1CO:4:21-21",
+                "krv:JAS:5:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 924.9052000004667,
+              "ids": [
+                "krv:1CO:13:1-5",
+                "krv:1CO:13:6-10",
+                "krv:1JN:4:6-10",
+                "krv:ROM:13:6-10",
+                "krv:1CO:4:21-21"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q004",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 1,
+            "start_verse": 17,
+            "end_verse": 17
+          },
+          "llm_ms": 926.4029000005394,
+          "paths": {
+            "base": {
+              "ms": 29.29039999980887,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:PRO:10:21-25",
+                "krv:PRO:11:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:10:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 956.8260000005466,
+              "ids": [
+                "krv:ROM:1:16-20",
+                "krv:PRO:10:21-25",
+                "krv:PRO:11:6-10",
+                "krv:HAB:2:1-5",
+                "krv:PRO:10:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q005",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PSA",
+            "chapter": 23,
+            "start_verse": 1,
+            "end_verse": 6
+          },
+          "llm_ms": 888.8635000002978,
+          "paths": {
+            "base": {
+              "ms": 34.0753999998924,
+              "ids": [
+                "krv:EZK:34:6-10",
+                "krv:PSA:119:46-50",
+                "krv:EXO:33:16-20",
+                "krv:2SA:22:31-35",
+                "krv:PSA:23:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 0.8333333333333334,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 923.7379000005603,
+              "ids": [
+                "krv:PSA:23:1-5",
+                "krv:PSA:23:6-6",
+                "krv:EZK:34:6-10",
+                "krv:PSA:119:46-50",
+                "krv:EXO:33:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q006",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GEN",
+            "chapter": 32,
+            "start_verse": 7,
+            "end_verse": 14
+          },
+          "llm_ms": 912.2494999992341,
+          "paths": {
+            "base": {
+              "ms": 33.50270000009914,
+              "ids": [
+                "krv:GEN:32:1-5",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25",
+                "krv:GEN:25:31-34",
+                "krv:GEN:32:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 0.2857142857142857,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 946.8581000000995,
+              "ids": [
+                "krv:GEN:32:6-10",
+                "krv:GEN:32:11-15",
+                "krv:GEN:32:1-5",
+                "krv:GEN:33:1-5",
+                "krv:GEN:27:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.8571428571428571,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q007",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "MAT",
+            "chapter": 14,
+            "start_verse": 25,
+            "end_verse": 36
+          },
+          "llm_ms": 948.9892999999938,
+          "paths": {
+            "base": {
+              "ms": 28.268799999750627,
+              "ids": [
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:21-25",
+                "krv:ACT:25:16-20",
+                "krv:LUK:8:21-25",
+                "krv:GEN:24:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.75,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 978.4918000004836,
+              "ids": [
+                "krv:MAT:14:21-25",
+                "krv:MAT:14:26-30",
+                "krv:MAT:14:31-35",
+                "krv:MAT:14:36-36",
+                "krv:ACT:25:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.75,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q008",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "LUK",
+            "chapter": 15,
+            "start_verse": 11,
+            "end_verse": 32
+          },
+          "llm_ms": 963.6055999999371,
+          "paths": {
+            "base": {
+              "ms": 28.62569999979314,
+              "ids": [
+                "krv:RUT:2:1-5",
+                "krv:LUK:8:11-15",
+                "krv:EST:2:11-15",
+                "krv:LUK:20:16-20",
+                "krv:REV:21:21-25"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 993.0417999994461,
+              "ids": [
+                "krv:LUK:15:11-15",
+                "krv:LUK:15:16-20",
+                "krv:LUK:15:21-25",
+                "krv:LUK:15:26-30",
+                "krv:LUK:15:31-32"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q009",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GAL",
+            "chapter": 5,
+            "start_verse": 22,
+            "end_verse": 23
+          },
+          "llm_ms": 912.9102999995666,
+          "paths": {
+            "base": {
+              "ms": 29.174300000704534,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:5:6-10",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:16-20",
+                "krv:EPH:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 943.2831000003716,
+              "ids": [
+                "krv:GAL:5:21-25",
+                "krv:EPH:5:6-10",
+                "krv:COL:1:6-10",
+                "krv:EPH:5:16-20",
+                "krv:EPH:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q010",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 8,
+            "start_verse": 28,
+            "end_verse": 28
+          },
+          "llm_ms": 922.6197000007232,
+          "paths": {
+            "base": {
+              "ms": 38.14629999942554,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ROM:13:1-5",
+                "krv:ECC:3:11-15",
+                "krv:ROM:2:6-10",
+                "krv:1CO:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 961.6498999994292,
+              "ids": [
+                "krv:ROM:8:26-30",
+                "krv:ROM:13:1-5",
+                "krv:ECC:3:11-15",
+                "krv:ROM:2:6-10",
+                "krv:1CO:6:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q011",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "LUK",
+            "chapter": 18,
+            "start_verse": 1,
+            "end_verse": 8
+          },
+          "llm_ms": 877.448799999911,
+          "paths": {
+            "base": {
+              "ms": 34.96440000071743,
+              "ids": [
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:JHN:6:71-71",
+                "krv:ISA:62:6-10",
+                "krv:1KI:2:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 913.2202000000689,
+              "ids": [
+                "krv:LUK:18:1-5",
+                "krv:LUK:18:6-10",
+                "krv:1TH:5:16-20",
+                "krv:ROM:12:11-15",
+                "krv:JHN:6:71-71"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q012",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "2CO",
+            "chapter": 4,
+            "start_verse": 13,
+            "end_verse": 13
+          },
+          "llm_ms": 950.6312000003163,
+          "paths": {
+            "base": {
+              "ms": 37.60429999965709,
+              "ids": [
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:1CO:4:1-5",
+                "krv:2CO:13:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 989.3173000000388,
+              "ids": [
+                "krv:2CO:4:11-15",
+                "krv:PHP:4:11-15",
+                "krv:1CO:4:16-20",
+                "krv:2CO:6:6-10",
+                "krv:1CO:4:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q013",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "EXO",
+            "chapter": 20,
+            "start_verse": 12,
+            "end_verse": 12
+          },
+          "llm_ms": 930.2840000000288,
+          "paths": {
+            "base": {
+              "ms": 34.1309999994337,
+              "ids": [
+                "krv:EXO:20:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EXO:12:21-25",
+                "krv:LEV:4:16-20",
+                "krv:EXO:20:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.2,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 965.4841999999917,
+              "ids": [
+                "krv:EXO:20:11-15",
+                "krv:EXO:20:21-25",
+                "krv:LEV:16:11-15",
+                "krv:EXO:12:21-25",
+                "krv:LEV:4:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q014",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "JHN",
+            "chapter": 3,
+            "start_verse": 16,
+            "end_verse": 16
+          },
+          "llm_ms": 929.5873000000938,
+          "paths": {
+            "base": {
+              "ms": 31.898000000182947,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:LUK:3:16-20",
+                "krv:LEV:4:16-20",
+                "krv:JHN:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 962.3428000004424,
+              "ids": [
+                "krv:JHN:3:16-20",
+                "krv:EZK:45:1-5",
+                "krv:LUK:3:16-20",
+                "krv:LEV:4:16-20",
+                "krv:JHN:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q015",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1TH",
+            "chapter": 5,
+            "start_verse": 7,
+            "end_verse": 8
+          },
+          "llm_ms": 899.7057000005952,
+          "paths": {
+            "base": {
+              "ms": 34.57929999967746,
+              "ids": [
+                "krv:2CH:25:6-10",
+                "krv:ECC:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5",
+                "krv:PSA:50:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 935.3607000002739,
+              "ids": [
+                "krv:1TH:5:6-10",
+                "krv:2CH:25:6-10",
+                "krv:ECC:2:1-5",
+                "krv:PHP:4:6-10",
+                "krv:2KI:20:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.25,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q016",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 12,
+            "start_verse": 1,
+            "end_verse": 2
+          },
+          "llm_ms": 855.5782000003092,
+          "paths": {
+            "base": {
+              "ms": 31.909999999697902,
+              "ids": [
+                "krv:ECC:8:11-15",
+                "krv:PSA:104:11-15",
+                "krv:MAT:6:11-15",
+                "krv:TIT:1:1-5",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 889.0332999999373,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:ECC:8:11-15",
+                "krv:PSA:104:11-15",
+                "krv:MAT:6:11-15",
+                "krv:TIT:1:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.25,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q017",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PRO",
+            "chapter": 3,
+            "start_verse": 5,
+            "end_verse": 6
+          },
+          "llm_ms": 904.9383999999918,
+          "paths": {
+            "base": {
+              "ms": 32.89310000036494,
+              "ids": [
+                "krv:ECC:9:16-18",
+                "krv:ECC:1:16-18",
+                "krv:ECC:2:11-15",
+                "krv:ECC:8:16-17",
+                "krv:ECC:2:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 938.7139000000388,
+              "ids": [
+                "krv:PRO:3:1-5",
+                "krv:PRO:3:6-10",
+                "krv:ECC:9:16-18",
+                "krv:ECC:1:16-18",
+                "krv:ECC:2:11-15"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q018",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1SA",
+            "chapter": 17,
+            "start_verse": 49,
+            "end_verse": 50
+          },
+          "llm_ms": 950.3074000003835,
+          "paths": {
+            "base": {
+              "ms": 26.819299999260693,
+              "ids": [
+                "krv:2SA:5:6-10",
+                "krv:1CH:14:11-15",
+                "krv:1CH:18:6-10",
+                "krv:1SA:21:6-10",
+                "krv:ACT:25:16-20"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 978.3539000000019,
+              "ids": [
+                "krv:1SA:17:46-50",
+                "krv:2SA:5:6-10",
+                "krv:1CH:14:11-15",
+                "krv:1CH:18:6-10",
+                "krv:1SA:21:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.4166666666666667,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.16666666666666666,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q019",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "LUK",
+            "chapter": 10,
+            "start_verse": 25,
+            "end_verse": 37
+          },
+          "llm_ms": 967.2935999997208,
+          "paths": {
+            "base": {
+              "ms": 35.482999999658205,
+              "ids": [
+                "krv:ACT:8:6-10",
+                "krv:LUK:9:51-55",
+                "krv:ACT:15:11-15",
+                "krv:ACT:8:21-25",
+                "krv:2KI:17:26-30"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 1003.5668000000442,
+              "ids": [
+                "krv:LUK:10:21-25",
+                "krv:LUK:10:26-30",
+                "krv:LUK:10:31-35",
+                "krv:LUK:10:36-40",
+                "krv:ACT:8:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q020",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "MAT",
+            "chapter": 13,
+            "start_verse": 1,
+            "end_verse": 23
+          },
+          "llm_ms": 885.409499999696,
+          "paths": {
+            "base": {
+              "ms": 30.54989999964164,
+              "ids": [
+                "krv:MAT:13:16-20",
+                "krv:1CO:15:36-40",
+                "krv:MAT:13:36-40",
+                "krv:MRK:4:11-15",
+                "krv:AMO:9:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.23076923076923078,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 917.0163999997385,
+              "ids": [
+                "krv:MAT:13:1-5",
+                "krv:MAT:13:6-10",
+                "krv:MAT:13:11-15",
+                "krv:MAT:13:16-20",
+                "krv:MAT:13:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q021",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "EPH",
+            "chapter": 2,
+            "start_verse": 8,
+            "end_verse": 9
+          },
+          "llm_ms": 906.8723999998838,
+          "paths": {
+            "base": {
+              "ms": 34.685999999965134,
+              "ids": [
+                "krv:COL:1:6-10",
+                "krv:ACT:15:11-15",
+                "krv:ROM:14:16-20",
+                "krv:PRO:1:31-33",
+                "krv:2CO:6:1-5"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 942.4154999996972,
+              "ids": [
+                "krv:EPH:2:6-10",
+                "krv:COL:1:6-10",
+                "krv:ACT:15:11-15",
+                "krv:ROM:14:16-20",
+                "krv:PRO:1:31-33"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.6666666666666666,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q022",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "1CO",
+            "chapter": 15,
+            "start_verse": 14,
+            "end_verse": 19
+          },
+          "llm_ms": 971.457300000111,
+          "paths": {
+            "base": {
+              "ms": 29.837600000064413,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:JAS:2:26-26",
+                "krv:ROM:10:16-20",
+                "krv:2TH:3:1-5",
+                "krv:MAT:22:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.5,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1002.1393000006356,
+              "ids": [
+                "krv:1CO:15:11-15",
+                "krv:1CO:15:16-20",
+                "krv:JAS:2:26-26",
+                "krv:ROM:10:16-20",
+                "krv:2TH:3:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.75,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q023",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "GEN",
+            "chapter": 1,
+            "start_verse": 1,
+            "end_verse": 31
+          },
+          "llm_ms": 903.1510000004346,
+          "paths": {
+            "base": {
+              "ms": 33.34579999955167,
+              "ids": [
+                "krv:GEN:2:1-5",
+                "krv:GEN:1:1-5",
+                "krv:EXO:12:1-5",
+                "krv:1CH:26:1-5",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.38235294117647056,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 937.3993999997765,
+              "ids": [
+                "krv:GEN:1:1-5",
+                "krv:GEN:1:6-10",
+                "krv:GEN:1:11-15",
+                "krv:GEN:1:16-20",
+                "krv:GEN:1:21-25"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 0.5,
+              "verse_recall": 0.7352941176470589,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 0.5,
+            "verse_recall": 0.9117647058823529,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q024",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "MAT",
+            "chapter": 22,
+            "start_verse": 37,
+            "end_verse": 40
+          },
+          "llm_ms": 930.9190999993007,
+          "paths": {
+            "base": {
+              "ms": 29.35680000064167,
+              "ids": [
+                "krv:JHN:15:11-15",
+                "krv:LUK:9:46-50",
+                "krv:MAT:22:36-40",
+                "krv:MIC:7:1-5",
+                "krv:MRK:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.3333333333333333,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 961.3525000004302,
+              "ids": [
+                "krv:MAT:22:36-40",
+                "krv:JHN:15:11-15",
+                "krv:LUK:9:46-50",
+                "krv:MIC:7:1-5",
+                "krv:MRK:7:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 0.7142857142857143,
+              "full_coverage": 0,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 0.5714285714285714,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q025",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 359.27930000070774,
+          "paths": {
+            "base": {
+              "ms": 34.185199999228644,
+              "ids": [
+                "krv:EZK:14:11-15",
+                "krv:NUM:4:26-30",
+                "krv:HOS:4:11-15",
+                "krv:JHN:5:36-40",
+                "krv:JER:25:6-10"
+              ]
+            },
+            "guided": {
+              "ms": 393.54759999969247,
+              "ids": [
+                "krv:EZK:14:11-15",
+                "krv:NUM:4:26-30",
+                "krv:HOS:4:11-15",
+                "krv:JHN:5:36-40",
+                "krv:JER:25:6-10"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q026",
+          "valid": true,
+          "proposed": false,
+          "span": null,
+          "llm_ms": 369.1193000004205,
+          "paths": {
+            "base": {
+              "ms": 27.805099999568483,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:18:1-5",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:21:36-40"
+              ]
+            },
+            "guided": {
+              "ms": 397.0032999995965,
+              "ids": [
+                "krv:ACT:20:16-20",
+                "krv:ACT:18:1-5",
+                "krv:ACT:14:11-15",
+                "krv:ACT:25:21-25",
+                "krv:ACT:21:36-40"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q027",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "EXO",
+            "chapter": 20,
+            "start_verse": 1,
+            "end_verse": 17
+          },
+          "llm_ms": 877.2896000000401,
+          "paths": {
+            "base": {
+              "ms": 28.057100000296487,
+              "ids": [
+                "krv:EXO:24:6-10",
+                "krv:2KI:18:6-10",
+                "krv:JOS:13:21-25",
+                "krv:JOS:12:6-10",
+                "krv:NUM:3:46-50"
+              ],
+              "hit": 0,
+              "reciprocal_rank": 0.0,
+              "recall": 0.0,
+              "verse_recall": 0.0,
+              "full_coverage": 0,
+              "hit50": 0
+            },
+            "guided": {
+              "ms": 906.2303000000611,
+              "ids": [
+                "krv:EXO:20:1-5",
+                "krv:EXO:20:6-10",
+                "krv:EXO:20:11-15",
+                "krv:EXO:20:16-20",
+                "krv:EXO:24:6-10"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q028",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "JHN",
+            "chapter": 1,
+            "start_verse": 26,
+            "end_verse": 27
+          },
+          "llm_ms": 897.5919000004069,
+          "paths": {
+            "base": {
+              "ms": 36.12319999956526,
+              "ids": [
+                "krv:JAS:2:1-5",
+                "krv:ROM:2:11-15",
+                "krv:JHN:7:21-25",
+                "krv:ROM:2:1-5",
+                "krv:DEU:16:16-20"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 934.5715999997992,
+              "ids": [
+                "krv:JHN:1:26-30",
+                "krv:JAS:2:1-5",
+                "krv:ROM:2:11-15",
+                "krv:JHN:7:21-25",
+                "krv:ROM:2:1-5"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 0.5,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 0,
+            "reciprocal_rank": 0.0,
+            "recall": 0.0,
+            "verse_recall": 0.0,
+            "full_coverage": 0
+          }
+        },
+        {
+          "id": "q029",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "PSA",
+            "chapter": 119,
+            "start_verse": 105,
+            "end_verse": 105
+          },
+          "llm_ms": 1003.8218999998207,
+          "paths": {
+            "base": {
+              "ms": 35.00780000013037,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 1039.915700000165,
+              "ids": [
+                "krv:PSA:119:101-105",
+                "krv:JHN:1:1-5",
+                "krv:PSA:18:26-30",
+                "krv:ZEC:5:1-5",
+                "krv:PSA:119:46-50"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        },
+        {
+          "id": "q030",
+          "valid": true,
+          "proposed": true,
+          "span": {
+            "book_id": "ROM",
+            "chapter": 12,
+            "start_verse": 2,
+            "end_verse": 2
+          },
+          "llm_ms": 907.5372999996034,
+          "paths": {
+            "base": {
+              "ms": 30.681899999763118,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:LEV:16:11-15",
+                "krv:TIT:2:11-15",
+                "krv:EZK:45:1-5",
+                "krv:EPH:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            },
+            "guided": {
+              "ms": 939.0668999994887,
+              "ids": [
+                "krv:ROM:12:1-5",
+                "krv:LEV:16:11-15",
+                "krv:TIT:2:11-15",
+                "krv:EZK:45:1-5",
+                "krv:EPH:2:11-15"
+              ],
+              "hit": 1,
+              "reciprocal_rank": 1.0,
+              "recall": 1.0,
+              "verse_recall": 1.0,
+              "full_coverage": 1,
+              "hit50": 1
+            }
+          },
+          "reference": {
+            "hit": 1,
+            "reciprocal_rank": 1.0,
+            "recall": 1.0,
+            "verse_recall": 1.0,
+            "full_coverage": 1
+          }
+        }
+      ],
+      "summary": {
+        "base": {
+          "hit": 0.7857,
+          "reciprocal_rank": 0.6107,
+          "recall": 0.7679,
+          "verse_recall": 0.6416,
+          "full_coverage": 0.4643,
+          "hit50": 0.8929,
+          "ms": [
+            32.08,
+            31.9,
+            37.09
+          ],
+          "-1": [],
+          "1": []
+        },
+        "guided": {
+          "hit": 0.9643,
+          "reciprocal_rank": 0.8512,
+          "recall": 0.9464,
+          "verse_recall": 0.9238,
+          "full_coverage": 0.8571,
+          "hit50": 0.9643,
+          "ms": [
+            951.15,
+            942.91,
+            1003.07
+          ],
+          "-1": [],
+          "1": [
+            "q008",
+            "q018",
+            "q019",
+            "q021",
+            "q027"
+          ]
+        },
+        "refs": [
+          28,
+          28,
+          22,
+          15
+        ],
+        "negative_refs": 0,
+        "invalid": 0
+      }
+    }
+  ],
+  "rank_changes": {
+    "base": [],
+    "guided": []
+  }
+}
