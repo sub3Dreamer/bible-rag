@@ -3,7 +3,7 @@ from collections import Counter
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime
 import hashlib
-from http.client import HTTPConnection
+from app.rag.local_ollama import local_api
 import json
 import os
 import platform
@@ -21,21 +21,6 @@ from scripts.evaluate_retriever_comparison import BASE_HASH, DATASET, gold_for
 from scripts.retrieval_evaluation_common import calculate_percentile
 
 MODELS = ("qwen2.5:3b", "qwen2.5:7b")
-
-
-def local_api(path, body=None):
-    conn = HTTPConnection("127.0.0.1", 11434, timeout=180)
-    try:
-        if body is None:
-            conn.request("GET", path)
-        else:
-            conn.request("POST", path, json.dumps(body), {"Content-Type": "application/json"})
-        response = conn.getresponse()
-        if response.status != 200:
-            raise RuntimeError("Ollama request failed")
-        return json.loads(response.read())
-    finally:
-        conn.close()
 
 
 def evidence_errors(generation, chunks, normalize):

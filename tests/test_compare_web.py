@@ -173,3 +173,80 @@ def test_ambiguity_and_rejection():
     assert ComparisonIndex([approved], [draft], [row(1), row(6)]).match("샘플 비유") is None
     with pytest.raises(ValueError):
         ComparisonIndex([approved], [entry("c", "제외", "rejected")], [])
+
+
+def test_reference_ignores_event_context(pair, monkeypatch):
+    client, service = pair
+    service.retriever.bm25_retriever.chunks = [row(1), row(6), row(11)]
+    hint = Mock(return_value=("", dict(book="TST", chapter=1, start=5, end=6), True))
+    monkeypatch.setattr("scripts.compare_web.expand", hint)
+    args = dict(question="기존 항목", strategy="reference", event_context=True, k=2)
+    result = client.post("/v1/compare", json=args).json()
+    assert result["hint_label"] == "sample 1:5–6"
+    assert result["hint_status"] == "applied" and not result["matched"]
+    assert result["catalog_size"] == 0 and not result["restored"]
+    assert [c["chunk_id"] for c in result["experiment"]] == ["1", "6"]
+    assert result["baseline"][0]["chunk_id"] == "11"
+    assert hint.call_args.args == ("기존 항목", ["TST"], True)
+    service.generate_answer.return_value = {"source_ids": [1]}
+    service.verified_response.return_value = dict(answer="abstain", sources=[], retrieved_chunks=[row(1), row(6)])
+    response = client.post("/v1/experiment/ask", json=args).json()
+    assert response["reason"] == "citation_rejected"
+    assert response["verified"]["sources"] == []
+    assert service.generate_answer.call_args.args[1] == [row(1), row(6)]
+
+
+@pytest.mark.parametrize("status", ["missing", "invalid", "unavailable"])
+def test_reference_fallback(pair, monkeypatch, status):
+    client, service = pair
+    service.retriever.bm25_retriever.chunks = [row(1)]
+    hint = Mock(return_value=("", None if status == "missing" else {}, True))
+    if status == "unavailable":
+        hint.side_effect = TimeoutError()
+    monkeypatch.setattr("scripts.compare_web.expand", hint)
+    result = client.post("/v1/compare", json=dict(question="x", strategy="reference")).json()
+    assert result["baseline"] == result["experiment"]
+    assert not result["applied"] and result["hint_status"] == status
+
+
+@pytest.mark.parametrize("mode", ["auto", "route"])
+def test_restore_required_on_auto_match(pair, monkeypatch, mode):
+    from app.rag.event_context import EventContext
+    client, service = pair
+    hint = Mock(side_effect=AssertionError("unexpected inference"))
+    monkeypatch.setattr("scripts.compare_web.expand", hint)
+    restore = Mock(return_value=EventContext("over_budget", [], 2100))
+    monkeypatch.setattr("scripts.compare_web.restore_event", restore)
+    args = dict(question="기존 항목", strategy=mode)
+    if mode == "route":
+        args["event_context"] = True
+    result = client.post("/v1/experiment/ask", json=args).json()
+    assert result["auto_route"] == ("weighted" if mode == "auto" else None)
+    assert result["verified"]["status"] == "abstained"
+    assert result["context_status"] == "over_budget"
+    hint.assert_not_called()
+    service.generate_answer.assert_not_called()
+
+
+def test_auto_scope_and_fallback(pair, monkeypatch):
+    client, service = pair
+    service.retriever.bm25_retriever.chunks = [row(1), row(6)]
+    hint = Mock(return_value=("", dict(book="TST", chapter=1, start=6, end=7), True))
+    monkeypatch.setattr("scripts.compare_web.expand", hint)
+    args = dict(question="샘플 비유", event_context=False)
+    expected = client.post("/v1/compare", json=dict(args, strategy="weighted")).json()
+    args["strategy"] = "auto"
+    result = client.post("/v1/compare", json=args).json()
+    assert result["auto_route"] == "weighted" and result["draft_match"]
+    assert result["experiment"] == expected["experiment"]
+    assert result["context_status"] == "original"
+    hint.assert_not_called()
+    args["include_drafts"] = False
+    result = client.post("/v1/compare", json=args).json()
+    assert result["auto_route"] == "reference" and not result["matched"]
+    assert result["experiment"][0]["chunk_id"] == "6"
+    assert result["catalog_size"] == 1
+    hint.side_effect = TimeoutError()
+    result = client.post("/v1/compare", json=args).json()
+    assert result["auto_route"] == "hybrid" and result["hint_status"] == "unavailable"
+    assert result["experiment"] == result["baseline"]

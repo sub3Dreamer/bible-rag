@@ -6,9 +6,19 @@ const notice = document.querySelector("#notice");
 const examples = document.querySelector("#examples");
 const viewer = document.querySelector("#verse-viewer");
 const experimentPanel = document.querySelector("#comparison");
+function syncReferenceMode() {
+  if (!experimentPanel) return;
+  const active = document.querySelector("#strategy").value === "reference";
+  document.querySelector("#scope").disabled = active;
+  document.querySelector("#event-context").disabled = active;
+  document.querySelector("#reference-note").hidden = !active;
+  document.querySelector("#auto-note").hidden = document.querySelector("#strategy").value !== "auto";
+}
 if (experimentPanel) {
-  form.querySelector("button[value=ask]").textContent = "기본 질문하기";
-  form.querySelector("button[value=search]").textContent = "기본 구절 검색";
+  document.querySelector("#strategy").addEventListener("change", syncReferenceMode);
+  syncReferenceMode();
+  form.querySelector("button[value=ask]").textContent = "기본 Hybrid 질문";
+  form.querySelector("button[value=search]").textContent = "기본 Hybrid 검색";
 }
 const closeViewer = document.querySelector("#close-viewer");
 let busy = false;
@@ -116,13 +126,24 @@ function displayContext(article, result) {
   }
 }
 
+function displayHint(article, result) {
+  const messages = {
+    applied: "9B 추정 장절 · " + result.hint_label + " (로컬 본문 존재 확인) · 검색 결과는 5절 단위입니다.",
+    missing: "모델이 장절을 제안하지 않아 기본 Hybrid 결과를 유지했습니다.",
+    invalid: "추정한 범위를 확인할 수 없어 기본 Hybrid 결과를 유지했습니다.",
+    unavailable: "장절 추정 요청이 실패해 기본 Hybrid 결과를 유지했습니다.",
+  };
+  append(article, "p", messages[result.hint_status]).className = "reference-hint";
+}
+
 function displayComparison(article, result, strategy) {
   const same = result.baseline.length === result.experiment.length &&
     result.baseline.every((p, i) => p.chunk_id === result.experiment[i].chunk_id);
   const message = !result.matched ? "일치하는 고유 명칭이 없어 기본 결과를 유지했습니다."
     : !result.applied ? "확장할 다른 명칭이 없어 기본 결과를 유지했습니다."
     : "사건 명칭 일치 · " + (same ? "검색 순위가 같습니다." : "검색 결과가 달라졌습니다.");
-  append(article, "p", "비교 목록 " + result.catalog_size + "건 · " + message);
+  if (result.hint_status) displayHint(article, result);
+  else append(article, "p", "비교 목록 " + result.catalog_size + "건 · " + message);
   if (result.draft_match) {
     append(article, "p", "미검토 항목과 일치했습니다. 본문 범위를 직접 확인하세요.").className = "draft-warning";
   }
@@ -139,8 +160,9 @@ function displayComparison(article, result, strategy) {
 
 function displayExperiment(article, result, strategy) {
   const method = result.applied ? strategy : "기본 Hybrid로 복귀";
-  append(article, "h3", "실험 답변 · " + method + " · 목록 " + result.catalog_size + "건");
-  if (!result.applied) {
+  append(article, "h3", "실험 답변 · " + method + (result.hint_status ? "" : " · 목록 " + result.catalog_size + "건"));
+  if (result.hint_status) displayHint(article, result);
+  else if (!result.applied) {
     append(article, "p", result.matched
       ? "확장할 다른 명칭이 없습니다."
       : "일치하는 고유 명칭이 없습니다.");
@@ -177,12 +199,20 @@ function displayAnswer(article, result) {
 function display(query, result, isSearch, strategy) {
   const article = document.createElement("article");
   append(article, "h2", query);
+  if (result.auto_route) {
+    const paths = {
+      weighted: "사건명 일치 → 가중 RRF",
+      reference: "사건 미확정 → 로컬 9B 장절 추정 + Hybrid",
+      hybrid: "사건 미확정 → 장절 추정 미적용 → 기본 Hybrid",
+    };
+    append(article, "p", "자동 검색 · " + paths[result.auto_route]).className = "auto-route";
+  }
   if (strategy && !isSearch) {
     displayExperiment(article, result, strategy);
   } else if (strategy) {
     displayComparison(article, result, strategy);
   } else if (isSearch) {
-    append(article, "h3", "검색 결과 " + result.results.length + "건");
+    append(article, "h3", (experimentPanel ? "기본 Hybrid · " : "") + "검색 결과 " + result.results.length + "건");
     if (result.results.length) {
       passageLinks(article, result.results, true);
     } else {
@@ -230,7 +260,7 @@ form.addEventListener("submit", async event => {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(strategy ? {question: query, strategy: strategy.value,
-        event_context: document.querySelector("#event-context").checked,
+        event_context: strategy.value !== "reference" && document.querySelector("#event-context").checked,
         include_drafts: document.querySelector("#scope").value === "all"} : {question: query}),
     });
     const outcome = !response.ok ? {code: (await response.json()).code}
@@ -251,5 +281,6 @@ form.addEventListener("submit", async event => {
     form.setAttribute("aria-busy", "false");
     submitButtons.forEach(button => { button.disabled = false; });
     experimentPanel?.querySelectorAll("select,input").forEach(select => { select.disabled = false; });
+    syncReferenceMode();
   }
 });

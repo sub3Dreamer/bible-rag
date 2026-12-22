@@ -9,14 +9,18 @@
       </select>
     </label>
     <label>실험 방식
-      <select id="strategy">
+      <select id="strategy" autocomplete="off">
+        <option value="auto">자동 검색</option>
         <option value="route">사건 직접 연결</option>
+        <option value="reference">로컬 LLM 장절 추정 + Hybrid</option>
         <option value="weighted">가중 RRF</option>
         <option value="rrf">동일 가중 RRF</option>
         <option value="expand">별칭 확장</option>
       </select>
     </label>
   </div>
+  <p id="auto-note">사건명이 한 항목과 일치하면 가중 RRF를 적용합니다. 그 외에는 로컬 9B가 장절을 추정하고, 유효한 후보가 없으면 기본 Hybrid를 사용합니다.</p>
+  <p id="reference-note" hidden>사건 목록을 사용하지 않습니다. Qwen 3.5 9B가 질문에서 추정한 장절을 로컬 KRV에서 찾아 먼저 보여 줍니다. 추정한 범위가 질문과 다를 수 있습니다.</p>
   <label class="context-option"><input id="event-context" type="checkbox" checked autocomplete="off">
     사건 범위로 본문 복원 <small>검색 순위를 유지하고 답변에 쓸 절 범위를 조정합니다.</small>
   </label>

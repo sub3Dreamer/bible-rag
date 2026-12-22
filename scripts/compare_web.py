@@ -1,5 +1,7 @@
 """Local, opt-in search comparison. The standard API never imports this module."""
 from collections import defaultdict
+from functools import partial
+from http.client import HTTPException
 from typing import Literal
 
 from fastapi import Request
@@ -12,10 +14,12 @@ from app.rag.event_hybrid import EventChunks, EventHybrid
 from app.rag.event_context import restore_event
 from app.rag.domain_metadata import name_key
 from app.rag.event_retriever import EventHit, REQUEST_END
+from app.rag.query_expansion import expand, prioritize, resolve
+from app.rag.local_ollama import local_api
 
 
 class ComparisonQuery(Query):
-    strategy: Literal["route", "weighted", "rrf", "expand"]
+    strategy: Literal["route", "weighted", "rrf", "expand", "reference", "auto"]
     include_drafts: bool = True
     event_context: bool = False
 
@@ -25,6 +29,9 @@ class RestoredPassage(Passage):
 
 
 class Selection(BaseModel):
+    auto_route: Literal["weighted", "reference", "hybrid"] | None = None
+    hint_status: Literal["applied", "missing", "invalid", "unavailable"] | None = None
+    hint_label: str | None = None
     matched: bool
     draft_match: bool
     catalog_size: int
@@ -116,20 +123,52 @@ def build_mapping(hybrid):
     return current_mappings(review, hybrid.bm25_retriever.chunks, load_notes(review.key), load_entries(raw))
 
 
+def reference_search(hybrid, query, baseline):
+    chunks = hybrid.bm25_retriever.chunks
+    books = sorted({c["book_id"] for c in chunks if c["translation_id"] == "krv"})
+    selection = Selection(matched=False, draft_match=False, catalog_size=0, applied=False)
+    try:
+        _, ref, valid = expand(query.question, books, True, local_api=partial(local_api, timeout=15))
+    except (OSError, HTTPException, RuntimeError, ValueError):
+        selection.hint_status = "unavailable"
+    else:
+        matches, span = resolve(chunks, ref)
+        if span:
+            selection.applied = True
+            selection.hint_status = "applied"
+            selection.hint_label = (f"{matches[0]['book_name']} {span['chapter']}:"
+                                    f"{span['start_verse']}–{span['end_verse']}")
+            ranked = prioritize(matches, baseline)[:query.k]
+            return ranked, ranked, selection
+        selection.hint_status = "missing" if valid and ref is None else "invalid"
+    return baseline, baseline, selection
+
+
 def select_chunks(hybrid, mappings, query, baseline=None):
-    mapping = mappings[query.include_drafts]
+    auto = query.strategy == "auto"
+    mapping = None if query.strategy == "reference" else mappings[query.include_drafts]
+    key = mapping.match(query.question) if mapping is not None else None
+    if mapping is None or (auto and key is None):
+        if baseline is None:
+            baseline = hybrid.search(query.question, translation_id=query.translation_id, k=query.k)
+        ranked, context, selection = reference_search(hybrid, query, baseline)
+        if auto:
+            selection.auto_route = "reference" if selection.applied else "hybrid"
+            selection.catalog_size = len(mapping.labels)
+        return ranked, context, selection
     args = query.model_dump(include={"question", "translation_id", "k"})
-    key = mapping.match(query.question)
     applied = key is not None and (query.strategy != "expand" or
                                    mapping.alternative(key, query.question) is not None)
     if applied:
-        chunks = EventHybrid(hybrid, mapping, query.strategy).search(**args)
+        chunks = EventHybrid(hybrid, mapping, "weighted" if auto else query.strategy).search(**args)
     else:
         chunks = hybrid.search(**args) if baseline is None else baseline
     selection = Selection(matched=key is not None, draft_match=key in mapping.drafts,
                           catalog_size=len(mapping.labels), applied=applied)
     context = chunks
-    if query.event_context and applied:
+    if auto:
+        selection.auto_route = "weighted"
+    if applied and (query.event_context or (auto and "event_context" not in query.model_fields_set)):
         tokenizer = hybrid.dense_retriever.embeddings.model.tokenizer
         restored = restore_event(chunks, mapping.by_id[key], mapping.ranges[key],
                                  lambda t: len(tokenizer.encode(t, add_special_tokens=False, truncation=False)))

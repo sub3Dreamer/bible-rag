@@ -44,8 +44,11 @@ def check(stages, generate=False):
             wait_for(lambda: js("document.readyState==='complete' && !!document.querySelector('#comparison')"))
             stages.append("page")
             assert js("document.querySelector('#scope').value === 'all'")
+            assert js("document.querySelector('#strategy').value === 'auto'")
             js("document.querySelector('#examples button:last-child').click(); true")
             assert js("!!document.querySelector('#question').value")
+            js("document.querySelector('#strategy').value='route';"
+               "document.querySelector('#strategy').dispatchEvent(new Event('change')); true")
             for i in range(3):
                 stages.append(f"compare-{i}")
                 js(f"document.querySelector('#scope').selectedIndex={i % 2}")
@@ -64,10 +67,18 @@ def check(stages, generate=False):
             js("document.querySelector('#close-viewer').click(); true")
             assert js("!document.querySelector('dialog').open")
             if generate:
+                stages.append("auto")
+                js("document.querySelector('#strategy').value='auto';"
+                   "document.querySelector('#strategy').dispatchEvent(new Event('change'));"
+                   "document.querySelector('button[value=compare]').click(); true")
+                wait_for(lambda: js("document.querySelector('form').getAttribute('aria-busy') === 'false'"), 45)
+                assert js("document.querySelector('article:last-child .auto-route').textContent.includes('가중 RRF')")
+                assert js("document.querySelector('article:last-child .event-context a').textContent.includes('25–37')")
                 stages.append("generate")
                 js("document.querySelector('button[value=experiment]').click(); true")
                 wait_for(lambda: js("document.querySelector('form').getAttribute('aria-busy') === 'false'"), 45)
-                assert js("document.querySelectorAll('article:last-child .retrieved a').length === 4")
+                assert js("document.querySelectorAll('article:last-child .retrieved a').length === 5")
+                assert js("document.querySelector('article:last-child .auto-route').textContent.includes('가중 RRF')")
                 assert js("document.querySelector('article:last-child .event-context a').textContent.includes('25–37')")
                 assert js("!!document.querySelector('article:last-child .draft-warning')") == preview["draft_match"]
                 rows = client.get(url + "/v1/metrics").json()["requests"]
@@ -82,6 +93,22 @@ def check(stages, generate=False):
                 cited = js("document.querySelectorAll('article:last-child > ul a').length")
                 assert bool(cited) == (status == "answered")
                 stages.append(cited)
+                stages.append("reference")
+                js("document.querySelector('#question').value='선한 사마리아인 비유를 알려주세요';"
+                   "document.querySelector('#strategy').value='reference';"
+                   "document.querySelector('#strategy').dispatchEvent(new Event('change')); true")
+                assert js("document.querySelector('#scope').disabled && document.querySelector('#event-context').disabled")
+                for button in ("compare", "experiment"):
+                    js(f"document.querySelector('button[value={button}]').click(); true")
+                    wait_for(lambda: js("document.querySelector('form').getAttribute('aria-busy') === 'false'"), 45)
+                    assert js("document.querySelector('article:last-child .reference-hint').textContent.includes('10:30–37')")
+                    assert js("!document.querySelector('article:last-child .event-context')")
+                    assert js("document.querySelector('#scope').disabled")
+                    selector = ".comparison-grid section:last-child" if button == "compare" else ".retrieved"
+                    assert js(f"document.querySelectorAll('article:last-child {selector} a').length === 5")
+                js("document.querySelector('#strategy').value='route';"
+                   "document.querySelector('#strategy').dispatchEvent(new Event('change')); true")
+                assert js("!document.querySelector('#scope').disabled && !document.querySelector('#event-context').disabled")
         return ids
 
 

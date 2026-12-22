@@ -1005,3 +1005,15 @@ python -B -m scripts.benchmark_query_expansion 기본 JSON, --structured(책 코
 별도 선한 사마리아인 사례는 기본 및 두 재작성 조건에서 Top50 누락. 장절 단독은 2회 모두 LUK 10:30–37 추정, 5절 청크로 26–40 확보, 목표 13절 중 12절 포함. 장절 단독 dev에서 28건 제안 중 22건 정답 중첩, 15건 전체 포함. q008/018/019/021/027 신규 적중, 기존 적중 유지. q011/012/015/016/028 최초 관련 순위 하락. 미수록 2건 모두 장절 제안 없음. 생성·보류 평가는 미실행. P95 증가 20% 기준 초과, 6개 장절 불일치로 서비스 미적용. 12-7 별도 유지.
 
 tests/test_query_expansion.py 11개 추가. 전체 검사 중 시간 제한 테스트 1건 실패 후 해당 테스트 2건 단독 통과, 전체 재실행 427개 통과(32.70초). 실패 원인 미확정.
+
+## 2026-12-22 8012 로컬 LLM 장절 추정 + Hybrid 웹 비교
+
+app/rag/query_expansion.py 및 local_ollama.py로 벤치마크의 장절 추정과 루프백 호출 코드를 분리했다. scripts/compare_web.py에 reference 전략 추가. app/web/comparison.html과 assets/app.js에서 검색 비교와 실험 답변에만 적용한다. 장절 추정은 9B 고정, 실제 로컬 KRV 청크를 검증된 답변 경로에 전달한다. 사건 목록과 복원 설정은 무시한다. 미제안·잘못된 범위·추정 통신 실패 시 기본 순위 복귀. 8000 및 기본 Hybrid·인덱스·평가 데이터 변경 없음.
+
+전체 pytest 431개 통과(38.50초). scripts.check_compare_web --generate 실제 Chrome과 Ollama 검사 통과. 8012 재시작 후 선한 사마리아인 요청으로 두 API 확인. 기본 Top5 목표 누락, 추정 10:30–37, 실험 순위 1~3위 LUK 10:26–40. 답변 answered, 출처 26–30 및 31–35. 목표 25절 누락 및 인용 범위 제한에 유의. 의미 정확성과 웹 지연 재평가는 수행하지 않았다. 직전 독립 실험의 최초 정답 순위 하락 및 지연 증가 위험 유지. 사용 방법은 docs/domain_catalog_v1.md 참고.
+
+## 2026-12-22 8012 자동 검색
+
+scripts/compare_web.py에서 기존 가중 RRF, 사건 복원과 장절 추정 경로를 재사용한다. app/web/comparison.html과 assets/app.js는 실험 방식 초기값 auto 및 실제 경로를 표시한다. 상단 기본 Hybrid와 8000, 기존 수동 모드는 유지했다. docs/domain_catalog_v1.md 참고. tests/test_compare_web.py와 scripts/check_compare_web.py 보강. pytest 434개 통과(38.33초), Chrome --generate 통과. 실제 8012 /v1/experiment/ask에서 선한 사마리아인 질문은 weighted, restored, answered, 출처 krv:LUK:10:25-37.
+
+Windows Python 3.12.15, RTX 4060, Ollama qwen3.5:9b, 기존 v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. /v1/compare strategy=auto, include_drafts=true, event_context=true, Exact E5-small + BM25 RRF 50/10/5. dev 30문항 1회 실제 재검색. 답변 가능 28건 전부 reference 경로. Hit@5 27/28, MRR .8512, Range .9464, Verse .9238, Full 24/28. 기존 장절 단독 결합과 동일하고 기본 Hybrid 대비 Hit +5, Full +11. 비교 API 왕복 평균/P50/P95 1312/1347/1428ms. 답변 불가 2건은 hybrid로 복귀했으며 생성 미평가. 사건 매칭 문항이 없어 자동 분기의 추가 효과는 평가할 수 없다. 장절 오추정과 지연 위험 유지. 기존 12-7 별도.
