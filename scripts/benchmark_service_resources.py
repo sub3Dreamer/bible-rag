@@ -10,6 +10,7 @@ from statistics import mean
 import subprocess
 import sys
 from threading import Event, Thread
+from app.rag.model_config import DEFAULT_MODEL
 from time import perf_counter
 from unittest.mock import patch
 
@@ -96,7 +97,7 @@ def run():
             raise ValueError("Unexpected answer status")
         return elapsed, status
 
-    model = "qwen2.5:3b"
+    model = DEFAULT_MODEL
 
     def resident():
         return next((m for m in local_api("/api/ps")["models"] if m["name"] == model), None)

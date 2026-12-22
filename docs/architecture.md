@@ -11,7 +11,7 @@ flowchart TD
     Dense --> RRF["RRF · Top 5"]
     BM25 --> RRF
     RRF --> Search["구절 검색 응답"]
-    RRF --> Ollama["Ollama · Qwen2.5 3B"]
+    RRF --> Ollama["Ollama · Qwen3.5 9B"]
     Ollama --> Verify["인용 검증"]
     Verify --> Answer["답변과 출처 또는 보류"]
 ```

@@ -11,6 +11,7 @@ from statistics import mean
 from time import perf_counter
 from types import SimpleNamespace
 from unittest.mock import patch
+from app.rag.model_config import DEFAULT_MODEL
 
 from app.ingestion.loader import load_jsonl
 from app.rag.evaluator import evaluate_question
@@ -83,7 +84,7 @@ def run(live):
     target = RESULTS / f"service_{mode}_dev_{now:%Y%m%d_%H%M%S_%f}.json"
     with target.open("x", encoding="utf8") as f:
         json.dump(dict(rows=rows, summary=summary, mode=mode, timestamp=now.isoformat(),
-                       model="qwen2.5:3b" if live else None, python=platform.python_version(),
+                       model=DEFAULT_MODEL if live else None, python=platform.python_version(),
                        dataset_sha256=BASE_HASH, reference=REFERENCE, repeats=1,
                        dense="exact", candidate_k=50, rrf_k=10, top_k=5), f, indent=2)
     return target.name, summary

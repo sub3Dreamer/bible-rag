@@ -3,7 +3,9 @@ import json
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 
-QWEN3_MODELS = ("qwen3:8b", "qwen3.5:4b", "qwen3.5:9b")
+from app.rag.model_config import DEFAULT_MODEL
+
+QWEN3_MODELS = ("qwen3:8b", "qwen3.5:4b", DEFAULT_MODEL)
 
 
 class InvalidGeneration(ValueError):
@@ -11,7 +13,7 @@ class InvalidGeneration(ValueError):
 
 
 class BibleGenerator:
-    def __init__(self, model_name: str = "qwen2.5:3b", *, http_timeout: float | None = None):
+    def __init__(self, model_name: str = DEFAULT_MODEL, *, http_timeout: float | None = None):
         client_options = {} if http_timeout is None else {
             "client_kwargs": {"timeout": http_timeout, "trust_env": False},
         }

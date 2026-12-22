@@ -14,6 +14,7 @@ from unittest.mock import patch
 from app.ingestion.loader import load_jsonl
 from app.rag.evaluator import evaluate_question
 from app.rag.generator import QWEN3_MODELS
+from app.rag.model_config import DEFAULT_MODEL
 from app.rag.verse_selection import InvalidReference, select_verses
 from scripts.answer_quality import quality_summary, queue_review, review
 from scripts.benchmark_bm25_tokenizers import RESULTS, REFERENCE
@@ -200,7 +201,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         with open(os.devnull, "w") as sink, redirect_stdout(sink), redirect_stderr(sink):
-            filename, results = run(args.compare_selection, args.quality, models=args.model,
+            filename, results = run(args.compare_selection, args.quality, models=args.model or [DEFAULT_MODEL],
                                     event_probe=args.event_probe)
     except Exception as exc:
         raise SystemExit(f"Generator benchmark failed ({type(exc).__name__})") from None

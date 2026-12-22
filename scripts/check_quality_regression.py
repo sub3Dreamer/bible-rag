@@ -1,4 +1,4 @@
-"""Compare the default local service with the pinned stage 8-6 dev run."""
+"""Replay the historical 3B service against the pinned stage 8-6 dev run."""
 from contextlib import redirect_stderr, redirect_stdout
 import json
 import os
@@ -34,6 +34,8 @@ def run():
     reference = baseline["results"][MODEL]
     previous = reference["rows"]["baseline"]
     service, dev, expected = prepare_dev()
+    from app.rag.generator import BibleGenerator
+    service.generator = BibleGenerator(model_name=MODEL)
     local_api("/api/generate", dict(model=MODEL, prompt="", stream=False))
     info = next(m for m in local_api("/api/ps")["models"] if m["name"] == MODEL)
     if info["digest"] != reference["digest"] or service.generator.llm.model != MODEL:

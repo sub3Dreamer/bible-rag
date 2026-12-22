@@ -27,7 +27,7 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 | BM25 | 프로젝트 루트 기준 `data/processed/krv_chunks.jsonl` |
 | Exact Dense | `data/chroma_local`의 `bible_krv_e5_small_ef500` 컬렉션. BM25와 동일한 청크 버전 사용 |
 | 임베딩 | 현재 사용자 캐시에 `intfloat/multilingual-e5-small` 준비. CPU 및 오프라인 로딩 |
-| 생성 | 로컬 Ollama 0.40.22에서 `qwen2.5:3b` 사용. 주소는 `127.0.0.1:11434` |
+| 생성 | 로컬 Ollama 0.40.25에서 `qwen3.5:9b` 사용. 주소는 `127.0.0.1:11434` |
 | 통합 점검 | 고정 해시의 v3 dev 데이터 필요. 브라우저 점검은 Windows Chrome 추가 필요 |
 
 승인된 로컬 자산을 준비한 뒤 `python -B -m scripts.check_api`로 검색과 JSON·SSE 응답을 확인한다. 서비스는 `python -B -m app.api.main`으로 시작하고 브라우저에서 `http://127.0.0.1:8000/`을 연다. 종료는 Ctrl+C다. 8-6 비교용 비식별 결과 파일은 품질 회귀 검사에서 별도로 사용한다.
@@ -35,7 +35,7 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 ### 새 복제본에서 첫 실행
 
 1. [데이터 출처와 이용 조건](licenses.md)을 확인하고 프로젝트가 사용하는 개역한글 JSONL을 로컬 `data/raw/krv/krv_holybible.jsonl`에 준비한다. GitHub의 현재 브랜치에는 이 입력 파일이 없다.
-2. `intfloat/multilingual-e5-small`과 Ollama의 `qwen2.5:3b`를 로컬에 준비한다. 인덱스 생성 전에 E5 모델 캐시가 준비됐는지 확인한다.
+2. `intfloat/multilingual-e5-small`과 Ollama의 `qwen3.5:9b`를 로컬에 준비한다. 인덱스 생성 전에 E5 모델 캐시가 준비됐는지 확인한다.
 3. 저장소 루트에서 아래 앞 두 명령으로 정규화와 검증을 실행한다. 검증 출력에서 오류 0건과 예상 구절 수 31,101개를 확인한 뒤 나머지 두 명령으로 청크와 로컬 인덱스를 만든다. 검증 도구는 오류와 구절 수 차이를 출력한다.
 
 ```powershell

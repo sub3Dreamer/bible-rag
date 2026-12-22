@@ -1,7 +1,8 @@
 """Question-only Ollama retrieval hints shared by the local lab and benchmark."""
 import json
 
-MODEL = "qwen3.5:9b"
+from app.rag.model_config import DEFAULT_MODEL as MODEL
+
 PROMPT = """한국어 개역한글 검색용 질문 분석기입니다. 질문에 답하지 말고 JSON 객체 하나만 출력하세요.
 rewrite에는 원래 의도를 유지하며 본문에 등장할 법한 인물, 행동, 구체적 표현으로 바꾼 검색문 한 문장만 쓰세요.
 확실하게 특정할 수 있는 대표 본문 한 곳이 있을 때만 reference에 book(영문 대문자 USFM 코드), chapter, start, end(양의 정수, 동일 장)를 넣으세요.

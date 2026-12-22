@@ -14,7 +14,8 @@
 
 | 용도 | 배포처의 라이선스 표시 |
 |---|---|
-| 기본 생성 [Qwen2.5 3B](https://ollama.com/library/qwen2.5:3b) | Qwen Research License |
+| 기본 생성·장절 추정 Qwen3.5 9B | 배포 전 사용 모델의 약관 확인 필요 |
+| 과거 기준선 [Qwen2.5 3B](https://ollama.com/library/qwen2.5:3b) | Qwen Research License |
 | 비교·자동 채점 [Qwen2.5 7B](https://ollama.com/library/qwen2.5:7b) | Apache-2.0 |
 | 기본·비교 임베딩 [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), [base](https://huggingface.co/intfloat/multilingual-e5-base) | MIT |
 | 비교 재정렬 [mmarco-mMiniLMv2-L12-H384-v1](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) | Apache-2.0 |

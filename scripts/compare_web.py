@@ -16,6 +16,7 @@ from app.rag.domain_metadata import name_key
 from app.rag.event_retriever import EventHit, REQUEST_END
 from app.rag.query_expansion import expand, prioritize, resolve
 from app.rag.local_ollama import local_api
+from app.rag.model_config import DEFAULT_MODEL
 
 
 class ComparisonQuery(Query):
@@ -200,7 +201,7 @@ def generate_experiment(service, mappings, query):
     return ExperimentAnswer(verified=verified, retrieved=retrieved, reason=reason, **selection.model_dump())
 
 
-COMPARISON_MODEL = "qwen3.5:9b"
+COMPARISON_MODEL = DEFAULT_MODEL
 
 
 def create_comparison_app(factory=None, mapping_factory=build_mapping, *, model_name=COMPARISON_MODEL):

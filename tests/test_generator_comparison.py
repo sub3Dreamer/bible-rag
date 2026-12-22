@@ -9,6 +9,12 @@ from app.rag.generator import BibleGenerator, QWEN3_MODELS
 from scripts.benchmark_generators import evaluate_one, summarize
 
 
+def test_service_and_reference_defaults():
+    from app.rag.query_expansion import MODEL
+    from scripts.compare_web import COMPARISON_MODEL
+    assert BibleGenerator().llm.model == COMPARISON_MODEL == MODEL == "qwen3.5:9b"
+
+
 @pytest.mark.parametrize("model", QWEN3_MODELS)
 def test_qwen3_json_generation(model):
     llm = BibleGenerator(model).llm

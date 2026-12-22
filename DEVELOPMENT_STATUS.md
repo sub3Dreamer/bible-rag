@@ -1017,3 +1017,13 @@ app/rag/query_expansion.py 및 local_ollama.py로 벤치마크의 장절 추정�
 scripts/compare_web.py에서 기존 가중 RRF, 사건 복원과 장절 추정 경로를 재사용한다. app/web/comparison.html과 assets/app.js는 실험 방식 초기값 auto 및 실제 경로를 표시한다. 상단 기본 Hybrid와 8000, 기존 수동 모드는 유지했다. docs/domain_catalog_v1.md 참고. tests/test_compare_web.py와 scripts/check_compare_web.py 보강. pytest 434개 통과(38.33초), Chrome --generate 통과. 실제 8012 /v1/experiment/ask에서 선한 사마리아인 질문은 weighted, restored, answered, 출처 krv:LUK:10:25-37.
 
 Windows Python 3.12.15, RTX 4060, Ollama qwen3.5:9b, 기존 v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. /v1/compare strategy=auto, include_drafts=true, event_context=true, Exact E5-small + BM25 RRF 50/10/5. dev 30문항 1회 실제 재검색. 답변 가능 28건 전부 reference 경로. Hit@5 27/28, MRR .8512, Range .9464, Verse .9238, Full 24/28. 기존 장절 단독 결합과 동일하고 기본 Hybrid 대비 Hit +5, Full +11. 비교 API 왕복 평균/P50/P95 1312/1347/1428ms. 답변 불가 2건은 hybrid로 복귀했으며 생성 미평가. 사건 매칭 문항이 없어 자동 분기의 추가 효과는 평가할 수 없다. 장절 오추정과 지연 위험 유지. 기존 12-7 별도.
+
+## 2026-12-22 README 실행 환경 및 평가 결과 정리
+
+README.md에 8000 Qwen2.5 3B와 8012 Qwen3.5 9B의 역할, 준비 자산, 자동 검색 사용법, 검색 평가와 생성 모델 5종 비교를 구분해 기록했다. docs/domain_catalog_v1.md의 버튼명, 목록 수와 미일치 처리를 갱신했다. README 내부 링크 7개와 실행 모듈 8개의 경로를 확인했다. 문서만 변경하여 기존 측정치를 인용했고 서비스 및 성능 테스트는 재실행하지 않았다.
+
+## 2026-12-22 로컬 Ollama 모델 정리
+
+요청에 따라 qwen2.5:3b, qwen2.5:7b, qwen3:8b, qwen3.5:4b 삭제. ollama list에서 qwen3.5:9b 56671c2ab938 6.6GB만 확인했다. 삭제 태그의 표시 용량 합계는 약 15.1GB이며 실제 디스크 차이는 측정하지 않았다. app/rag/model_config.py의 DEFAULT_MODEL을 8000·8012 기본 생성, 장절 추정, 서비스 측정과 생성 비교 CLI 기본 실행에서 공유한다. 기존 실험 재현용 모델 지정과 기록은 보존했다. 8-6 회귀 검사에는 3B를 명시적으로 주입하며 이전 비교·채점에는 해당 모델의 재설치가 필요하다.
+
+pytest 434개 통과, 1개 건너뜀(37.47초). Tk 검토 및 생성 모델 테스트 파일 재실행 19개 통과. scripts.check_api 실제 로컬 9B로 q003 출처 1건, q025 보류 및 JSON·SSE 확인. 검색 및 인덱스 변경 없음. 성능 재측정과 과거 모델 비교 재실행은 생략했다.
