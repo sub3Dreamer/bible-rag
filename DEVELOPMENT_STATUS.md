@@ -1097,3 +1097,10 @@ tests/test_ablation.py 7개 통과. 최초 전체 실행 1개 실패(요약 출�
 기존 정답 절과 겹친 h016·h018을 평가 전 교체했다. 별칭·서술·혼동·복합·답변 불가 각 6개, 총 30건에서 자동 검사 오류 0건. 구조와 범위 검증만 수행했으며 의미 정확성은 사람 검토가 필요하다. 기존 v3 test는 중복 검사 외에 사용하지 않았다. 실제 holdout 검색·생성·점수 측정, 서비스·인덱스 변경 없음. 12-7의 기준 미충족 상태를 유지하고 고정 후 진단 전용으로 평가한다.
 
 pytest 455개 통과, 1개 건너뜀(37.27초). 합성 검토 데이터로 승인·수정·반려·고정·변경 감지·재실행 거부를 점검했다. 실제 로컬 검토 창 실행을 확인했다. 검토 후 30개 승인과 고정, 일회성 평가 및 해석이 남았다.
+## 2026-12-23 12-9 서비스 통합 전 회귀 점검
+
+12-8 승인 0/30건, 미고정 상태에서 평가 문항을 사용하지 않는 기존 테스트만 실행했다. FastAPI 요청과 SSE 검증 전 응답 차단, 캐시 격리 및 만료, 실험 검색 폴백, 그래프 재시도 등 102개 통과(4.83초). 12-7의 채택 조건 미충족으로 기본값을 유지했다. 실제 Chrome → FastAPI → Ollama, 뷰어와 출처 링크 동작, 검색 품질과 지연은 이번 점검으로 확인할 수 없다.
+
+```powershell
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests/test_api.py tests/test_api_runtime.py tests/test_api_streaming.py tests/test_compare_web.py tests/test_rag_graph.py tests/test_graph_retries.py --tb=no
+```
