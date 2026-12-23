@@ -103,10 +103,11 @@ def context(hits, mode, builder, mapping, key):
     return passages, tokens, "original"
 
 
-def contexts(name, first, dev, builder, mapping, inputs):
-    modes = ["top5", "parent"]
-    if name in ("metadata", "weighted", "auto"):
-        modes.append("event")
+def contexts(name, first, dev, builder, mapping, inputs, *, modes=None):
+    if modes is None:
+        modes = ["top5", "parent"]
+        if name in ("metadata", "weighted", "auto"):
+            modes.append("event")
     report = {}
     for mode in modes:
         rows, keys = [], {}

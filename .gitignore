@@ -43,3 +43,5 @@ models/
 # OS
 .DS_Store
 Thumbs.db
+# Local blind evaluation and review history
+/data/evaluation/holdout_v1/
