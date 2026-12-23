@@ -44,12 +44,16 @@ def cohort(review, raw, notes):
                  types=Counter(e.event_type for e in selected)))
 
 
-def probes(entries):
+def label_probes(entries):
     for e in entries:
         yield "title", e.title, e.event_id
         for alias in e.aliases:
             yield "alias", alias, e.event_id
         yield "sentence", f"{e.title}에 대해 알려줘", e.event_id
+
+
+def probes(entries):
+    yield from label_probes(entries)
     # Handwritten development probes, separate from v3 and never indexed.
     descriptions = {
         "flood": "비가 내릴 때 동물들과 배 안에서 살아남은 가족은?",
@@ -73,6 +77,10 @@ def probes(entries):
         raise ValueError("Unexpected pilot cohort")
     for key, query in descriptions.items():
         yield "description", query, key
+    yield from negative_probes()
+
+
+def negative_probes():
     for kind, queries in {
         "ambiguous": ("사랑", "기도", "마리아", "요한", "성전", "믿음"),
         "multiple": ("노아의 홍수와 주기도문", "달란트 비유와 겨자씨 비유를 비교해줘"),
