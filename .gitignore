@@ -45,3 +45,4 @@ models/
 Thumbs.db
 # Local blind evaluation and review history
 /data/evaluation/holdout_v1/
+/data/evaluation/generation_v12/

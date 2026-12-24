@@ -1119,3 +1119,9 @@ python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mo
 - python -B -m scripts.check_browser 통과. 실제 Chrome 검색 5건, 답변 링크 1건 및 구절 뷰어, 보류 링크 0건.
 - python -B -m scripts.check_compare_web --generate 통과. 선한 사마리아인 사건 가중 RRF, LUK 10:25–37 복원 및 13절 뷰어, 답변 출처 1건, 장절 추정 경로 확인. 이 사례는 사건 경로의 동작 확인이며 개별 인용이 전체 범위를 포함한다는 뜻은 아니다.
 - 세 실행의 Python 소켓 감사 차단 건수 0. OS 전체 트래픽은 측정하지 않았다. 위 12-9 사전 점검 명령 재실행 102개 통과(7.27초). 검증 전 SSE 응답 차단, 캐시 만료·분리, LangGraph 선택 경로는 모의 테스트로 확인했다.
+
+## 2026-12-24 12-10 반복 생성 및 최종 자동 회귀
+
+[검증 방법과 문항별 한계](docs/experiments.md). scripts/check_generation_v12.py와 합성 테스트를 추가했다. 기존 생성·검증·채점 도구를 재사용해 현재 9B의 두 경로에서 3문항씩 2회 생성, 동일 생성물 2회 자체 채점. 로컬 실행 20261224-110000-737370에서 양쪽 인용 검증 각각 6/6, 인용 청크 전체 범위 확보 각각 2/6. q024·q010·q003 과거 이슈의 해결을 단정하지 않는다. 사람 판정은 별도 집계한다.
+
+python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests scripts/test_evaluator.py --tb=no 실행 결과 457개 통과(49.08초). 기본 서비스, 모델, 인덱스, 기존 평가셋 변경 없음.

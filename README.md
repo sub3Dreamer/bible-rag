@@ -108,3 +108,7 @@ python -B -m scripts.benchmark_generators --model qwen3.5:9b --event-probe
 ## 데이터 출처와 이용 조건
 
 **성경전서 개역한글판 (대한성서공회)** · 데이터 제공 [crizin/bible-db](https://github.com/crizin/bible-db). 배포 전에는 데이터와 실제 사용 모델의 이용 조건을 각각 확인하세요. [라이선스 점검과 배포 전 확인 사항](docs/licenses.md)
+
+## 12단계 검색 검증 결과
+
+[독립 평가](docs/holdout_v1.md)에서 답변 가능한 24건의 Hit@5는 기본 Hybrid 11건, 자동 검색 20건입니다. 전체 범위 확보는 4건에서 12건으로 늘었고 양쪽 모두 답변 불가 6건을 보류했습니다. 검색 P95가 54.40ms에서 1058.12ms로 늘어 기본값은 유지합니다. 두 경로 모두 Qwen3.5 9B로 답변을 생성합니다. [실험 경로 구조](docs/architecture.md)와 [반복 생성 검증](docs/experiments.md)에서 검색 적중과 답변 품질을 구분합니다.
