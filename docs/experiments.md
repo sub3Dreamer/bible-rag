@@ -54,13 +54,13 @@ test에서 검색 적중과 생성 문맥의 전체 커버리지가 각각 3건 
 
 ## 서비스 비용과 재현
 
-Windows Python 3.12.15, Ollama 0.40.22, RTX 4060에서 FastAPI ASGI 순차 질의를 3회 측정했다. 모델 미적재 첫 응답은 5.27초와 8.27초였고, 후자의 Ollama 보고 적재 시간은 6.62초였다. 적재 후 dev 30건 전체 P95는 3.50~4.75초, 검색 P95는 39.48~43.00ms였다. Python/Ollama 작업 집합 표본 최대는 1,399/85MiB, Ollama 보고 모델 VRAM은 2,063MiB였다. 이 측정은 동시 부하나 브라우저 지연을 포함하지 않는다. [자원 벤치마크](../scripts/benchmark_service_resources.py)
+Windows Python 3.12.15, Ollama 0.40.22, GPU 환경에서 FastAPI ASGI 순차 질의를 3회 측정했다. 모델 미적재 첫 응답은 5.27초와 8.27초였고, 후자의 Ollama 보고 적재 시간은 6.62초였다. 적재 후 dev 30건 전체 P95는 3.50~4.75초, 검색 P95는 39.48~43.00ms였다. Python/Ollama 작업 집합 표본 최대는 1,399/85MiB, Ollama 보고 모델 VRAM은 2,063MiB였다. 이 측정은 동시 부하나 브라우저 지연을 포함하지 않는다. [자원 벤치마크](../scripts/benchmark_service_resources.py)
 
 재실행에 필요한 로컬 자산은 [실행 환경 문서](environment.md)를 참고한다. 고정 test 비교에는 당시의 dev 선정 결과와 별도 실험 자산이 필요하다. 준비된 로컬 환경에서 `python -B -m scripts.benchmark_strategies`와 `python -B -m scripts.benchmark_strategies --split test`를 사용한다. 보고서는 기존 집계와 문항 ID만 인용한다. 원문과 생성 문장은 로컬 평가 과정에서 처리한다.
 
 ## 12-10 생성 회귀 검증 (2026-12-24)
 
-[독립 평가](holdout_v1.md)는 재실행하지 않았다. v3 dev에서 기존 11단계 추적 문항 3건만 사전 선택했다. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. Windows Python 3.12.15, Ollama 0.40.25, RTX 4060, Qwen3.5 9B 56671c2ab938. 기본 Hybrid 순위를 기존 Top 5와 대조하고, 각 문항에서 자동 검색의 장절 추정은 한 번 수행했다. 경로별 문맥을 고정해 기본→자동→자동→기본 순서로 생성했다. 반복 검색 성능은 [12-7](ablation_12_7.md)과 12-8에서 따로 측정했다.
+[독립 평가](holdout_v1.md)는 재실행하지 않았다. v3 dev에서 기존 11단계 추적 문항 3건만 사전 선택했다. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. Windows Python 3.12.15, Ollama 0.40.25, GPU 사용, Qwen3.5 9B 56671c2ab938. 기본 Hybrid 순위를 기존 Top 5와 대조하고, 각 문항에서 자동 검색의 장절 추정은 한 번 수행했다. 경로별 문맥을 고정해 기본→자동→자동→기본 순서로 생성했다. 반복 검색 성능은 [12-7](ablation_12_7.md)과 12-8에서 따로 측정했다.
 
 | 문항 | 기본 / 자동 인용 검증 통과 | 인용 청크 전체 범위 포함 | 기존 이슈와의 관계 |
 |---|---|---|---|

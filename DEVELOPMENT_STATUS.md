@@ -1,9 +1,13 @@
 # Bible RAG 개발 현황 및 기술 인수인계
 
-기준일 2026-12-14. 기존 대화 및 보고된 실행 결과를 정리한 스냅샷이다. 현재 로컬 저장소 HEAD와 파일 내용을 직접 확인한 것은 아니므로 Agent 첫 작업에서 코드와 대조한다.
+## 현재 실행 사양 (2026-12-24)
 
-## 프로젝트 및 환경
-- 저장소 sub3Dreamer/bible-rag. Windows VSCode, Conda bible-rag, Python 3.12.15. 회사 PC RTX4060 8GB, Ollama qwen2.5:3b GPU 실행 확인 이력. 집 PC 8GB RAM CPU 환경. 환경 차이를 기록한다.
+Windows 11 x64, Conda Python 3.12.15, pip 26.2.2, Ollama 0.40.25. 8000·8012 공통 생성 모델은 Qwen3.5 9B이며 기본 검색은 E5-small + BM25 + RRF다. BGE-M3는 별도 비교용이다. 12단계까지 검증을 마쳤으며 실험 검색은 8012에서 사용한다. [실행 안내](README.md) · [환경 및 선택 기능](docs/environment.md)
+
+이하 2026-12-14 초기 스냅샷과 이후 날짜별 개발 기록을 보존한다. 이전 모델과 당시 실험 수치는 해당 시점의 기록이다.
+
+## 초기 프로젝트 및 환경
+- 저장소 sub3Dreamer/bible-rag. Windows VSCode, Conda bible-rag, Python 3.12.15. Ollama qwen2.5:3b GPU 실행 확인 이력. 환경 차이를 기록한다.
 - KRV 66권 31,101절, 6,703개 청크(장 내부 5절 단위). ID 예: krv:PSA:23:1-5. SQLite data/bible.db. 원문은 crizin/bible-db의 holybible JSONL 기반. 라이선스/원본 revision 확인은 남아 있다.
 - LocalE5Embeddings: intfloat/multilingual-e5-small, CPU, 384차원, query:/passage: 접두어, normalize_embeddings=True. ChromaDB 1.5.9, data/chroma_local, collection bible_krv_e5_small_ef500. 이름과 실제 설정은 다름: l2, ef_construction=100, ef_search=100(복원 예정/보고 기준), max_neighbors=16. 실제 설정 재확인 필요.
 - ExactDenseRetriever: 저장된 벡터를 읽어 ID 정렬, float64 NumPy squared L2 또는 cosine, stable argsort, 번역 필터, snapshot 방식. 인덱스 변경 후 재생성 필요. ANN 비교 옵션 유지.
@@ -719,7 +723,7 @@ scripts/diagnose_reproducibility.py 및 tests/test_diagnose_reproducibility.py �
 
 ## 2026-12-16 11-3 기본 경로 자원 및 지연
 
-`python -B -m scripts.benchmark_service_resources`로 Windows Conda Python 3.12.15, Ollama 0.40.22, RTX 4060(8188 MiB)에서 측정했다. v3 SHA-256은 11-2와 동일하다. Exact E5-small + BM25 + RRF 50/10 Top5, Qwen2.5 3B digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, 온도 0. FastAPI 기본 POST /v1/ask를 ASGI TestClient에서 순차 호출했다. 각 실행은 새 Python 프로세스에서 서비스 팩토리 초기화와 첫 q003 요청을 측정하고, 곧바로 같은 q003을 포함한 dev 30건을 한 번 실행했다. 전체 지연에는 HTTP 직렬화와 ASGI 처리가 포함된다. 브라우저, 실제 HTTP 소켓, SSE와 동시 부하는 별도다.
+`python -B -m scripts.benchmark_service_resources`로 Windows Conda Python 3.12.15, Ollama 0.40.22, GPU 환경에서 측정했다. v3 SHA-256은 11-2와 동일하다. Exact E5-small + BM25 + RRF 50/10 Top5, Qwen2.5 3B digest 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b, 온도 0. FastAPI 기본 POST /v1/ask를 ASGI TestClient에서 순차 호출했다. 각 실행은 새 Python 프로세스에서 서비스 팩토리 초기화와 첫 q003 요청을 측정하고, 곧바로 같은 q003을 포함한 dev 30건을 한 번 실행했다. 전체 지연에는 HTTP 직렬화와 ASGI 처리가 포함된다. 브라우저, 실제 HTTP 소켓, SSE와 동시 부하는 별도다.
 
 | 항목 | 첫 실행 | 두 번째 실행 | 세 번째 실행 |
 |---|---:|---:|---:|
@@ -971,7 +975,7 @@ tests/test_event_context.py 및 tests/test_compare_web.py 포함 pytest 전체 4
 
 ## 2026-12-22 12-6 후속 로컬 생성 모델 비교
 
-8012 비교 서버 기본 모델을 qwen3.5:9b로 변경. 8000과 BibleGenerator의 기본값, 기존 2개 모델 벤치마크, 검색·검증·데이터셋·인덱스는 유지. 모델 지정은 서버 시작 시에만 가능. scripts.benchmark_generators --model <태그> --event-probe로 각 모델 별도 실행. Windows 11, Python 3.12.15, i7-13700, RAM 32GB, RTX 4060 8GB, Ollama 0.40.25, 컨텍스트 4096, JSON, 온도 0, Qwen3 계열 reasoning=False. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. E5-small Exact + BM25 RRF 50/10/5, 각 실행에서 dev 30건 재검색 후 답변 가능 28건 Top5가 기준과 일치함을 검사. 모델별 1회, 3B는 추가 사전 실행도 동일 집계. test 미사용.
+8012 비교 서버 기본 모델을 qwen3.5:9b로 변경. 8000과 BibleGenerator의 기본값, 기존 2개 모델 벤치마크, 검색·검증·데이터셋·인덱스는 유지. 모델 지정은 서버 시작 시에만 가능. scripts.benchmark_generators --model <태그> --event-probe로 각 모델 별도 실행. Windows 11, Python 3.12.15, GPU 사용, Ollama 0.40.25, 컨텍스트 4096, JSON, 온도 0, Qwen3 계열 reasoning=False. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. E5-small Exact + BM25 RRF 50/10/5, 각 실행에서 dev 30건 재검색 후 답변 가능 28건 Top5가 기준과 일치함을 검사. 모델별 1회, 3B는 추가 사전 실행도 동일 집계. test 미사용.
 
 | 모델 / digest | 출처 통과 / 검증 거절 / 출처 없음 | 인용 청크 Gold 적중 / 완전 | 평균 / P50 / P95 초 | GPU 적재 GB | 별도 사건 응답 | 결과 파일 시각 |
 |---|---|---|---|---|---|---|
@@ -987,7 +991,7 @@ pytest 416개 통과(33.70초). scripts.check_compare_web --generate 첫 Chrome 
 
 ## 2026-12-22 사건 메타데이터 없는 로컬 질의 확장 실험
 
-python -B -m scripts.benchmark_query_expansion 기본 JSON, --structured(책 코드 목록과 JSON 스키마), --reference-only(코드와 스키마로 장절만 요청) 순서로 탐색. 출력 보고서 data/evaluation/results/query_expansion_20261222_105014_402098.json, 105218_167947, 105411_447624. 각 조건에서 워밍업 후 독립 재검색 및 추론 2회. Windows Python 3.12.15, i7-13700, RTX 4060, Ollama 0.40.25 qwen3.5:9b 56671c2ab938, think false, temperature 0, seed 42, 4096/256. 기존 v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8 dev 28+2. test 사용 없음. 사건 목록·원문·검색 결과·정답을 모델에 제공하지 않음. E5-small Exact + BM25 RRF 50/10/5. 결합은 원질문과 재작성 각각의 Top50에 RRF 10 적용. 장절 우선은 로컬 KRV 청크에서 범위 존재를 확인하고 해당 청크를 앞에 넣어 중복 제거. 장절 단독 조건에서는 원질문 검색 결과만 보완한다.
+python -B -m scripts.benchmark_query_expansion 기본 JSON, --structured(책 코드 목록과 JSON 스키마), --reference-only(코드와 스키마로 장절만 요청) 순서로 탐색. 출력 보고서 data/evaluation/results/query_expansion_20261222_105014_402098.json, 105218_167947, 105411_447624. 각 조건에서 워밍업 후 독립 재검색 및 추론 2회. Windows Python 3.12.15, GPU 사용, Ollama 0.40.25 qwen3.5:9b 56671c2ab938, think false, temperature 0, seed 42, 4096/256. 기존 v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8 dev 28+2. test 사용 없음. 사건 목록·원문·검색 결과·정답을 모델에 제공하지 않음. E5-small Exact + BM25 RRF 50/10/5. 결합은 원질문과 재작성 각각의 Top50에 RRF 10 적용. 장절 우선은 로컬 KRV 청크에서 범위 존재를 확인하고 해당 청크를 앞에 넣어 중복 제거. 장절 단독 조건에서는 원질문 검색 결과만 보완한다.
 
 1회차 28건. Hit 및 Full은 Top5 건수, Hit50은 융합 후 상위 50건 중 적중 수. 시간은 원질문 검색부터 해당 단계까지의 평균/P50/P95 ms로 재작성 단독은 원질문 검색 제외. 각 조건의 두 실행에서 dev Top5 순위 동일.
 
@@ -1016,7 +1020,7 @@ app/rag/query_expansion.py 및 local_ollama.py로 벤치마크의 장절 추정�
 
 scripts/compare_web.py에서 기존 가중 RRF, 사건 복원과 장절 추정 경로를 재사용한다. app/web/comparison.html과 assets/app.js는 실험 방식 초기값 auto 및 실제 경로를 표시한다. 상단 기본 Hybrid와 8000, 기존 수동 모드는 유지했다. docs/domain_catalog_v1.md 참고. tests/test_compare_web.py와 scripts/check_compare_web.py 보강. pytest 434개 통과(38.33초), Chrome --generate 통과. 실제 8012 /v1/experiment/ask에서 선한 사마리아인 질문은 weighted, restored, answered, 출처 krv:LUK:10:25-37.
 
-Windows Python 3.12.15, RTX 4060, Ollama qwen3.5:9b, 기존 v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. /v1/compare strategy=auto, include_drafts=true, event_context=true, Exact E5-small + BM25 RRF 50/10/5. dev 30문항 1회 실제 재검색. 답변 가능 28건 전부 reference 경로. Hit@5 27/28, MRR .8512, Range .9464, Verse .9238, Full 24/28. 기존 장절 단독 결합과 동일하고 기본 Hybrid 대비 Hit +5, Full +11. 비교 API 왕복 평균/P50/P95 1312/1347/1428ms. 답변 불가 2건은 hybrid로 복귀했으며 생성 미평가. 사건 매칭 문항이 없어 자동 분기의 추가 효과는 평가할 수 없다. 장절 오추정과 지연 위험 유지. 기존 12-7 별도.
+Windows Python 3.12.15, GPU 사용, Ollama qwen3.5:9b, 기존 v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. /v1/compare strategy=auto, include_drafts=true, event_context=true, Exact E5-small + BM25 RRF 50/10/5. dev 30문항 1회 실제 재검색. 답변 가능 28건 전부 reference 경로. Hit@5 27/28, MRR .8512, Range .9464, Verse .9238, Full 24/28. 기존 장절 단독 결합과 동일하고 기본 Hybrid 대비 Hit +5, Full +11. 비교 API 왕복 평균/P50/P95 1312/1347/1428ms. 답변 불가 2건은 hybrid로 복귀했으며 생성 미평가. 사건 매칭 문항이 없어 자동 분기의 추가 효과는 평가할 수 없다. 장절 오추정과 지연 위험 유지. 기존 12-7 별도.
 
 ## 2026-12-22 README 실행 환경 및 평가 결과 정리
 
@@ -1030,7 +1034,7 @@ pytest 434개 통과, 1개 건너뜀(37.47초). Tk 검토 및 생성 모델 테�
 
 ## 2026-12-23 임베딩 4종 비교 완료
 
-scripts/benchmark_e5.py 및 tests/test_benchmark_e5.py 확장. 12월 22일 small, base, bge-m3 결과를 재사용하고 23일 qwen3-embedding-06b를 완료했다. python -B -m scripts.benchmark_e5 뒤에 각 키를 하나씩 붙여 독립 프로세스에서 실행한다. 서비스 설정, Chroma, 원문 및 평가셋 변경 없음. 오프라인 로컬 검색만 사용. Windows i7-13700 RAM 32GB, Python 3.12.15, torch 2.15.0 CPU, sentence-transformers 6.3.0, numpy 2.5.4, rank-bm25 0.2.2. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 5절 청크 6703건 SHA256 cdbe2c03c28c5459345921066b90721101c503efbd600efe0a9435e38ca8ce94. dev answerable 28문항, test 제외. 정규화 float32 행렬, Exact squared L2, BM25, RRF 50/10/5. 모델별 완성 행렬 1개, 검색기별 워밍업 1회 + 독립 검색 3회. 반복 Top5 및 깊이별 재평가 대조 불일치 0건. 사건 메타데이터, 생성 모델, 장절 추정은 사용하지 않았다.
+scripts/benchmark_e5.py 및 tests/test_benchmark_e5.py 확장. 12월 22일 small, base, bge-m3 결과를 재사용하고 23일 qwen3-embedding-06b를 완료했다. python -B -m scripts.benchmark_e5 뒤에 각 키를 하나씩 붙여 독립 프로세스에서 실행한다. 서비스 설정, Chroma, 원문 및 평가셋 변경 없음. 오프라인 로컬 검색만 사용. Windows, Python 3.12.15, torch 2.15.0 CPU, sentence-transformers 6.3.0, numpy 2.5.4, rank-bm25 0.2.2. v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 5절 청크 6703건 SHA256 cdbe2c03c28c5459345921066b90721101c503efbd600efe0a9435e38ca8ce94. dev answerable 28문항, test 제외. 정규화 float32 행렬, Exact squared L2, BM25, RRF 50/10/5. 모델별 완성 행렬 1개, 검색기별 워밍업 1회 + 독립 검색 3회. 반복 Top5 및 깊이별 재평가 대조 불일치 0건. 사건 메타데이터, 생성 모델, 장절 추정은 사용하지 않았다.
 
 E5 기존 query/passage 형식과 로컬 버전 유지. BAAI/bge-m3 5617a9f61b028005a4858fdac845db406aefb181은 접두어 없이 Dense만 사용. Qwen/Qwen3-Embedding-0.6B 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3은 질의에만 영문 지시문, 왼쪽 패딩 및 마지막 토큰 풀링. BF16 정규화 오차로 검증이 실패하여 FP32 연산으로 변경했다. 전날 중단 시 완성 행렬이 없어 100개 단위 체크포인트를 추가하고 처음부터 재측정했다. 이번 Qwen 실행은 캐시 재사용 0건. 이후 같은 체크포인트를 쓰면 인덱싱 시간 직접 비교 불가. 모델이나 문서 인코딩 설정 변경 시 캐시 키도 변경해야 한다.
 
@@ -1070,7 +1074,7 @@ E5-small은 기본 검색, BGE-M3는 독립 비교 실험으로 유지한다. �
 
 python -B -m scripts.benchmark_dual_hybrid 실행. E5-small(384차원)과 BGE-M3(1024차원)의 기존 독립 행렬을 읽기 전용으로 재사용했다. 차원이 다른 벡터는 각각 Exact L2 검색하고 청크 ID로 순위를 결합했다. 의미 검색과 어휘 검색의 총 가중치를 같게 유지하도록 첫 실험에서 E5-small, BGE-M3, BM25 순으로 0.5, 0.5, 1을 선택했다. 각 50개 후보, RRF 상수 10, 중복 제거 후 Top5. 단독 조건도 각각 BM25 포함. CPU 순차 실행, 사건 목록·장절 추정·생성 미사용. 8000과 8012의 기본 검색 및 서비스 인덱스 변경 없음.
 
-Windows 11, i7-13700, Python 3.12.15. v3 dev 답변 가능 28문항 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 기존 6703청크 SHA256 cdbe2c03c28c5459345921066b90721101c503efbd600efe0a9435e38ca8ce94. test 미사용. 경로별 워밍업 1회 및 독립 검색 3회. 단독 두 경로는 기존 보고서와 Top5 순위 일치, 세 경로 모두 반복 간 순위 변화 0건. data/evaluation/results/dual_hybrid_dev_20261223_111429_069843.json에 집계와 ID·순위 보존.
+Windows 11, Python 3.12.15. v3 dev 답변 가능 28문항 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 기존 6703청크 SHA256 cdbe2c03c28c5459345921066b90721101c503efbd600efe0a9435e38ca8ce94. test 미사용. 경로별 워밍업 1회 및 독립 검색 3회. 단독 두 경로는 기존 보고서와 Top5 순위 일치, 세 경로 모두 반복 간 순위 변화 0건. data/evaluation/results/dual_hybrid_dev_20261223_111429_069843.json에 집계와 ID·순위 보존.
 
 | 임베딩 + BM25 | Hit@5 | MRR | Range | Verse | Full@5 | 평균/P50/P95 ms |
 |---|---:|---:|---:|---:|---:|---|
@@ -1141,3 +1145,7 @@ python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mo
 [실험 구성·수치·한계](docs/experiments.md). 재확인 후 비교 앱 승인 전용 78건으로 새 진단 32건을 실행했다. 사건명 연결 12/20, 대조군 오연결 0/12. 가중 RRF Hit 7→14, Full 6→11. 기존 12-8 결과와 합산하지 않았다. 자동 검색이나 가중 RRF를 기본값으로 채택하지 않았다. git에 로컬 본문과 검토 이력은 포함하지 않는다.
 
 전체 pytest 458개 통과, Tk 표시 문제로 1개 건너뜀(49.24초). 데스크톱 검토 테스트 묶음은 첫 실행에서 설정 오류 후 임시 경로 분리 시 19개 통과, 같은 1개 건너뜀. python -B -m pytest -q -rs --disable-plugin-autoload -p no:cacheprovider tests/test_domain_review.py::test_review_note_preview --tb=line 개별 실행 1개 통과.
+
+## 2026-12-24 실행 사양 및 의존성 대조
+
+README와 환경·라이선스 문서에 모델 역할, 로컬 자산, 평가 표본별 결과를 반영했다. requirements.txt를 용도별로 정리했고 기존 138개 이름·버전은 동일하다. scripts.check_environment에서 누락·변경·추가 0건, pip check 통과. 현재 환경에서 pip install --no-index --no-cache-dir --dry-run -r requirements.txt 성공. tests/test_check_environment.py 5개 통과, README·환경·라이선스 내부 파일 링크 18개와 README 실행 모듈 8개 경로 확인. 신규 설치나 전체 회귀 재실행은 하지 않았다. 서비스와 인덱스 변경 없음.

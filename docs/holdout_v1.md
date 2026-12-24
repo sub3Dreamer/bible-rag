@@ -33,7 +33,7 @@ python -B -m scripts.holdout_review_ui
 - 고정본 SHA256 33b044bf5ac43b59827f6d42f67559080e990f7903beb2e49483c26051cd41ea
 - 사건 목록 SHA256 5c5f921890d1b99a4c5a351e0932bff26741da70580c6417c7942a9bc63e108a
 - v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8
-- Windows, Python 3.12.15, Ollama 0.40.25, RTX 4060, qwen3.5:9b 56671c2ab938, 생성 온도 0. E5-small Exact + BM25, 후보 50, RRF k=10, 사건 가중치 1.5, 문맥 예산 2048. 검색기별 워밍업 1회 후 3회 실제 검색. 답변 가능 24문항의 72회 측정으로 집계했다.
+- Windows, Python 3.12.15, Ollama 0.40.25, GPU 사용, qwen3.5:9b 56671c2ab938, 생성 온도 0. E5-small Exact + BM25, 후보 50, RRF k=10, 사건 가중치 1.5, 문맥 예산 2048. 검색기별 워밍업 1회 후 3회 실제 검색. 답변 가능 24문항의 72회 측정으로 집계했다.
 
 | 지표 | 기본 Hybrid | 자동 |
 |---|---:|---:|

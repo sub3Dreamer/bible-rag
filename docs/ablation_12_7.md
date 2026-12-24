@@ -74,6 +74,6 @@ python -B -m scripts.benchmark_ablation
 python -B -m scripts.check_ablation_controls
 ```
 
-- Python 3.12.15, i7-13700, RTX 4060 8GB, Ollama 0.40.25, qwen3.5:9b 56671c2ab938, 문맥 4096, 온도 0. 검색과 CE는 CPU. 전체 프로세스 최대 작업 집합 2,438 MiB, Ollama 9B 적재 시 VRAM 5.60 GB. 측정값은 경로별 증분이 아니다.
+- Python 3.12.15, GPU 사용, Ollama 0.40.25, qwen3.5:9b 56671c2ab938, 문맥 4096, 온도 0. 검색과 CE는 CPU. 전체 프로세스 최대 작업 집합 2,438 MiB, Ollama 9B 적재 시 VRAM 5.60 GB. 측정값은 경로별 증분이 아니다.
 - v3 SHA256 5d4deb4f828e3877de13027eb0688eaea87204f6687ce891351be0460a953ec8. 사건 명칭·범위 스냅샷 SHA256 5c5f921890d1b99a4c5a351e0932bff26741da70580c6417c7942a9bc63e108a.
 - data/evaluation/results/ablation_dev_20261223_111936_543908.json 및 ablation_controls_20261223_112345_486339.json. dev 보고서는 complete 값이 true일 때만 최종 결과로 사용한다. 생성 결과의 inputs는 generations 배열의 인덱스이다. 원문과 생성 문자열은 저장하지 않는다.

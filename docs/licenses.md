@@ -15,12 +15,13 @@
 | 용도 | 배포처의 라이선스 표시 |
 |---|---|
 | 기본 생성·장절 추정 Qwen3.5 9B | 배포 전 사용 모델의 약관 확인 필요 |
+| 오프라인 비교 임베딩 BAAI/bge-m3 | 로컬 비교 실험용. 배포 전 사용 모델의 약관 확인 필요 |
 | 과거 기준선 [Qwen2.5 3B](https://ollama.com/library/qwen2.5:3b) | Qwen Research License |
-| 비교·자동 채점 [Qwen2.5 7B](https://ollama.com/library/qwen2.5:7b) | Apache-2.0 |
+| 과거 비교·자동 채점 [Qwen2.5 7B](https://ollama.com/library/qwen2.5:7b) | Apache-2.0 |
 | 기본·비교 임베딩 [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), [base](https://huggingface.co/intfloat/multilingual-e5-base) | MIT |
 | 비교 재정렬 [mmarco-mMiniLMv2-L12-H384-v1](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) | Apache-2.0 |
 
-3B 약관 1(i)와 2조는 허용 목적을 연구·평가로 한정하고 상업적 사용 시 별도 라이선스를 요청하도록 한다. 모델이나 파생물을 제품·서비스에 포함해 제공할 때는 3조의 재배포 조건도 검토한다. 공개 시연이나 회사 서비스에 적용하기 전에 실제 운영 목적과 제공 형태를 확인한다. [Qwen 3B 약관](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE)
+3B 약관 1(i)와 2조는 허용 목적을 연구·평가로 한정하고 상업적 사용 시 별도 라이선스를 요청하도록 한다. 모델이나 파생물을 제품·서비스에 포함해 제공할 때는 3조의 재배포 조건도 검토한다. 공개 시연이나 상용 서비스에 적용하기 전에 실제 운영 목적과 제공 형태를 확인한다. [Qwen 3B 약관](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE)
 
 ## Python과 프로젝트 코드
 

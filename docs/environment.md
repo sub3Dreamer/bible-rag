@@ -22,13 +22,20 @@ python -B -m pytest -q --disable-plugin-autoload -p no:cacheprovider --import-mo
 
 ## 로컬 서비스 준비
 
+2026-12-24 기준 `requirements.txt`는 Windows x64 개발 환경 전체를 재현하기 위한 목록이다. 주석으로 나눈 그룹은 용도 안내이며 개별 설치 단위로 검증하지 않았다. 개발 도구와 과거 연동 모듈에서 사용하는 패키지도 포함한다. 로컬 웹 서비스에는 OpenAI API 키가 필요 없다. 새 환경 설치, Linux 및 GPU용 PyTorch는 이번 대조에서 검증하지 않았다.
+
 | 구성 요소 | 실행 조건 |
 |---|---|
 | BM25 | 프로젝트 루트 기준 `data/processed/krv_chunks.jsonl` |
 | Exact Dense | `data/chroma_local`의 `bible_krv_e5_small_ef500` 컬렉션. BM25와 동일한 청크 버전 사용 |
 | 임베딩 | 현재 사용자 캐시에 `intfloat/multilingual-e5-small` 준비. CPU 및 오프라인 로딩 |
-| 생성 | 로컬 Ollama 0.40.25에서 `qwen3.5:9b` 사용. 주소는 `127.0.0.1:11434` |
+| 생성 | Ollama 서버 0.40.25, Python 클라이언트 0.6.3. 기본 모델은 `qwen3.5:9b` (확인 ID `56671c2ab938`, 표시 크기 6.6GB). 주소는 `127.0.0.1:11434` |
+| 8012 비교 앱 | 8000 공통 자산과 `data/bible.db`, 사건 목록·검토 보고서·고정 승인본·로컬 검토 이력이 필요하다. 본문 복원 예산은 2,048토큰이다. [검토 환경](domain_catalog_v1.md) |
+| 임베딩 비교 | `BAAI/bge-m3`는 `models/bge-m3`에서 오프라인 로드한다. `scripts.benchmark_dual_hybrid`는 별도 실험에서 생성된 E5-small과 BGE-M3의 고정 보고서 및 행렬도 필요하다. 두 웹 서버는 E5-small만 사용한다. |
+| 수동 검토 | Python의 Tkinter와 데스크톱 세션이 필요하다. Chrome과 Tk는 requirements.txt로 설치되지 않는다. |
 | 통합 점검 | 고정 해시의 v3 dev 데이터 필요. 브라우저 점검은 Windows Chrome 추가 필요 |
+
+`scripts.check_environment`는 Python 환경만 검사한다. Ollama 서버와 모델은 `ollama --version`, `ollama list`로 확인한다. 모델 태그는 [공통 설정](../app/rag/model_config.py)과 대조한다. 이전 3B·7B 모델을 사용하는 과거 평가와 현재 9B 평가를 구분한다.
 
 승인된 로컬 자산을 준비한 뒤 `python -B -m scripts.check_api`로 검색과 JSON·SSE 응답을 확인한다. 서비스는 `python -B -m app.api.main`으로 시작하고 브라우저에서 `http://127.0.0.1:8000/`을 연다. 종료는 Ctrl+C다. 8-6 비교용 비식별 결과 파일은 품질 회귀 검사에서 별도로 사용한다.
 

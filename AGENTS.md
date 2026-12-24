@@ -9,11 +9,11 @@
 ## 보안 및 권한
 - 런타임 임베딩, 검색, 생성은 로컬 우선. 문서 원문, 검색 컨텍스트를 외부 LLM/API로 전송하지 않는다. 외부 API 기반 구현을 기본 경로로 바꾸지 않는다.
 - Codex 자체는 클라우드 서비스다. Agent는 .env, 인증정보, data/raw, data/processed, data/chroma*, SQLite DB, 모델 파일, 원문 포함 평가 결과를 직접 읽거나 채팅에 출력하지 않는다. 평가에는 원문 없는 집계·ID·순위·시간만 노출하는 로컬 스크립트를 사용한다. 명령 실행 출력도 동일하게 제한한다. 필요한 경우 사용자에게 로컬 실행과 비식별 결과 제공을 요청한다.
-- .gitignore와 이 문서는 접근 통제 장치가 아니다. 회사 보안 정책과 실제 sandbox/권한을 사용자가 확인해야 한다. 외부 통신, 패키지 설치, 모델 다운로드, 프로젝트 외부 변경, 권한 상승은 사전 승인 필요. 로컬 Ollama 접근도 환경 권한에 따라 승인받는다.
+- .gitignore와 이 문서는 접근 통제 장치가 아니다. 적용되는 보안 정책과 실제 sandbox/권한을 사용자가 확인해야 한다. 외부 통신, 패키지 설치, 모델 다운로드, 프로젝트 외부 변경, 권한 상승은 사전 승인 필요. 로컬 Ollama 접근도 환경 권한에 따라 승인받는다.
 - 사용자 변경사항을 덮어쓰거나 reset/clean하지 않는다. Git commit/push, 데이터 삭제, DB 재구축, 인덱스 변경은 명시적 승인 없이 하지 않는다. 비밀정보 및 원문을 커밋하지 않는다.
 
 ## 환경 및 구현 원칙
-- Windows Native, Conda bible-rag, Python 3.12.15. 회사 PC 예상 인터프리터 C:\Users\NHN\anaconda3\envs\bible-rag\python.exe. 실행 전 실제 sys.executable 확인. 프로젝트 루트에서 python -m scripts.<module>, python -m pytest -v 사용.
+- Windows Native, Conda bible-rag, Python 3.12.15. 실행 전 실제 sys.executable 확인. 프로젝트 루트에서 python -m scripts.<module>, python -m pytest -v 사용.
 - 기존 인터페이스, chunk_id, 메타데이터, v2/v3 평가 호환성을 유지한다. 필요한 변경만 수행하며 의존성 추가는 근거를 제시한다.
 - 기본 검색은 Exact Dense + BM25 + RRF(candidate_k=50, rrf_k=10, top_k=5). ANN은 비교 옵션. 기본값 변경은 정량 실험 및 승인 후 진행한다.
 - 검색 후보와 생성 컨텍스트를 구분한다. 근거 검증을 약화시켜 답변률을 올리지 않는다. 불충분한 근거에는 답변 보류.
