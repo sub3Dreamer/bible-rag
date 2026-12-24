@@ -1104,3 +1104,9 @@ pytest 455개 통과, 1개 건너뜀(37.27초). 합성 검토 데이터로 승�
 ```powershell
 python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mode=importlib tests/test_api.py tests/test_api_runtime.py tests/test_api_streaming.py tests/test_compare_web.py tests/test_rag_graph.py tests/test_graph_retries.py --tb=no
 ```
+
+## 2026-12-24 12-8 독립 평가 완료
+
+30건 사용자 승인 후 고정, 일회성 실행 완료(complete=true). [설정·해시·유형별 결과](docs/holdout_v1.md). 24건에서 기본 Hybrid 대비 자동 검색 Hit@5 11→20, Full@5 4→12, 인용 청크 정답 중첩 9→15. 양쪽 모두 답변 불가 6건 전부 보류. 자동 h021 인용 불일치로 보류. 검색 P95 54.40→1058.12ms로 제한 초과. 12-7 보호 순위 하락도 미해결. 재튜닝·기본값 변경 없음.
+
+고정 전 tests/test_holdout_review.py 8개 통과. 다음 12-9에서는 기존 서비스와 실험 경로를 분리해 실제 브라우저 동작을 확인한다.
