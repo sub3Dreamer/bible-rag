@@ -1135,3 +1135,9 @@ python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mo
 ## 2026-12-24 12-3 초기 승인 재확인 완료
 
 고정본의 초기 잠정 승인 5건에 재검토 전용 창을 추가했다. 사용자 검토 후 Review 재로딩 및 validate_catalog로 승인 78건, 본문 해시 일치 78건, 재검토 잔여 0건을 확인했다. 기존 이력·고정본은 그대로 유지한다. 78건의 기존 공개 조건 필드는 변경하지 않고 [공식 공지 확인 범위](docs/licenses.md)를 별도로 기록했다. 외부 조회는 사용자 승인 범위의 두 공지에 한정했다. tests/test_domain_review.py 및 tests/test_compare_web.py 34개 통과. 서비스 재시작과 공개 배포는 수행하지 않았다.
+
+## 2026-12-24 12-4 사건 검색 추가 비교 및 12단계 마감
+
+[실험 구성·수치·한계](docs/experiments.md). 재확인 후 비교 앱 승인 전용 78건으로 새 진단 32건을 실행했다. 사건명 연결 12/20, 대조군 오연결 0/12. 가중 RRF Hit 7→14, Full 6→11. 기존 12-8 결과와 합산하지 않았다. 자동 검색이나 가중 RRF를 기본값으로 채택하지 않았다. git에 로컬 본문과 검토 이력은 포함하지 않는다.
+
+전체 pytest 458개 통과, Tk 표시 문제로 1개 건너뜀(49.24초). 데스크톱 검토 테스트 묶음은 첫 실행에서 설정 오류 후 임시 경로 분리 시 19개 통과, 같은 1개 건너뜀. python -B -m pytest -q -rs --disable-plugin-autoload -p no:cacheprovider tests/test_domain_review.py::test_review_note_preview --tb=line 개별 실행 1개 통과.
