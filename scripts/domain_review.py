@@ -92,7 +92,7 @@ class Review:
         if sha256(self.source.read_bytes()).hexdigest() != self.key:
             raise ValueError("초안 파일이 바뀌었습니다. 다시 시작하세요.")
 
-    def save(self, key, fields, status, shown):
+    def save(self, key, fields, status, shown, *, reconfirm=False):
         self.check_source()
         old = self.items[key]
         candidate = edit(old, fields)
@@ -100,7 +100,7 @@ class Review:
             raise ValueError("수정 저장 후 본문을 다시 검토하세요.")
         if candidate.license != old.license:
             raise ValueError("본문 검토에서는 이용 조건을 변경할 수 없습니다.")
-        if status == old.review_status and candidate == old:
+        if status == old.review_status and candidate == old and not (reconfirm and status == "reviewed"):
             raise ValueError("변경 사항이 없습니다.")
         new = DomainEntry(**(candidate.model_dump() | dict(review_status=status, version=old.version+1)))
         validate_catalog([new], self.database)
@@ -131,13 +131,32 @@ class Review:
         return target
 
 
+def outstanding(review):
+    """Only original tentative approvals and their unfinished edits."""
+    from scripts.benchmark_events import EXPORT, FINGERPRINT, load_notes, LEVELS
+    raw = EXPORT.read_bytes()
+    notes = load_notes(review.key)
+    if sha256(raw).hexdigest() != FINGERPRINT or notes.keys() != review.items.keys():
+        raise ValueError("검토 기준본 불일치")
+    return [old.event_id for old in load_entries(raw)
+            if notes[old.event_id].level == LEVELS[2] and old.review_status == "reviewed"
+            and (review.items[old.event_id] == old or review.items[old.event_id].review_status == "draft")]
+
+
 if __name__ == "__main__":
     import argparse
     from scripts.domain_review_ui import launch
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rejected", action="store_true", help="반려 항목부터 검토")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rejected", action="store_true", help="반려 항목부터 검토")
+    mode.add_argument("--recheck", action="store_true", help="초기 잠정 승인만 재검토")
     args = parser.parse_args()
     try:
-        launch(Review(), rejected=args.rejected)
+        review = Review()
+        keys = outstanding(review) if args.recheck else None
+        if keys == []:
+            print("재검토 대상 0건")
+        else:
+            launch(review, rejected=args.rejected, keys=keys)
     except (OSError, sqlite3.Error, ValueError, KeyError) as exc:
         raise SystemExit(f"검토 도구 시작 실패 ({type(exc).__name__})") from None

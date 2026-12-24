@@ -214,3 +214,15 @@ def test_review_note_preview(session, monkeypatch):
         assert reopen(session).items["b"].review_status == "reviewed"
     finally:
         root.destroy()
+
+
+def test_explicit_reconfirmation(session):
+    decide(session, "reviewed")
+    old = session.items["a"]
+    with pytest.raises(ValueError):
+        decide(session, "reviewed")
+    with pytest.raises(ValueError):
+        session.save("a", form(old), "reviewed", "wrong", reconfirm=True)
+    session.save("a", form(old), "reviewed", passage(old, session.database), reconfirm=True)
+    assert reopen(session).items["a"] == old.model_copy(update={"version": old.version + 1})
+    assert session.items["b"].review_status == "draft"

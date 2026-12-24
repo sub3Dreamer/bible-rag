@@ -15,16 +15,19 @@ STATES = dict(draft="검토 중", reviewed="승인", rejected="반려")
 
 
 class Window:
-    def __init__(self, root, review, *, rejected=False):
+    def __init__(self, root, review, *, rejected=False, keys=None):
         self.root, self.review = root, review
         self.notes = load_notes(review.key)
-        self.keys = sorted(review.items, key=lambda k: LEVELS.index(self.notes[k].level)
+        self.pending = set(keys or ())
+        self.keys = sorted(keys if keys is not None else review.items, key=lambda k: LEVELS.index(self.notes[k].level)
                            if k in self.notes else len(LEVELS))
         self.index = next((i for i, k in enumerate(self.keys) if review.items[k].review_status == "draft"), 0)
         if rejected:
             self.index = next((i for i, k in enumerate(self.keys)
                                if review.items[k].review_status == "rejected"), self.index)
         root.title("KRV  ·  본문 검토  ·  반려 항목 정정" if rejected else "KRV  ·  본문 검토  ·  AI 검토 의견")
+        if keys is not None:
+            root.title("KRV · 초기 잠정 승인 재검토")
         root.geometry("1120x720")
         root.minsize(820, 600)
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -43,7 +46,8 @@ class Window:
         footer.pack(side="bottom", fill="x")
         for status, title in (("draft", "수정 저장 / 재검토"), ("rejected", "반려"), ("reviewed", "본문 승인")):
             ttk.Button(footer, text=title, command=lambda s=status: self.save(s)).pack(side="left", padx=3)
-        ttk.Button(footer, text="승인본 내보내기", command=self.export).pack(side="right")
+        if keys is None:
+            ttk.Button(footer, text="승인본 내보내기", command=self.export).pack(side="right")
         left = ttk.Frame(root, padding=12)
         left.pack(side="left", fill="both", expand=True)
         left.columnconfigure(1, weight=1)
@@ -97,7 +101,8 @@ class Window:
         self.info.config(text=f"{item.event_id}   ·   수정안 미저장   ·   확인 후 수정 저장을 눌러 주세요")
 
     def refresh(self):
-        items = self.review.items
+        items = {k: (self.review.items[k].model_copy(update={"review_status": "draft"})
+                     if k in self.pending else self.review.items[k]) for k in self.keys}
         item = items[self.keys[self.index]]
         shown = passage(item, self.review.database)
         self.select["values"] = [
@@ -157,7 +162,7 @@ class Window:
     def next_draft_index(self):
         for step in range(1, len(self.keys)):
             index = (self.index + step) % len(self.keys)
-            if self.review.items[self.keys[index]].review_status == "draft":
+            if self.keys[index] in self.pending or self.review.items[self.keys[index]].review_status == "draft":
                 return index
         return None
 
@@ -188,7 +193,10 @@ class Window:
         if status == "rejected" and not messagebox.askyesno("반려 확인", "이 항목을 반려할까요?"):
             return
         try:
-            self.review.save(self.keys[self.index], self.fields(), status, self.viewer.get("1.0", "end-1c"))
+            key = self.keys[self.index]
+            self.review.save(key, self.fields(), status, self.viewer.get("1.0", "end-1c"),
+                             reconfirm=key in self.pending)
+            self.pending.discard(key)
         except ValidationError:
             return messagebox.showerror("저장 실패", "필수 입력, 중복 이름, 범위 순서와 겹침을 확인하세요.")
         except ValueError as exc:
@@ -213,7 +221,7 @@ class Window:
         messagebox.showinfo("승인본 저장 완료", str(target))
 
 
-def launch(review, *, rejected=False):
+def launch(review, *, rejected=False, keys=None):
     root = tk.Tk()
 
     def failure(*_):
@@ -221,5 +229,5 @@ def launch(review, *, rejected=False):
         root.destroy()
 
     root.report_callback_exception = failure
-    Window(root, review, rejected=rejected)
+    Window(root, review, rejected=rejected, keys=keys)
     root.mainloop()
