@@ -1110,3 +1110,12 @@ python -B -m pytest -v --disable-plugin-autoload -p no:cacheprovider --import-mo
 30건 사용자 승인 후 고정, 일회성 실행 완료(complete=true). [설정·해시·유형별 결과](docs/holdout_v1.md). 24건에서 기본 Hybrid 대비 자동 검색 Hit@5 11→20, Full@5 4→12, 인용 청크 정답 중첩 9→15. 양쪽 모두 답변 불가 6건 전부 보류. 자동 h021 인용 불일치로 보류. 검색 P95 54.40→1058.12ms로 제한 초과. 12-7 보호 순위 하락도 미해결. 재튜닝·기본값 변경 없음.
 
 고정 전 tests/test_holdout_review.py 8개 통과. 다음 12-9에서는 기존 서비스와 실험 경로를 분리해 실제 브라우저 동작을 확인한다.
+
+## 2026-12-24 12-9 실제 웹 회귀 검증 완료
+
+기존 기본 Hybrid와 실험 자동 검색을 유지했다. 12-7 및 12-8 채택 기준 미충족으로 기본값 변경은 제외했다. Windows Python 3.12.15 로컬 Qwen3.5 9B, 각 명령 1회. 상시 서버 대신 동일 앱의 임시 루프백 포트를 사용했다.
+
+- python -B -m scripts.check_api 통과. 검색·JSON·SSE q003 응답 출처 1, q025 보류 출처 0, 각각 검색 5건. 캐시 적중/미적중 2/2.
+- python -B -m scripts.check_browser 통과. 실제 Chrome 검색 5건, 답변 링크 1건 및 구절 뷰어, 보류 링크 0건.
+- python -B -m scripts.check_compare_web --generate 통과. 선한 사마리아인 사건 가중 RRF, LUK 10:25–37 복원 및 13절 뷰어, 답변 출처 1건, 장절 추정 경로 확인. 이 사례는 사건 경로의 동작 확인이며 개별 인용이 전체 범위를 포함한다는 뜻은 아니다.
+- 세 실행의 Python 소켓 감사 차단 건수 0. OS 전체 트래픽은 측정하지 않았다. 위 12-9 사전 점검 명령 재실행 102개 통과(7.27초). 검증 전 SSE 응답 차단, 캐시 만료·분리, LangGraph 선택 경로는 모의 테스트로 확인했다.
